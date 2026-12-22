@@ -1,0 +1,62 @@
+{
+  "kind": "unknown",
+  "text": "I don't know. Our help pages don't cover this. Write to help@kazbegi.example and a person will answer.",
+  "lang": "en",
+  "searched": "Is there Wi-Fi in your shops?",
+  "how": "typed",
+  "passages": [
+    {
+      "id": "shops#batumi",
+      "title": "Our shops: Batumi",
+      "text": "31 Zgva Lane. From May to October it is open every day 10:00 to 21:00. From November to April it is open Tuesday to Sunday 11:00 to 18:00 and closed on Monday. It has no rentals.",
+      "lang": "en",
+      "score": 0.00048029719619080424,
+      "by_keywords": null,
+      "by_meaning": 2,
+      "cited": null
+    },
+    {
+      "id": "trail-club#join",
+      "title": "Trail Club: Joining",
+      "text": "Trail Club is our free loyalty programme. Join in your account or at the till in any shop. You need a phone number, nothing else.",
+      "lang": "en",
+      "score": 0.0003275842755101621,
+      "by_keywords": null,
+      "by_meaning": 4,
+      "cited": null
+    },
+    {
+      "id": "shops#tbilisi",
+      "title": "Our shops: Tbilisi",
+      "text": "12 Nisli Street, Saburtalo. Open Monday to Saturday 10:00 to 20:00 and Sunday 11:00 to 18:00. It is our largest shop, with the workshop, rentals and a boot test ramp. Parking in the yard is free for 2 hours.",
+      "lang": "en",
+      "score": 0.00030061634606681764,
+      "by_keywords": 8,
+      "by_meaning": 3,
+      "cited": null
+    },
+    {
+      "id": "shops#dogs",
+      "title": "Our shops: Dogs",
+      "text": "Dogs on a lead are welcome in all our shops.",
+      "lang": "en",
+      "score": 0.00012148174573667347,
+      "by_keywords": 4,
+      "by_meaning": 1,
+      "cited": null
+    },
+    {
+      "id": "shops#holidays",
+      "title": "Our shops: Public holidays",
+      "text": "All shops are closed on 1 and 2 January, 7 January and Easter Sunday. On other public holidays they open from 12:00 to 18:00.",
+      "lang": "en",
+      "score": 0.00009098840382648632,
+      "by_keywords": 5,
+      "by_meaning": 5,
+      "cited": null
+    }
+  ],
+  "refuse_below": 0.003,
+  "model": null,
+  "seconds": 0.2288491660146974
+}

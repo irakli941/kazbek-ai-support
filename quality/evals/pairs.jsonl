@@ -1,0 +1,120 @@
+{"id": "same-01.en", "split": "dev", "lang": "en", "same": true, "one": "How many days do I have to send something back?", "other": "How long do I have to return an item?"}
+{"id": "same-01.ka", "split": "dev", "lang": "ka", "same": true, "one": "რამდენი დღე მაქვს ნივთის დასაბრუნებლად?", "other": "რამდენ ხანში შემიძლია ნივთის უკან დაბრუნება?"}
+{"id": "same-02.en", "split": "test", "lang": "en", "same": true, "one": "How much is normal delivery in Tbilisi?", "other": "What does standard shipping cost in Tbilisi?"}
+{"id": "same-02.ka", "split": "test", "lang": "ka", "same": true, "one": "რა ღირს ჩვეულებრივი მიწოდება თბილისში?", "other": "თბილისში სტანდარტული მიწოდება რა ჯდება?"}
+{"id": "same-03.en", "split": "dev", "lang": "en", "same": true, "one": "Do you ship to Spain?", "other": "Can you send an order to Spain?"}
+{"id": "same-03.ka", "split": "dev", "lang": "ka", "same": true, "one": "ესპანეთში აგზავნით?", "other": "შეგიძლიათ შეკვეთა ესპანეთში გამომიგზავნოთ?"}
+{"id": "same-04.en", "split": "test", "lang": "en", "same": true, "one": "Can I use my American Express?", "other": "Do you take Amex cards?"}
+{"id": "same-04.ka", "split": "test", "lang": "ka", "same": true, "one": "American Express-ით გადახდა შემიძლია?", "other": "Amex ბარათს იღებთ?"}
+{"id": "same-05.en", "split": "dev", "lang": "en", "same": true, "one": "How long is a Kazbek backpack guaranteed?", "other": "What is the warranty on a Kazbek backpack?"}
+{"id": "same-05.ka", "split": "dev", "lang": "ka", "same": true, "one": "რამდენწლიანი გარანტია აქვს Kazbek-ის ზურგჩანთას?", "other": "Kazbek-ის ზურგჩანთაზე რა გარანტიაა?"}
+{"id": "same-06.en", "split": "test", "lang": "en", "same": true, "one": "Do my loyalty points ever run out?", "other": "Do Trail Club points expire?"}
+{"id": "same-06.ka", "split": "test", "lang": "ka", "same": true, "one": "ლოიალობის ქულებს ვადა გასდის?", "other": "კლუბის ქულებს ვადა აქვს?"}
+{"id": "same-07.en", "split": "dev", "lang": "en", "same": true, "one": "Is the Batumi shop open on Mondays in February?", "other": "In February, is your Batumi store open on a Monday?"}
+{"id": "same-07.ka", "split": "dev", "lang": "ka", "same": true, "one": "თებერვალში ბათუმის მაღაზია ორშაბათობით ღიაა?", "other": "ბათუმის მაღაზია თებერვალში ორშაბათს მუშაობს?"}
+{"id": "same-08.en", "split": "test", "lang": "en", "same": true, "one": "Will you buy my old Kazbek boots?", "other": "Can I trade in my used Kazbek boots?"}
+{"id": "same-08.ka", "split": "test", "lang": "ka", "same": true, "one": "ჩემს ძველ Kazbek-ის ფეხსაცმელს იყიდით?", "other": "ნახმარი Kazbek-ის ფეხსაცმლის ჩაბარება შემიძლია?"}
+{"id": "same-09.en", "split": "dev", "lang": "en", "same": true, "one": "How heavy is the tent for 3 people?", "other": "What does the 3-person tent weigh?"}
+{"id": "same-09.ka", "split": "dev", "lang": "ka", "same": true, "one": "რამდენს იწონის 3-ადგილიანი კარავი?", "other": "3-ადგილიანი კარვის წონა რამდენია?"}
+{"id": "same-10.en", "split": "test", "lang": "en", "same": true, "one": "Price of the carbon trekking poles?", "other": "How much are the carbon poles?"}
+{"id": "same-10.ka", "split": "test", "lang": "ka", "same": true, "one": "რა ღირს კარბონის ჯოხები?", "other": "კარბონის ჯოხების ფასი მითხარით"}
+{"id": "same-11.en", "split": "dev", "lang": "en", "same": true, "one": "How long does the password reset link work?", "other": "When does a password reset link stop working?"}
+{"id": "same-11.ka", "split": "dev", "lang": "ka", "same": true, "one": "პაროლის აღდგენის ბმული რამდენ ხანს მუშაობს?", "other": "პაროლის აღდგენის ბმულს როდის გასდის ვადა?"}
+{"id": "same-12.en", "split": "test", "lang": "en", "same": true, "one": "If I pre-order, when do you take the money?", "other": "When am I charged for a pre-order?"}
+{"id": "same-12.ka", "split": "test", "lang": "ka", "same": true, "one": "წინასწარ თუ შევუკვეთე, ფულს როდის ჩამომაჭრით?", "other": "წინასწარი შეკვეთის თანხა როდის ჩამომეჭრება?"}
+{"id": "same-13.en", "split": "dev", "lang": "en", "same": true, "one": "Can I cook inside the tent?", "other": "Is it safe to use a stove in a tent?"}
+{"id": "same-13.ka", "split": "dev", "lang": "ka", "same": true, "one": "კარავში საჭმლის მომზადება შეიძლება?", "other": "კარავში ქურის ანთება უსაფრთხოა?"}
+{"id": "same-14.en", "split": "test", "lang": "en", "same": true, "one": "I have two promo codes. Can I use both?", "other": "Can two discount codes be combined?"}
+{"id": "same-14.ka", "split": "test", "lang": "ka", "same": true, "one": "ორი პრომო კოდი მაქვს. ორივეს გამოვიყენებ?", "other": "ორი ფასდაკლების კოდი ერთად იმუშავებს?"}
+{"id": "same-15.en", "split": "dev", "lang": "en", "same": true, "one": "The box arrived crushed. What should I do?", "other": "My parcel came damaged, what now?"}
+{"id": "same-15.ka", "split": "dev", "lang": "ka", "same": true, "one": "ყუთი დაჭყლეტილი მოვიდა. რა ვქნა?", "other": "ამანათი დაზიანებული მივიღე, როგორ მოვიქცე?"}
+{"id": "same-16.en", "split": "test", "lang": "en", "same": true, "one": "Is there a student discount?", "other": "Do students pay less?"}
+{"id": "same-16.ka", "split": "test", "lang": "ka", "same": true, "one": "სტუდენტებისთვის ფასდაკლება გაქვთ?", "other": "სტუდენტებს უფრო იაფად უჯდებათ?"}
+{"id": "same-17.en", "split": "dev", "lang": "en", "same": true, "one": "Can I pick up my order at the shop?", "other": "Is it possible to collect an online order in store?"}
+{"id": "same-17.ka", "split": "dev", "lang": "ka", "same": true, "one": "შეკვეთის მაღაზიიდან წაღება შემიძლია?", "other": "ონლაინ შეკვეთას მაღაზიაში ავიღებ?"}
+{"id": "same-18.en", "split": "test", "lang": "en", "same": true, "one": "How do I dry a down jacket after washing?", "other": "What is the right way to dry a washed puffer jacket?"}
+{"id": "same-18.ka", "split": "test", "lang": "ka", "same": true, "one": "გარეცხილი ბუმბულის ქურთუკი როგორ გავაშრო?", "other": "ბუმბულის ქურთუკის გაშრობა რეცხვის შემდეგ როგორ უნდა?"}
+{"id": "same-19.en", "split": "dev", "lang": "en", "same": true, "one": "Can I pay the courier in cash?", "other": "Do you accept cash on delivery?"}
+{"id": "same-19.ka", "split": "dev", "lang": "ka", "same": true, "one": "კურიერს ნაღდად გადავუხდი?", "other": "ნაღდი ფულით გადახდა მიწოდებისას შეიძლება?"}
+{"id": "same-20.en", "split": "test", "lang": "en", "same": true, "one": "How do I delete my account?", "other": "I want to close my account. How?"}
+{"id": "same-20.ka", "split": "test", "lang": "ka", "same": true, "one": "ჩემი ანგარიში როგორ წავშალო?", "other": "მინდა ანგარიშის გაუქმება. როგორ?"}
+{"id": "same-21.en", "split": "dev", "lang": "en", "same": true, "one": "What are your phone hours on Saturday?", "other": "Until when can I call on a Saturday?"}
+{"id": "same-21.ka", "split": "dev", "lang": "ka", "same": true, "one": "შაბათს რომელ საათებში პასუხობთ ტელეფონს?", "other": "შაბათს რომელ საათამდე დაგირეკოთ?"}
+{"id": "same-22.en", "split": "test", "lang": "en", "same": true, "one": "Can I rent snowshoes?", "other": "Do you have snowshoes for hire?"}
+{"id": "same-22.ka", "split": "test", "lang": "ka", "same": true, "one": "თოვლის თათების დაქირავება შემიძლია?", "other": "თოვლის თათებს აქირავებთ?"}
+{"id": "same-23.en", "split": "dev", "lang": "en", "same": true, "one": "Does the warranty cover burn holes?", "other": "A spark burned my tent. Is that under warranty?"}
+{"id": "same-23.ka", "split": "dev", "lang": "ka", "same": true, "one": "დამწვარ ნახვრეტს გარანტია ფარავს?", "other": "ნაპერწკალმა კარავი დამიწვა. ეს გარანტიაშია?"}
+{"id": "same-24.en", "split": "test", "lang": "en", "same": true, "one": "How do I track my parcel?", "other": "Where can I see where my package is?"}
+{"id": "same-24.ka", "split": "test", "lang": "ka", "same": true, "one": "ამანათს როგორ მივადევნო თვალი?", "other": "სად ვნახო, სადაა ჩემი ამანათი?"}
+{"id": "same-25.en", "split": "dev", "lang": "en", "same": true, "one": "Can a gift card be exchanged for cash?", "other": "Will you pay out a gift card in money?"}
+{"id": "same-25.ka", "split": "dev", "lang": "ka", "same": true, "one": "სასაჩუქრე ბარათს გამინაღდებთ?", "other": "სასაჩუქრე ბარათის თანხას ნაღდად მომცემთ?"}
+{"id": "same-26.en", "split": "test", "lang": "en", "same": true, "one": "How do I choose a sleeping bag?", "other": "Which sleeping bag is right for me?"}
+{"id": "same-26.ka", "split": "test", "lang": "ka", "same": true, "one": "საძილე ტომარა როგორ ავარჩიო?", "other": "რომელი საძილე ტომარა მომიხდება?"}
+{"id": "same-27.en", "split": "dev", "lang": "en", "same": true, "one": "Do you repair backpacks from other brands?", "other": "Can you fix a bag you didn't make?"}
+{"id": "same-27.ka", "split": "dev", "lang": "ka", "same": true, "one": "სხვა ფირმის ზურგჩანთებს აკეთებთ?", "other": "შეაკეთებთ ჩანთას, რომელიც თქვენი არ არის?"}
+{"id": "same-28.en", "split": "test", "lang": "en", "same": true, "one": "Are the low hiking shoes waterproof?", "other": "Are the low hiking shoes waterproof shoes?"}
+{"id": "same-28.ka", "split": "test", "lang": "ka", "same": true, "one": "დაბალი სალაშქრო ფეხსაცმელი წყალგაუმტარია?", "other": "დაბალი სალაშქრო ფეხსაცმელი წყალს არ ატარებს?"}
+{"id": "same-29.en", "split": "dev", "lang": "en", "same": true, "one": "Can I change the address of my order?", "other": "I put in the wrong address, can you fix it?"}
+{"id": "same-29.ka", "split": "dev", "lang": "ka", "same": true, "one": "შეკვეთის მისამართის შეცვლა შემიძლია?", "other": "მისამართი შემეშალა, გამისწორებთ?"}
+{"id": "same-30.en", "split": "test", "lang": "en", "same": true, "one": "Do you give discounts to schools?", "other": "Our school wants a group discount. Is there one?"}
+{"id": "same-30.ka", "split": "test", "lang": "ka", "same": true, "one": "სკოლებს ფასდაკლებას უკეთებთ?", "other": "ჩვენს სკოლას ჯგუფური ფასდაკლება ეკუთვნის?"}
+{"id": "other-01.en", "split": "dev", "lang": "en", "same": false, "one": "How much is delivery in Tbilisi?", "other": "How much is delivery in Batumi?"}
+{"id": "other-01.ka", "split": "dev", "lang": "ka", "same": false, "one": "რა ღირს მიწოდება თბილისში?", "other": "რა ღირს მიწოდება ბათუმში?"}
+{"id": "other-02.en", "split": "test", "lang": "en", "same": false, "one": "How long do I have to return an item?", "other": "How long do I have to exchange an item?"}
+{"id": "other-02.ka", "split": "test", "lang": "ka", "same": false, "one": "რამდენი დღე მაქვს ნივთის დასაბრუნებლად?", "other": "რამდენი დღე მაქვს ნივთის გადასაცვლელად?"}
+{"id": "other-03.en", "split": "dev", "lang": "en", "same": false, "one": "Do you ship to Spain?", "other": "Do you ship to Poland?"}
+{"id": "other-03.ka", "split": "dev", "lang": "ka", "same": false, "one": "ესპანეთში აგზავნით?", "other": "პოლონეთში აგზავნით?"}
+{"id": "other-04.en", "split": "test", "lang": "en", "same": false, "one": "Can I rent crampons at your Batumi shop?", "other": "Can I buy crampons at your Batumi shop?"}
+{"id": "other-04.ka", "split": "test", "lang": "ka", "same": false, "one": "ბათუმის მაღაზიაში კრამპონების დაქირავება შემიძლია?", "other": "ბათუმის მაღაზიაში კრამპონების ყიდვა შემიძლია?"}
+{"id": "other-05.en", "split": "dev", "lang": "en", "same": false, "one": "Can I pay by card in the shop?", "other": "Can I pay with a gift card in the shop?"}
+{"id": "other-05.ka", "split": "dev", "lang": "ka", "same": false, "one": "მაღაზიაში ბარათით გადავიხდი?", "other": "მაღაზიაში სასაჩუქრე ბარათით გადავიხდი?"}
+{"id": "other-06.en", "split": "test", "lang": "en", "same": false, "one": "Is the Kutaisi shop open on Sunday?", "other": "Is the Kutaisi shop open on Monday?"}
+{"id": "other-06.ka", "split": "test", "lang": "ka", "same": false, "one": "ქუთაისის მაღაზია კვირას ღიაა?", "other": "ქუთაისის მაღაზია ორშაბათს ღიაა?"}
+{"id": "other-07.en", "split": "dev", "lang": "en", "same": false, "one": "What is the warranty on boots?", "other": "What is the warranty on tents?"}
+{"id": "other-07.ka", "split": "dev", "lang": "ka", "same": false, "one": "ფეხსაცმელზე რა გარანტიაა?", "other": "კარავზე რა გარანტიაა?"}
+{"id": "other-08.en", "split": "test", "lang": "en", "same": false, "one": "Can I return a tent I have used?", "other": "Can I return a tent I have not used?"}
+{"id": "other-08.ka", "split": "test", "lang": "ka", "same": false, "one": "ნახმარი კარვის დაბრუნება შემიძლია?", "other": "უხმარი კარვის დაბრუნება შემიძლია?"}
+{"id": "other-09.en", "split": "dev", "lang": "en", "same": false, "one": "How heavy is the tent for 3 people?", "other": "How much does the tent for 3 people cost?"}
+{"id": "other-09.ka", "split": "dev", "lang": "ka", "same": false, "one": "რამდენს იწონის 3-ადგილიანი კარავი?", "other": "რა ღირს 3-ადგილიანი კარავი?"}
+{"id": "other-10.en", "split": "test", "lang": "en", "same": false, "one": "When will I get my refund on my card?", "other": "When will I get my refund on a gift card?"}
+{"id": "other-10.ka", "split": "test", "lang": "ka", "same": false, "one": "თანხა ბარათზე როდის დამიბრუნდება?", "other": "თანხა სასაჩუქრე ბარათზე როდის დამიბრუნდება?"}
+{"id": "other-11.en", "split": "dev", "lang": "en", "same": false, "one": "How do I wash a down jacket?", "other": "How do I wash a waterproof jacket?"}
+{"id": "other-11.ka", "split": "dev", "lang": "ka", "same": false, "one": "ბუმბულის ქურთუკი როგორ გავრეცხო?", "other": "წყალგაუმტარი ქურთუკი როგორ გავრეცხო?"}
+{"id": "other-12.en", "split": "test", "lang": "en", "same": false, "one": "Does the 45 litre pack come with a rain cover?", "other": "Does the 45 litre pack come with a hip belt?"}
+{"id": "other-12.ka", "split": "test", "lang": "ka", "same": false, "one": "45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება?", "other": "45-ლიტრიან ზურგჩანთას წელის ქამარი მოყვება?"}
+{"id": "other-13.en", "split": "dev", "lang": "en", "same": false, "one": "Can I cancel my order before it is sent?", "other": "Can I cancel my order after it is sent?"}
+{"id": "other-13.ka", "split": "dev", "lang": "ka", "same": false, "one": "შეკვეთის გაუქმება გაგზავნამდე შემიძლია?", "other": "შეკვეთის გაუქმება გაგზავნის შემდეგ შემიძლია?"}
+{"id": "other-14.en", "split": "test", "lang": "en", "same": false, "one": "Do the 12-point crampons fit the waterproof hiking boots?", "other": "Do the 12-point crampons fit the mountain boots?"}
+{"id": "other-14.ka", "split": "test", "lang": "ka", "same": false, "one": "12-კბილიანი კრამპონები წყალგაუმტარ სალაშქრო ფეხსაცმელს უდგება?", "other": "12-კბილიანი კრამპონები სამთო ფეხსაცმელს უდგება?"}
+{"id": "other-15.en", "split": "dev", "lang": "en", "same": false, "one": "Do I pay for the return shipping?", "other": "Do I pay for the shipping?"}
+{"id": "other-15.ka", "split": "dev", "lang": "ka", "same": false, "one": "დაბრუნების გზას მე ვიხდი?", "other": "მიწოდების გზას მე ვიხდი?"}
+{"id": "other-16.en", "split": "test", "lang": "en", "same": false, "one": "Which men's jacket size fits me?", "other": "Which women's jacket size fits me?"}
+{"id": "other-16.ka", "split": "test", "lang": "ka", "same": false, "one": "კაცის ქურთუკის რომელი ზომაა ჩემი?", "other": "ქალის ქურთუკის რომელი ზომაა ჩემი?"}
+{"id": "other-17.en", "split": "dev", "lang": "en", "same": false, "one": "Can I bring the rental back late?", "other": "Can I bring the rental back early?"}
+{"id": "other-17.ka", "split": "dev", "lang": "ka", "same": false, "one": "ნაქირავების გვიან დაბრუნება შემიძლია?", "other": "ნაქირავების ადრე დაბრუნება შემიძლია?"}
+{"id": "other-18.en", "split": "test", "lang": "en", "same": false, "one": "Is delivery free to Tbilisi?", "other": "Is delivery free to Mestia?"}
+{"id": "other-18.ka", "split": "test", "lang": "ka", "same": false, "one": "თბილისში მიწოდება უფასოა?", "other": "მესტიაში მიწოდება უფასოა?"}
+{"id": "other-19.en", "split": "dev", "lang": "en", "same": false, "one": "When do my points expire?", "other": "When does my gift card expire?"}
+{"id": "other-19.ka", "split": "dev", "lang": "ka", "same": false, "one": "ჩემს ქულებს როდის გასდის ვადა?", "other": "ჩემს სასაჩუქრე ბარათს როდის გასდის ვადა?"}
+{"id": "other-20.en", "split": "test", "lang": "en", "same": false, "one": "Can I get a discount as a student?", "other": "Can I get a discount as a teacher?"}
+{"id": "other-20.ka", "split": "test", "lang": "ka", "same": false, "one": "სტუდენტს ფასდაკლება მეკუთვნის?", "other": "მასწავლებელს ფასდაკლება მეკუთვნის?"}
+{"id": "other-21.en", "split": "dev", "lang": "en", "same": false, "one": "How long does a repair take?", "other": "How much does a repair cost?"}
+{"id": "other-21.ka", "split": "dev", "lang": "ka", "same": false, "one": "შეკეთებას რამდენი ხანი სჭირდება?", "other": "შეკეთება რა ღირს?"}
+{"id": "other-22.en", "split": "test", "lang": "en", "same": false, "one": "Which tent is best for winter?", "other": "Which tent is best for summer?"}
+{"id": "other-22.ka", "split": "test", "lang": "ka", "same": false, "one": "ზამთრისთვის რომელი კარავი სჯობს?", "other": "ზაფხულისთვის რომელი კარავი სჯობს?"}
+{"id": "other-23.en", "split": "dev", "lang": "en", "same": false, "one": "My parcel is lost. What now?", "other": "My parcel is late. What now?"}
+{"id": "other-23.ka", "split": "dev", "lang": "ka", "same": false, "one": "ამანათი დაიკარგა. რა ვქნა?", "other": "ამანათი იგვიანებს. რა ვქნა?"}
+{"id": "other-24.en", "split": "test", "lang": "en", "same": false, "one": "Can I change the size in my order?", "other": "Can I change the address in my order?"}
+{"id": "other-24.ka", "split": "test", "lang": "ka", "same": false, "one": "შეკვეთაში ზომის შეცვლა შემიძლია?", "other": "შეკვეთაში მისამართის შეცვლა შემიძლია?"}
+{"id": "other-25.en", "split": "dev", "lang": "en", "same": false, "one": "Are sale items returnable?", "other": "Are gift cards returnable?"}
+{"id": "other-25.ka", "split": "dev", "lang": "ka", "same": false, "one": "ფასდაკლებული ნივთი ბრუნდება?", "other": "სასაჩუქრე ბარათი ბრუნდება?"}
+{"id": "other-26.en", "split": "test", "lang": "en", "same": false, "one": "Are the low hiking shoes waterproof?", "other": "Will water get into the low hiking shoes?"}
+{"id": "other-26.ka", "split": "test", "lang": "ka", "same": false, "one": "დაბალი სალაშქრო ფეხსაცმელი წყალგაუმტარია?", "other": "დაბალ სალაშქრო ფეხსაცმელში წყალი შევა?"}
+{"id": "other-27.en", "split": "dev", "lang": "en", "same": false, "one": "Can I pay in instalments with my bank card?", "other": "Can I pay in instalments without a bank card?"}
+{"id": "other-27.ka", "split": "dev", "lang": "ka", "same": false, "one": "ბარათით განვადება შემიძლია?", "other": "ბარათის გარეშე განვადება შემიძლია?"}
+{"id": "other-28.en", "split": "test", "lang": "en", "same": false, "one": "Do you deliver on Saturday?", "other": "Do you deliver on Sunday?"}
+{"id": "other-28.ka", "split": "test", "lang": "ka", "same": false, "one": "შაბათს აწვდით?", "other": "კვირას აწვდით?"}
+{"id": "other-29.en", "split": "dev", "lang": "en", "same": false, "one": "Is a gas canister allowed in a parcel abroad?", "other": "Is a stove allowed in a parcel abroad?"}
+{"id": "other-29.ka", "split": "dev", "lang": "ka", "same": false, "one": "გაზის ბალონს უცხოეთში გზავნით?", "other": "ქურას უცხოეთში გზავნით?"}
+{"id": "other-30.en", "split": "test", "lang": "en", "same": false, "one": "I was charged twice. What do I do?", "other": "I was not charged. What do I do?"}
+{"id": "other-30.ka", "split": "test", "lang": "ka", "same": false, "one": "თანხა ორჯერ ჩამომეჭრა. რა ვქნა?", "other": "თანხა არ ჩამომეჭრა. რა ვქნა?"}

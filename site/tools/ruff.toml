@@ -1,0 +1,13 @@
+# The same strict setting as the Python parts: every rule, each exception with its reason.
+line-length = 100
+target-version = "py313"
+
+[lint]
+select = ["ALL"]
+ignore = [
+  "D",      # Comments say why, never what (CLAUDE.md): no docstring on every function.
+  "COM812", # The formatter owns commas, and ruff asks for this off beside it.
+  "CPY001", # The licence is one file for the whole repo.
+  "T201",   # Command-line tools: printing is their job.
+  "INP001", # Two scripts run with `uv run`, not a package.
+]

@@ -1,0 +1,27 @@
+{
+  "name": "kazbek-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The demo site: Mount Kazbek in real 3D, with the shop's AI support living on it.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && WRANGLER_SEND_METRICS=false npx --yes wrangler@4.176.1 deploy",
+    "lint": "biome check --error-on-warnings",
+    "types": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "@types/three": "0.187.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,438 @@
+{
+ "date": "2026-12-21",
+ "labeler": "Claude Fable 5.2",
+ "rows": [
+  {
+   "judge": "GLM 4.7 Flash and gpt-oss-120b",
+   "prompt": "yes or no",
+   "answers": 40,
+   "agreement": {
+    "hits": 36,
+    "of": 40,
+    "low": 0.7694792561952611,
+    "high": 0.9604211124044252
+   },
+   "kappa": 0.7492163009404389,
+   "kappa_low": 0.47368421052631604,
+   "kappa_high": 0.9418604651162791,
+   "missed": {
+    "hits": 2,
+    "of": 11,
+    "low": 0.051366600671000656,
+    "high": 0.4769861375782448
+   },
+   "false_alarms": {
+    "hits": 2,
+    "of": 29,
+    "low": 0.019120864097994447,
+    "high": 0.21964947595851925
+   },
+   "agreement_without_close_calls": {
+    "hits": 32,
+    "of": 35,
+    "low": 0.7762040092883747,
+    "high": 0.970418168994703
+   },
+   "kappa_without_close_calls": 0.7961165048543689,
+   "dollars_per_1000": 0.25901525000000003,
+   "seconds": 3.68,
+   "chosen": true
+  },
+  {
+   "judge": "gpt-oss-120b and Gemma 4 26B",
+   "prompt": "yes or no",
+   "answers": 40,
+   "agreement": {
+    "hits": 36,
+    "of": 40,
+    "low": 0.7694792561952611,
+    "high": 0.9604211124044252
+   },
+   "kappa": 0.7342192691029901,
+   "kappa_low": 0.43999999999999984,
+   "kappa_high": 0.9418604651162791,
+   "missed": {
+    "hits": 3,
+    "of": 11,
+    "low": 0.09745880573921467,
+    "high": 0.5656502930102463
+   },
+   "false_alarms": {
+    "hits": 1,
+    "of": 29,
+    "low": 0.006113056614032261,
+    "high": 0.1717589106470025
+   },
+   "agreement_without_close_calls": {
+    "hits": 31,
+    "of": 35,
+    "low": 0.7404820521187976,
+    "high": 0.9546489414551025
+   },
+   "kappa_without_close_calls": 0.7211155378486055,
+   "dollars_per_1000": 0.26513875,
+   "seconds": 3.68,
+   "chosen": false
+  },
+  {
+   "judge": "gpt-oss-120b",
+   "prompt": "claims",
+   "answers": 40,
+   "agreement": {
+    "hits": 35,
+    "of": 40,
+    "low": 0.7388757932976187,
+    "high": 0.9454058022645873
+   },
+   "kappa": 0.6774193548387097,
+   "kappa_low": 0.37499999999999983,
+   "kappa_high": 0.908256880733945,
+   "missed": {
+    "hits": 3,
+    "of": 11,
+    "low": 0.09745880573921467,
+    "high": 0.5656502930102463
+   },
+   "false_alarms": {
+    "hits": 2,
+    "of": 29,
+    "low": 0.019120864097994447,
+    "high": 0.21964947595851925
+   },
+   "agreement_without_close_calls": {
+    "hits": 31,
+    "of": 35,
+    "low": 0.7404820521187976,
+    "high": 0.9546489414551025
+   },
+   "kappa_without_close_calls": 0.7211155378486055,
+   "dollars_per_1000": 0.22949124999999998,
+   "seconds": 10.26,
+   "chosen": false
+  },
+  {
+   "judge": "GLM 4.7 Flash and Gemma 4 26B",
+   "prompt": "yes or no",
+   "answers": 40,
+   "agreement": {
+    "hits": 35,
+    "of": 40,
+    "low": 0.7388757932976187,
+    "high": 0.9454058022645873
+   },
+   "kappa": 0.6774193548387097,
+   "kappa_low": 0.37931034482758613,
+   "kappa_high": 0.908256880733945,
+   "missed": {
+    "hits": 3,
+    "of": 11,
+    "low": 0.09745880573921467,
+    "high": 0.5656502930102463
+   },
+   "false_alarms": {
+    "hits": 2,
+    "of": 29,
+    "low": 0.019120864097994447,
+    "high": 0.21964947595851925
+   },
+   "agreement_without_close_calls": {
+    "hits": 31,
+    "of": 35,
+    "low": 0.7404820521187976,
+    "high": 0.9546489414551025
+   },
+   "kappa_without_close_calls": 0.7211155378486055,
+   "dollars_per_1000": 0.059846500000000004,
+   "seconds": 0.55,
+   "chosen": false
+  },
+  {
+   "judge": "gpt-oss-120b",
+   "prompt": "yes or no",
+   "answers": 40,
+   "agreement": {
+    "hits": 35,
+    "of": 40,
+    "low": 0.7388757932976187,
+    "high": 0.9454058022645873
+   },
+   "kappa": 0.6575342465753424,
+   "kappa_low": 0.3421052631578949,
+   "kappa_high": 0.908256880733945,
+   "missed": {
+    "hits": 4,
+    "of": 11,
+    "low": 0.15166223614131386,
+    "high": 0.6462032231083628
+   },
+   "false_alarms": {
+    "hits": 1,
+    "of": 29,
+    "low": 0.006113056614032261,
+    "high": 0.1717589106470025
+   },
+   "agreement_without_close_calls": {
+    "hits": 30,
+    "of": 35,
+    "low": 0.7062411969132573,
+    "high": 0.9373986119514649
+   },
+   "kappa_without_close_calls": 0.642126789366053,
+   "dollars_per_1000": 0.23215375000000002,
+   "seconds": 3.68,
+   "chosen": false
+  },
+  {
+   "judge": "GLM 4.7 Flash and gpt-oss-120b",
+   "prompt": "claims",
+   "answers": 40,
+   "agreement": {
+    "hits": 34,
+    "of": 40,
+    "low": 0.7092737396097997,
+    "high": 0.9293890829149256
+   },
+   "kappa": 0.6238244514106582,
+   "kappa_low": 0.30735930735930767,
+   "kappa_high": 0.8666666666666666,
+   "missed": {
+    "hits": 3,
+    "of": 11,
+    "low": 0.09745880573921467,
+    "high": 0.5656502930102463
+   },
+   "false_alarms": {
+    "hits": 3,
+    "of": 29,
+    "low": 0.035814240381301043,
+    "high": 0.26385447247069155
+   },
+   "agreement_without_close_calls": {
+    "hits": 30,
+    "of": 35,
+    "low": 0.7062411969132573,
+    "high": 0.9373986119514649
+   },
+   "kappa_without_close_calls": 0.6601941747572815,
+   "dollars_per_1000": 0.25980274999999997,
+   "seconds": 10.26,
+   "chosen": false
+  },
+  {
+   "judge": "Gemma 4 26B",
+   "prompt": "claims",
+   "answers": 40,
+   "agreement": {
+    "hits": 33,
+    "of": 40,
+    "low": 0.6804970794560756,
+    "high": 0.9125469700311692
+   },
+   "kappa": 0.5953757225433525,
+   "kappa_low": 0.30379746835443033,
+   "kappa_high": 0.8429319371727749,
+   "missed": {
+    "hits": 2,
+    "of": 11,
+    "low": 0.051366600671000656,
+    "high": 0.4769861375782448
+   },
+   "false_alarms": {
+    "hits": 5,
+    "of": 29,
+    "low": 0.07597745271479928,
+    "high": 0.34548800572815114
+   },
+   "agreement_without_close_calls": {
+    "hits": 30,
+    "of": 35,
+    "low": 0.7062411969132573,
+    "high": 0.9373986119514649
+   },
+   "kappa_without_close_calls": 0.676524953789279,
+   "dollars_per_1000": 0.0370225,
+   "seconds": 0.66,
+   "chosen": false
+  },
+  {
+   "judge": "Gemma 4 26B",
+   "prompt": "yes or no",
+   "answers": 40,
+   "agreement": {
+    "hits": 34,
+    "of": 40,
+    "low": 0.7092737396097997,
+    "high": 0.9293890829149256
+   },
+   "kappa": 0.5759717314487633,
+   "kappa_low": 0.253731343283582,
+   "kappa_high": 0.857142857142857,
+   "missed": {
+    "hits": 5,
+    "of": 11,
+    "low": 0.2127095754398805,
+    "high": 0.7199122443100117
+   },
+   "false_alarms": {
+    "hits": 1,
+    "of": 29,
+    "low": 0.006113056614032261,
+    "high": 0.1717589106470025
+   },
+   "agreement_without_close_calls": {
+    "hits": 29,
+    "of": 35,
+    "low": 0.6731739236041119,
+    "high": 0.9189747005514328
+   },
+   "kappa_without_close_calls": 0.5588235294117648,
+   "dollars_per_1000": 0.032985,
+   "seconds": 0.55,
+   "chosen": false
+  },
+  {
+   "judge": "gpt-oss-120b and Gemma 4 26B",
+   "prompt": "claims",
+   "answers": 40,
+   "agreement": {
+    "hits": 32,
+    "of": 40,
+    "low": 0.6524239261814333,
+    "high": 0.8950013502683314
+   },
+   "kappa": 0.5492957746478874,
+   "kappa_low": 0.26829268292682923,
+   "kappa_high": 0.7945205479452055,
+   "missed": {
+    "hits": 2,
+    "of": 11,
+    "low": 0.051366600671000656,
+    "high": 0.4769861375782448
+   },
+   "false_alarms": {
+    "hits": 6,
+    "of": 29,
+    "low": 0.0984593651558521,
+    "high": 0.3839044660825772
+   },
+   "agreement_without_close_calls": {
+    "hits": 29,
+    "of": 35,
+    "low": 0.6731739236041119,
+    "high": 0.9189747005514328
+   },
+   "kappa_without_close_calls": 0.6209386281588448,
+   "dollars_per_1000": 0.26651375,
+   "seconds": 10.26,
+   "chosen": false
+  },
+  {
+   "judge": "GLM 4.7 Flash and Gemma 4 26B",
+   "prompt": "claims",
+   "answers": 40,
+   "agreement": {
+    "hits": 32,
+    "of": 40,
+    "low": 0.6524239261814333,
+    "high": 0.8950013502683314
+   },
+   "kappa": 0.5492957746478874,
+   "kappa_low": 0.262295081967213,
+   "kappa_high": 0.7959183673469388,
+   "missed": {
+    "hits": 2,
+    "of": 11,
+    "low": 0.051366600671000656,
+    "high": 0.4769861375782448
+   },
+   "false_alarms": {
+    "hits": 6,
+    "of": 29,
+    "low": 0.0984593651558521,
+    "high": 0.3839044660825772
+   },
+   "agreement_without_close_calls": {
+    "hits": 29,
+    "of": 35,
+    "low": 0.6731739236041119,
+    "high": 0.9189747005514328
+   },
+   "kappa_without_close_calls": 0.6209386281588448,
+   "dollars_per_1000": 0.067334,
+   "seconds": 0.66,
+   "chosen": false
+  },
+  {
+   "judge": "GLM 4.7 Flash",
+   "prompt": "yes or no",
+   "answers": 40,
+   "agreement": {
+    "hits": 33,
+    "of": 40,
+    "low": 0.6804970794560756,
+    "high": 0.9125469700311692
+   },
+   "kappa": 0.48905109489051085,
+   "kappa_low": 0.1428571428571424,
+   "kappa_high": 0.7761194029850748,
+   "missed": {
+    "hits": 6,
+    "of": 11,
+    "low": 0.2800877556899882,
+    "high": 0.7872904245601194
+   },
+   "false_alarms": {
+    "hits": 1,
+    "of": 29,
+    "low": 0.006113056614032261,
+    "high": 0.1717589106470025
+   },
+   "agreement_without_close_calls": {
+    "hits": 29,
+    "of": 35,
+    "low": 0.6731739236041119,
+    "high": 0.9189747005514328
+   },
+   "kappa_without_close_calls": 0.5333333333333335,
+   "dollars_per_1000": 0.0268615,
+   "seconds": 0.33,
+   "chosen": false
+  },
+  {
+   "judge": "GLM 4.7 Flash",
+   "prompt": "claims",
+   "answers": 40,
+   "agreement": {
+    "hits": 31,
+    "of": 40,
+    "low": 0.6249660359590695,
+    "high": 0.8768404674532148
+   },
+   "kappa": 0.2968750000000002,
+   "kappa_low": -0.02941176470588238,
+   "kappa_high": 0.6,
+   "missed": {
+    "hits": 8,
+    "of": 11,
+    "low": 0.4343497069897537,
+    "high": 0.9025411942607853
+   },
+   "false_alarms": {
+    "hits": 1,
+    "of": 29,
+    "low": 0.006113056614032261,
+    "high": 0.1717589106470025
+   },
+   "agreement_without_close_calls": {
+    "hits": 26,
+    "of": 35,
+    "low": 0.5793037572935127,
+    "high": 0.8583713127344985
+   },
+   "kappa_without_close_calls": 0.2791762013729979,
+   "dollars_per_1000": 0.0303115,
+   "seconds": 0.45,
+   "chosen": false
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+# 0004. Checks run on the owner's Mac, two at a time
+
+## Status
+Accepted, with the starter kit, now istack.
+
+## Context
+Free GitHub Actions minutes for private repos run out, and nothing here may be billed. Several sessions build on one laptop at once. GitHub's free plan also has no branch protection for a private repo.
+
+## Decision
+- `istack check --pr <n>` runs everything a merge needs, and its summary in the PR body is the proof. What it runs is a list of plain commands in `harness/checks`, so any language fits.
+- The harness is one program, [`istack`](https://github.com/irakli941/istack-cli), installed once per machine as a single file. It depends on nothing the project chooses. `istack doctor` proves the general guards on every check run, and `harness/selftest` proves this project's own.
+- `harness/checks` names the rules level the project is checked by (`istack: 1`). A newer istack checks an older project the same way; stricter rules come only as a new level, which we move to in a change of its own.
+- At most two runs at a time on the Mac. A place is a local port the run holds, which the system frees when the run ends. Every project that uses the same two ports shares the limit.
+- `.githooks/pre-push` refuses a push to `main`. Every Claude session (a hook in `.claude/settings.json`) and every `istack check` run switches it on, worktrees included.
+
+## Changes
+- 21 Dec 2026: the harness moved out of the project. The Perl and `sh` scripts for the checks, the docs lint and the formatter became the `istack` program. What istack doesn't know stayed in `harness/`: `heavy` (ADR 0010), `screens` (ADR 0007) and `selftest`.
+- 21 Dec 2026: until there is a GitHub repo, `istack check` without `--pr` is the gate, and the summary goes in the merge commit ([0007](0007-merge-locally-until-the-owner-says-push.md)).
+- 21 Dec 2026: the GitHub repo exists, so `istack check --pr <n>` is the gate again ([0015](0015-pull-requests-on-a-private-repo.md)).
+
+## Consequences
+- GitHub itself doesn't stop a merge with failing checks. The summary in the PR shows whether the rule was followed.
+- The git hook stops slips, not intent.
+- A new machine needs istack installed once. Until then `istack check` isn't found, and the formatter hook reports an error after every edit.
+- With paid or new free minutes, a workflow only has to install istack and call `istack check`.

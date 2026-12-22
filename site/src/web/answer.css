@@ -1,0 +1,133 @@
+/* The open answer and "Why this answer". */
+.source {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  margin: 0 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  vertical-align: 0.16em;
+}
+
+.answer-open {
+  & .says {
+    margin: 12px 0 0;
+    font-size: 17.5px;
+    line-height: 1.42;
+    white-space: pre-line;
+  }
+
+  /* The answer writes itself out, word by word. A press shows all of it. */
+  & .arriving > * {
+    animation: word-in 180ms calc(var(--turn) * 1.2s) backwards;
+  }
+
+  & .small {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 12px 0 0;
+    font-size: 14px;
+  }
+
+  & .small span {
+    color: var(--quiet);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    cursor: pointer;
+  }
+}
+
+.why {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+  font-size: 12.5px;
+  line-height: 1.45;
+
+  & p {
+    margin: 0;
+  }
+
+  & ol {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & li {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    align-items: baseline;
+    gap: 4px 6px;
+    font-size: 13px;
+  }
+
+  & li:not(.cited) .source {
+    visibility: hidden;
+  }
+
+  & .cited {
+    color: var(--snow);
+  }
+
+  & .score {
+    font-variant-numeric: tabular-nums;
+  }
+
+  & li i {
+    grid-column: 2 / -1;
+    height: 2px;
+    background: linear-gradient(var(--rock) 0 0) 0 / calc(var(--share) * 100%) 100% no-repeat var(--line);
+  }
+
+  & .cited i {
+    background-image: linear-gradient(var(--ember) 0 0);
+  }
+
+  & .link {
+    grid-column: 2;
+    justify-self: start;
+    color: var(--quiet);
+    font-size: 12.5px;
+  }
+
+  & h3 {
+    margin: 14px 0 0;
+    color: var(--quiet);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  & .says {
+    margin-top: 4px;
+    color: var(--snow);
+    font-size: 14.5px;
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-open .arriving > * {
+    animation: none;
+  }
+}

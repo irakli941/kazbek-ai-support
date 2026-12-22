@@ -1,0 +1,53 @@
+/* The field for a question of one's own, at the foot of the page and in the order card. */
+.field {
+  display: flex;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  background: rgb(13 14 15 / 0.72);
+
+  &:focus-within {
+    border-color: var(--snow);
+  }
+
+  & input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--snow);
+    font: 400 16px var(--font);
+  }
+
+  & input::placeholder {
+    color: var(--quiet);
+  }
+
+  & button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    margin: 5px;
+    border: 0;
+    border-radius: var(--corner);
+    background: var(--rust);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  /* One orange action in sight: with the order open, that is the signature. */
+  .has-order & button {
+    background: rgb(236 232 223 / 0.14);
+  }
+
+  & button:disabled {
+    opacity: 0.4;
+  }
+
+  & svg {
+    width: 18px;
+    height: 18px;
+  }
+}

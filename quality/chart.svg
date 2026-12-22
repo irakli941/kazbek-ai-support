@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 458" width="880" role="img" aria-label="What a right answer costs. The practice questions, one run for each model, 21 Dec 2026." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="880" height="458" rx="4" fill="#0d0e0f"/>
+<text x="32" y="44" font-size="18" fill="#ece8df" font-weight="600">What a right answer costs</text>
+<text x="32" y="66" font-size="13" fill="#ece8df" fill-opacity="0.62">The practice questions, one run for each model, 21 Dec 2026.</text>
+<line x1="84" x2="848" y1="396" y2="396" stroke="#ece8df" stroke-opacity="0.16"/>
+<text x="74" y="400" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="end">60%</text>
+<line x1="84" x2="848" y1="326" y2="326" stroke="#ece8df" stroke-opacity="0.16"/>
+<text x="74" y="330" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="end">70%</text>
+<line x1="84" x2="848" y1="256" y2="256" stroke="#ece8df" stroke-opacity="0.16"/>
+<text x="74" y="260" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="end">80%</text>
+<line x1="84" x2="848" y1="186" y2="186" stroke="#ece8df" stroke-opacity="0.16"/>
+<text x="74" y="190" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="end">90%</text>
+<line x1="84" x2="848" y1="116" y2="116" stroke="#ece8df" stroke-opacity="0.16"/>
+<text x="74" y="120" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="end">100%</text>
+<text x="84" y="418" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="middle">$0.00</text>
+<text x="236.8" y="418" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="middle">$0.05</text>
+<text x="389.6" y="418" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="middle">$0.10</text>
+<text x="542.4" y="418" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="middle">$0.15</text>
+<text x="695.2" y="418" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="middle">$0.20</text>
+<text x="848" y="418" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="middle">$0.25</text>
+<text x="848" y="440" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="end">list price of 1,000 answers</text>
+<text x="84" y="102" font-size="12" fill="#ece8df" fill-opacity="0.62">right answers, with the 95% range</text>
+<line x1="742.9" x2="742.9" y1="183.6" y2="124.3" stroke="#7f8388" stroke-width="1.5"/>
+<circle cx="742.9" cy="140.1" r="6" fill="#7f8388"/>
+<text x="728.93" y="141.138" font-size="14" fill="#ece8df" fill-opacity="0.62" text-anchor="end">Gemini 3.5 Flash-Lite</text>
+<text x="728.93" y="159.138" font-size="12" fill="#ece8df" fill-opacity="0.62" text-anchor="end">84 of 87 · $0.22</text>
+<line x1="284.5" x2="284.5" y1="194.6" y2="128.6" stroke="#ece8df" stroke-width="1.5"/>
+<circle cx="284.5" cy="148.2" r="6" fill="#ece8df"/>
+<text x="298.498" y="149.184" font-size="14" fill="#ece8df" font-weight="600">Gemma 4 26B</text>
+<text x="298.498" y="167.184" font-size="12" fill="#ece8df" fill-opacity="0.62">83 of 87 · $0.07</text>
+<line x1="289.0" x2="289.0" y1="337.3" y2="217.2" stroke="#7f8388" stroke-width="1.5"/>
+<circle cx="289.0" cy="268.9" r="6" fill="#7f8388"/>
+<text x="303.01" y="269.874" font-size="14" fill="#ece8df" fill-opacity="0.62">GLM 4.7 Flash</text>
+<text x="303.01" y="287.874" font-size="12" fill="#ece8df" fill-opacity="0.62">68 of 87 · $0.07</text>
+</svg>

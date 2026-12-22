@@ -1,0 +1,2 @@
+# Append-only logs: parallel branches each add a section at the end; keep both on merge.
+docs/decisions.md merge=union

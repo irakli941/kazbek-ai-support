@@ -1,0 +1,308 @@
+/* Kazbek: the colours, sizes and controls every page shares. README.md beside it says why. */
+
+:root {
+	--night: #0d0e0f;
+	--slope: #17181a;
+	--rock: #7f8388;
+	--snow: #ece8df;
+	--ember: #e8703a;
+	--glow: #ff9457;
+	--rust: #bd4f18;
+	--glacier: #6490e8;
+	--dawn: #e8bd54;
+	--ink: #141516;
+	--grey: #5c5f63;
+	--fold: #d9d3c6;
+
+	/* What a surface is made of. Paper swaps these, so a part is written once. */
+	--ground: var(--night);
+	--panel: var(--slope);
+	--text: var(--snow);
+	--quiet: rgb(236 232 223 / 0.62);
+	--line: rgb(236 232 223 / 0.16);
+	--line-strong: rgb(236 232 223 / 0.45);
+	--mark: var(--ember);
+
+	/* A set's tier, as an item has in a game: the higher, the rarer its colour. */
+	--tier-trail: var(--snow);
+	--tier-alpine: var(--glacier);
+	--tier-summit: var(--dawn);
+
+	--corner: 2px;
+	--corner-panel: 4px;
+	--edge: clamp(20px, 3.2vw, 44px);
+	--out: cubic-bezier(0.23, 1, 0.32, 1);
+	--press: 160ms;
+	--font: "Google Sans", system-ui, sans-serif;
+}
+
+.paper {
+	--ground: var(--snow);
+	--panel: #f6f3ec;
+	--text: var(--ink);
+	--quiet: var(--grey);
+	--line: rgb(20 21 22 / 0.14);
+	--line-strong: rgb(20 21 22 / 0.5);
+	/* Ember is too pale on paper (2.5 to 1). Rust reaches 4 to 1. */
+	--mark: var(--rust);
+	background: var(--ground);
+	color: var(--text);
+}
+
+:focus-visible {
+	outline: 2px solid var(--mark);
+	outline-offset: 2px;
+}
+
+/* A button is a label on a map: a rectangle and a hairline. */
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 18px;
+	border: 1px solid var(--text);
+	border-radius: var(--corner);
+	background: var(--text);
+	color: var(--ground);
+	font: 500 15px / 1.2 var(--font);
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		transform var(--press) var(--out),
+		background-color 120ms ease,
+		opacity 120ms ease;
+}
+
+.button.quiet {
+	border-color: var(--line-strong);
+	background: transparent;
+	color: var(--text);
+}
+
+/* The one main action of a page. A page has at most one. */
+.button.go {
+	border-color: var(--rust);
+	background: var(--rust);
+	color: #fff;
+}
+
+.button:active {
+	transform: scale(0.97);
+}
+
+.button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+/* A choice among a few is a scale bar: words on a line with a tick at each end. */
+.choices {
+	position: relative;
+	display: inline-flex;
+	border-bottom: 1px solid var(--line-strong);
+}
+
+.choices::before,
+.choices::after {
+	content: "";
+	position: absolute;
+	bottom: -4px;
+	width: 1px;
+	height: 8px;
+	background: var(--line-strong);
+}
+
+.choices::before {
+	left: 0;
+}
+
+.choices::after {
+	right: 0;
+}
+
+.choices > * {
+	position: relative;
+	padding: 6px 14px 8px;
+	border: 0;
+	background: none;
+	color: var(--quiet);
+	font: 500 13.5px / 1.3 var(--font);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color 120ms ease;
+}
+
+.choices > [aria-pressed="true"],
+.choices > [aria-current="true"] {
+	color: var(--text);
+}
+
+.choices > [aria-pressed="true"]::after,
+.choices > [aria-current="true"]::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 -2px;
+	height: 3px;
+	background: var(--text);
+}
+
+.link {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--line-strong);
+	text-underline-offset: 3px;
+	transition: text-decoration-color 120ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.button:hover:not(:disabled) {
+		opacity: 0.9;
+	}
+
+	.button.quiet:hover:not(:disabled) {
+		background: color-mix(in srgb, var(--text) 10%, transparent);
+		opacity: 1;
+	}
+
+	.choices > :hover {
+		color: var(--text);
+	}
+
+	.link:hover {
+		text-decoration-color: currentcolor;
+	}
+}
+
+/* A finger needs more room than a pointer. */
+@media (pointer: coarse) {
+	.button {
+		min-height: 44px;
+	}
+
+	.choices > * {
+		padding-block: 12px 14px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.button {
+		transition: none;
+	}
+
+	.button:active {
+		transform: none;
+	}
+}
+
+/* A set's tier. One of these on the card gives --tier to its frame, its mark and its drawings. */
+.tier-trail {
+	--tier: var(--tier-trail);
+}
+
+.tier-alpine {
+	--tier: var(--tier-alpine);
+}
+
+.tier-summit {
+	--tier: var(--tier-summit);
+}
+
+.tier-card {
+	border: 1px solid color-mix(in srgb, var(--tier) 22%, transparent);
+	border-radius: var(--corner-panel);
+	background: rgb(23 24 26 / 0.9);
+}
+
+.tier-slot {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1;
+	border: 1px solid color-mix(in srgb, var(--tier) 18%, transparent);
+	border-radius: var(--corner);
+}
+
+/* The frame grows with the tier: a bright top line for Alpine, and a glow as well for Summit. */
+.tier-alpine.tier-card {
+	border-color: color-mix(in srgb, var(--tier) 55%, transparent);
+	box-shadow: inset 0 1px 0 color-mix(in srgb, var(--tier) 60%, transparent);
+}
+
+.tier-alpine .tier-slot {
+	border-color: color-mix(in srgb, var(--tier) 38%, transparent);
+	background: linear-gradient(to top, color-mix(in srgb, var(--tier) 13%, transparent), transparent 70%);
+}
+
+.tier-summit.tier-card {
+	border-color: color-mix(in srgb, var(--tier) 80%, transparent);
+	box-shadow:
+		0 0 34px color-mix(in srgb, var(--tier) 16%, transparent),
+		inset 0 1px 0 color-mix(in srgb, var(--tier) 90%, transparent);
+}
+
+.tier-summit .tier-slot {
+	border-color: color-mix(in srgb, var(--tier) 55%, transparent);
+	background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--tier) 22%, transparent), transparent 72%);
+}
+
+/* A gear drawing from icons.svg: its lines take color, its body fill, and its details stroke. */
+.gear {
+	color: var(--text);
+	fill: var(--tier, var(--text));
+	stroke: var(--tier, var(--text));
+	stroke-width: 1.75;
+}
+
+.tier-summit .gear {
+	filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tier) 38%, transparent));
+}
+
+/* The card that opens over a piece of gear: a tier-stage with the big drawing, then tier-facts. */
+.tier-item {
+	width: 264px;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, var(--tier) 30%, transparent);
+	border-radius: var(--corner-panel);
+	background: var(--panel);
+	color: var(--text);
+	font: 400 14px / 1.45 var(--font);
+}
+
+.tier-alpine.tier-item {
+	border-color: color-mix(in srgb, var(--tier) 60%, transparent);
+}
+
+.tier-summit.tier-item {
+	border-color: var(--tier);
+	box-shadow: 0 0 40px color-mix(in srgb, var(--tier) 22%, transparent);
+}
+
+.tier-stage {
+	display: grid;
+	place-items: center;
+	height: 168px;
+	border-bottom: 1px solid color-mix(in srgb, var(--tier) 22%, transparent);
+}
+
+.tier-alpine .tier-stage {
+	background: linear-gradient(to top, color-mix(in srgb, var(--tier) 20%, transparent), transparent 80%);
+}
+
+.tier-summit .tier-stage {
+	background: radial-gradient(80% 90% at 50% 62%, color-mix(in srgb, var(--tier) 34%, transparent), transparent 78%);
+}
+
+/* Drawn large, the same line would be a marker's. */
+.tier-stage .gear {
+	width: 128px;
+	height: 128px;
+	stroke-width: 1.1;
+}
+
+.tier-facts {
+	display: grid;
+	gap: 4px;
+	padding: 14px 16px 16px;
+}

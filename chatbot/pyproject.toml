@@ -1,0 +1,91 @@
+[project]
+name = "chatbot"
+version = "0.1.0"
+description = "Answers shoppers from a shop's help pages, in English and Georgian, with citations."
+requires-python = ">=3.13"
+dependencies = [
+    "sentencepiece>=0.2.0",  # the search models' tokenizers; it used to come with mlx-lm
+    "fastapi>=0.168.3",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "sentence-transformers>=6.3.0",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+chatbot = "chatbot.web.__main__:main"
+label-answers = "chatbot.evals.labeling:main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.177.1",
+    "import-linter>=2.18",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "D",      # Comments say why, never what (CLAUDE.md): no docstring on every function.
+  "COM812", # The formatter owns commas, and ruff asks for this off beside it.
+  "CPY001", # The licence is one file for the whole repo.
+  "RUF001", # Georgian letters are text here, not look-alikes.
+  "RUF002",
+  "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+  "S101",    # pytest is written with assert.
+  "S603",    # Tests start only our own tools.
+  "PLR2004", # A test compares with plain numbers.
+  "TID251",  # Tests answer for the outside services with a fake transport.
+]
+"live/src/entry.py" = ["ANN", "INP001"] # The host's own objects carry no Python types.
+"src/chatbot/evals/**" = ["T201"] # Command-line tools: printing is their job.
+"src/chatbot/services/**" = ["TID251"] # The layer the rule below sends everyone to.
+
+# Our own rules (ADR 0003). tests/test_guardrails.py proves each one.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"httpx".msg = "Outside services are called only from chatbot.services, which checks each answer. Add a function there and call that."
+"requests".msg = "Outside services are called only from chatbot.services, which checks each answer. Add a function there, with httpx."
+"urllib.request".msg = "Outside services are called only from chatbot.services, which checks each answer. Add a function there, with httpx."
+"sentence_transformers".msg = "Models load only in chatbot.services, once. Use the embedder or reranker from there."
+
+[tool.mypy]
+strict = true
+warn_unreachable = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+filterwarnings = ["error"]
+xfail_strict = true
+
+[tool.importlinter]
+root_package = "chatbot"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Screens use services, services use core, never the other way round"
+type = "layers"
+layers = ["chatbot.web | chatbot.evals", "chatbot.services", "chatbot.core"]
+
+[[tool.importlinter.contracts]]
+name = "No import cycles"
+type = "acyclic_siblings"
+ancestors = ["chatbot"]

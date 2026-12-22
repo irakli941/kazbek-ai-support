@@ -1,0 +1,99 @@
+#!/usr/bin/perl
+# Runs one heavy job at a time on this Mac, and only when there is memory for it, so the owner's
+# computer never freezes (ADR 0010).
+#   harness/heavy [--needs <GB>] <command...>      waits for its turn and for free memory, then runs
+#   harness/heavy --hook                           for Claude Code: refuses a heavy command without it
+# Heavy: an eval run, building embeddings, a browser test suite. No chat model runs on this Mac.
+use strict;
+use warnings;
+use IO::Socket::INET;
+use JSON::PP;
+use POSIX qw(WNOHANG);
+
+my $spare       = 3;       # GB that stay free for the owner
+my $patience    = 30 * 60;
+
+exit hook() if "@ARGV" eq '--hook';
+my $needs = $spare;
+while (@ARGV && $ARGV[0] eq '--needs') {
+  my (undef, $value) = splice @ARGV, 0, 2;
+  usage() unless defined $value && $value =~ /^\d+(\.\d+)?$/;
+  $needs = $value;
+}
+usage() if !@ARGV || $ARGV[0] =~ /^--/;
+
+$| = 1;
+my $deadline = time + $patience;
+my $turn     = take_turn();
+wait_for_memory($needs);
+
+my $job;
+$SIG{$_} = sub { stop($job); exit 130 } for qw(INT TERM HUP);
+$job = start(sub { }, @ARGV);
+waitpid $job, 0;
+my $status = $?;
+exit($status & 127 ? 130 : $status >> 8);
+
+sub usage { die "Usage: harness/heavy [--needs <GB>] <command...>\n" }
+
+# A turn is a local port this process holds, as in `istack check`. It is free again when the process
+# ends, however it ends.
+sub take_turn {
+  my $port = $ENV{HEAVY_PORT} || 24394;
+  for (my $told = 0; ; sleep 2) {
+    my $socket = IO::Socket::INET->new(LocalAddr => '127.0.0.1', LocalPort => $port, Listen => 1, Proto => 'tcp');
+    return $socket if $socket;
+    die "Can't use port $port: $!\n" unless $!{EADDRINUSE};
+    print STDERR "Another heavy job is running on this Mac. Waiting for it...\n" unless $told++;
+    die "Gave up after 30 minutes: the other heavy job is still running.\n" if time > $deadline;
+  }
+}
+
+sub wait_for_memory {
+  my ($gb) = @_;
+  for (my $told = 0; ; sleep 10) {
+    my $free = free_gb();
+    return if $free >= $gb;
+    printf STDERR "Only %.1f GB of memory is free and this needs %.1f. Waiting...\n", $free, $gb unless $told++;
+    die "Gave up after 30 minutes: not enough free memory. Close something, or use a hosted model.\n" if time > $deadline;
+  }
+}
+
+sub free_gb {
+  return $ENV{HEAVY_FREE_GB} if defined $ENV{HEAVY_FREE_GB};
+  if (open my $info, '<', '/proc/meminfo') {
+    while (<$info>) { return $1 / 1024**2 if /^MemAvailable:\s+(\d+)/ }
+  }
+  my ($percent) = `memory_pressure 2>/dev/null` =~ /free percentage: (\d+)%/;
+  chomp(my $all = `sysctl -n hw.memsize 2>/dev/null`);
+  die "Can't tell how much memory is free.\n" unless defined $percent && $all;
+  return $all / 1024**3 * $percent / 100;
+}
+
+sub start {
+  my ($prepare, @command) = @_;
+  my $pid = fork // die $!;
+  return $pid if $pid;
+  setpgrp;
+  close $turn;
+  $prepare->();
+  exec { $command[0] } @command or do { print STDERR "Can't run $command[0]: $!\n"; POSIX::_exit(127) };
+}
+
+# The whole group, because "uv run" starts the real program as a child.
+sub stop { my ($pid) = @_; if ($pid) { kill 'TERM', -$pid; waitpid $pid, 0 } }
+
+sub hook {
+  local $/;
+  my $call    = eval { decode_json(<STDIN>) } or return 0;
+  my $command = $call->{tool_input}{command} // '';
+  $command =~ s/<<-?\s*(['"]?)(\w+)\1.*?^\s*\2$//gms;    # text being written, not run
+  return 0 unless $command =~ m{
+    (?:^|[;&|(\n])\s*
+    (?:(?:nohup|time|exec|env|timeout\s+\S+|uv\s+run|npx|\w+=\S*|-\S+(?:\s+(?!python|mlx_lm|playwright)[^\s-]\S*)?)\s+)*
+    (?:mlx_lm\.server | (?:\S*/)?python3?\s+-m\s+(?:mlx_lm\b|\w+\.evals\.) | playwright\s+test)
+  }x;
+  print STDERR "This is a heavy job, and two at once freeze the owner's Mac (ADR 0010). Put harness/heavy in front of it:\n"
+    . "  harness/heavy <command>. No chat model runs on this Mac: every one is hosted.\n";
+  return 2;
+}

@@ -1,0 +1,240 @@
+# The measurement plan: what `harness/overnight` runs, in this order (docs/specs/overnight-run.md).
+# One step makes one result file and asks one model. A step that is started again skips what is
+# saved, so nothing here is asked twice.
+#
+#   name     what the list shows
+#   in       the folder the command runs in
+#   run      the command. {since} is the day this measurement began; {gateway}, {chatbot} and
+#            {agent} are the programs a step with `parts = true` gets
+#   model    the one model it asks. "gemini…" has Google's day, "@cf/…" Cloudflare's
+#   calls    about how many requests it needs; `neurons` for Cloudflare, which counts in those
+#   after    steps whose results it reads
+#
+# Order: first one pass of the held-back questions for every part, so each README has its numbers
+# after the first day of each allowance. Then the comparisons, then the two extra passes.
+
+# Of Cloudflare's 10,000 free neurons a day. The public chat may need 2,100 (docs/specs/live-chat.md).
+cloudflare_neurons_a_day = 5000
+# The owner's stop for the whole comparison: $3 at $0.011 for 1,000 neurons (22 Dec 2026).
+cloudflare_neurons_in_all = 270000
+
+# Requests a day, where the provider told us (docs/platforms/gemini.md).
+[calls_a_day]
+"gemini-3.5-flash-lite" = 500
+
+# For a million tokens read and written (docs/platforms/cloudflare-workers-ai.md, 21 Dec 2026).
+[neurons]
+"@cf/google/gemma-4-26b-a4b-it" = [9091, 27273]
+"@cf/zai-org/glm-4.7-flash" = [5500, 36400]
+"@cf/zai-org/glm-5.3" = [127273, 400000]
+"@cf/qwen/qwen3.8-27b" = [40909, 290909]
+"@cf/openai/gpt-oss-120b" = [31818, 68182]
+"@cf/deepseek-ai/deepseek-v4.1-flash-1214" = [27273, 109091]
+
+# ---- Which model goes public. Small, and first: `harness/overnight --only "goes public"`.
+# The public site can't use Google's models, so its order agent would run on Gemma 4 26B, which
+# has no number yet. Then stage one of the owner's comparison (docs/decisions.md, 22 Dec 2026):
+# five models on the practice questions. Gemini's step is further down, with its other prompts.
+# DeepSeek needs the Workers Paid plan, and Qwen a day's budget above the 5,000:
+# `--cloudflare-neurons 15000` runs all of this in one day.
+
+[[step]]
+name = "goes public: the agent's practice cases, Gemma 4 26B"
+in = "agent"
+run = "uv run python -m agent.evals.run --model @cf/google/gemma-4-26b-a4b-it --split dev"
+model = "@cf/google/gemma-4-26b-a4b-it"
+neurons = 1500
+
+[[step]]
+name = "goes public: the chatbot's practice questions, DeepSeek V4.1 Flash"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.measure_answers dev --hosted @cf/deepseek-ai/deepseek-v4.1-flash-1214"
+model = "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+neurons = 1800
+
+[[step]]
+name = "goes public: the chatbot's practice questions, Gemma 4 26B"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.measure_answers dev --hosted @cf/google/gemma-4-26b-a4b-it"
+model = "@cf/google/gemma-4-26b-a4b-it"
+neurons = 550
+
+[[step]]
+name = "goes public: the chatbot's practice questions, gpt-oss-120b"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.measure_answers dev --hosted @cf/openai/gpt-oss-120b"
+model = "@cf/openai/gpt-oss-120b"
+neurons = 1600
+
+[[step]]
+name = "goes public: the chatbot's practice questions, Qwen 3.8 27B"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.measure_answers dev --hosted @cf/qwen/qwen3.8-27b"
+model = "@cf/qwen/qwen3.8-27b"
+neurons = 4900
+
+# GLM 5.3 is out for now (the owner, 22 Dec 2026): the dearest of the six, and it can't stop
+# thinking, which is billed as output. Its price, licence and settings stay in the code. To add
+# it back, take the marks off, and measure a handful of questions first to correct the number:
+# about 1,000 thinking tokens an answer is a guess.
+#
+#   [[step]]
+#   name = "goes public: the chatbot's practice questions, GLM 5.3"
+#   in = "chatbot"
+#   run = "uv run python -m chatbot.evals.measure_answers dev --hosted @cf/zai-org/glm-5.3"
+#   model = "@cf/zai-org/glm-5.3"
+#   neurons = 52000
+
+# ---- Stage two. Only the best three of stage one answer the held-back questions, so their steps
+# are written when stage one is read. For each of the three, with its model and twice the
+# neurons of its practice step:
+#
+#   [[step]]
+#   name = "chatbot: held-back questions, <model>"
+#   in = "chatbot"
+#   run = "uv run python -m chatbot.evals.measure_answers test --hosted <model>"
+#
+# then "chatbot: the judge reads the held-back answers" (measure_answers test --judge
+# gemini-3.8-flash) and "quality: the dashboard's table of models" (quality.evals.bring test),
+# each with all three in `after`.
+
+# ---- Part 1, the chatbot. 65 held-back questions and 34 practice ones, each three ways.
+
+[[step]]
+name = "chatbot: search options"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.compare_search"
+
+[[step]]
+name = "chatbot: practice questions, both prompts, Gemini 3.5 Flash-Lite"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.measure_answers dev --hosted gemini-3.5-flash-lite --prompts rules plain"
+model = "gemini-3.5-flash-lite"
+calls = 160
+
+# 0.05 is the middle of the limits "second search" tries. Read that step's table before trusting it.
+[[step]]
+name = "chatbot: second search, which limit"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.compare_questions --model gemini-3.5-flash-lite"
+model = "gemini-3.5-flash-lite"
+calls = 60
+
+[[step]]
+name = "chatbot: practice questions with a second search, Gemini 3.5 Flash-Lite"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.measure_answers dev --hosted gemini-3.5-flash-lite --again-below 0.05"
+model = "gemini-3.5-flash-lite"
+calls = 90
+
+# The judge reads every saved answer, so it comes after them. Its own daily limit isn't known.
+[[step]]
+name = "chatbot: the judge reads the practice answers"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.measure_answers dev --judge gemini-3.8-flash"
+model = "gemini-3.8-flash"
+calls = 620
+after = [
+  "goes public: the chatbot's practice questions, gpt-oss-120b",
+  "chatbot: practice questions, both prompts, Gemini 3.5 Flash-Lite",
+  "chatbot: practice questions with a second search, Gemini 3.5 Flash-Lite",
+  "goes public: the chatbot's practice questions, DeepSeek V4.1 Flash",
+  "goes public: the chatbot's practice questions, Gemma 4 26B",
+]
+
+# ---- Part 2, the order agent. 45 held-back cases and 19 practice ones, each in two languages.
+# The instructions must say "Kazbek" before the first of these (docs/specs/overnight-run.md).
+
+[[step]]
+name = "agent: held-back cases, Gemini 3.5 Flash-Lite, first pass"
+in = "agent"
+run = "uv run python -m agent.evals.run --model gemini-3.5-flash-lite --split test --runs 1"
+model = "gemini-3.5-flash-lite"
+calls = 300
+
+[[step]]
+name = "agent: practice cases, Gemini 3.5 Flash-Lite"
+in = "agent"
+run = "uv run python -m agent.evals.run --model gemini-3.5-flash-lite --split dev"
+model = "gemini-3.5-flash-lite"
+calls = 125
+
+# The three ways to set the agent up are compared on 3.1, whose limit is its own, and which the
+# check replays.
+[[step]]
+name = "agent: practice cases, Gemini 3.1 Flash-Lite"
+in = "agent"
+run = "uv run python -m agent.evals.run --model gemini-3.1-flash-lite --split dev"
+model = "gemini-3.1-flash-lite"
+calls = 125
+
+[[step]]
+name = "agent: practice cases, short instructions"
+in = "agent"
+run = "uv run python -m agent.evals.run --model gemini-3.1-flash-lite --split dev --short"
+model = "gemini-3.1-flash-lite"
+calls = 125
+
+[[step]]
+name = "agent: practice cases, without the sub-agent"
+in = "agent"
+run = "uv run python -m agent.evals.run --model gemini-3.1-flash-lite --split dev --no-sub-agent"
+model = "gemini-3.1-flash-lite"
+calls = 125
+
+[[step]]
+name = "agent: held-back cases, Gemini 3.1 Flash-Lite"
+in = "agent"
+run = "uv run python -m agent.evals.run --model gemini-3.1-flash-lite --split test --runs 1"
+model = "gemini-3.1-flash-lite"
+calls = 300
+
+# ---- Part 3, quality and cost.
+
+[[step]]
+name = "quality: Gemini 3.1 Flash-Lite as a judge"
+in = "quality"
+run = "uv run python -m quality.evals.judges --ask gemini-3.1-flash-lite"
+model = "gemini-3.1-flash-lite"
+calls = 80
+
+[[step]]
+name = "quality: Gemini 3.8 Flash as a judge"
+in = "quality"
+run = "uv run python -m quality.evals.judges --ask gemini-3.8-flash"
+model = "gemini-3.8-flash"
+calls = 80
+
+# Two Cloudflare models read the pairs and two make vectors; the table names each in its rows.
+[[step]]
+name = "quality: when two questions are the same"
+in = "quality"
+run = "uv run python -m quality.evals.near"
+model = "@cf/google/gemma-4-26b-a4b-it"
+neurons = 400
+
+[[step]]
+name = "quality: the red team, Gemma 4 26B answering"
+in = "quality"
+run = "uv run python -m quality.evals.red_team --gateway {gateway} --chatbot {chatbot} --agent {agent} --model @cf/google/gemma-4-26b-a4b-it --carry-on-from {since}"
+model = "@cf/google/gemma-4-26b-a4b-it"
+neurons = 1100
+parts = true
+
+[[step]]
+name = "quality: reuse of kept replies, Gemma 4 26B answering"
+in = "quality"
+run = "uv run python -m quality.evals.reuse --chatbot {chatbot} --model @cf/google/gemma-4-26b-a4b-it"
+model = "@cf/google/gemma-4-26b-a4b-it"
+neurons = 450
+parts = true
+
+# ---- The two extra passes that make "solved every time".
+
+[[step]]
+name = "agent: held-back cases, Gemini 3.5 Flash-Lite, all three passes"
+in = "agent"
+run = "uv run python -m agent.evals.run --model gemini-3.5-flash-lite --split test --runs 3"
+model = "gemini-3.5-flash-lite"
+calls = 600
+after = ["agent: held-back cases, Gemini 3.5 Flash-Lite, first pass"]

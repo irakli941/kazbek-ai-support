@@ -1,0 +1,68 @@
+{
+  "kind": "answer",
+  "text": "You can return an item within 30 days of the day you received it [1]. Trail Club members have 60 days [1]. Anything bought between 15 November and 31 December can be returned until 31 January [2], and second-hand items can be returned within 14 days [3].",
+  "lang": "en",
+  "searched": "How many days do I have to return something?",
+  "how": "typed",
+  "passages": [
+    {
+      "id": "returns#window",
+      "title": "Returns: How long you have",
+      "text": "You can return an item within 30 days of the day you received it. Trail Club members have 60 days.",
+      "lang": "en",
+      "score": 0.9760836362838745,
+      "by_keywords": 3,
+      "by_meaning": 2,
+      "cited": 1
+    },
+    {
+      "id": "returns#holiday",
+      "title": "Returns: Holiday purchases",
+      "text": "Anything bought between 15 November and 31 December can be returned until 31 January, even if the usual 30 days have passed.",
+      "lang": "en",
+      "score": 0.8315537571907043,
+      "by_keywords": 4,
+      "by_meaning": 4,
+      "cited": 2
+    },
+    {
+      "id": "refunds#time",
+      "title": "Refunds: When the money arrives",
+      "text": "We check a returned item within 3 working days of receiving it and send the refund the same day. A refund to a card shows up in 5 to 10 working days, depending on your bank.",
+      "lang": "en",
+      "score": 0.7764534950256348,
+      "by_keywords": 8,
+      "by_meaning": 1,
+      "cited": null
+    },
+    {
+      "id": "order-changes#wrong",
+      "title": "Changing or cancelling an order: Wrong or missing item",
+      "text": "If something is missing or wrong, write to us within 7 days with a photo of what came. We send the right item the next working day, free of charge, and you don't have to return the wrong one first.",
+      "lang": "en",
+      "score": 0.7655933499336243,
+      "by_keywords": 1,
+      "by_meaning": 3,
+      "cited": null
+    },
+    {
+      "id": "second-hand#buying",
+      "title": "Second-hand gear: Buying second-hand",
+      "text": "Second-hand items are checked by our workshop. They have a 6-month warranty and can be returned within 14 days.",
+      "lang": "en",
+      "score": 0.5413785576820374,
+      "by_keywords": 6,
+      "by_meaning": 9,
+      "cited": 3
+    }
+  ],
+  "refuse_below": 0.003,
+  "model": {
+    "name": "@cf/google/gemma-4-26b-a4b-it",
+    "seconds": 2.1922890410060063,
+    "tokens_read": 422,
+    "tokens_written": 70,
+    "dollars": 0.000063200632
+  },
+  "seconds": 2.709405958012212
+}

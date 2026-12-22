@@ -1,0 +1,18 @@
+{
+  // The live order agent (docs/specs/live-agent.md). It has no address of its own: the site's
+  // Worker, site/wrangler.jsonc, passes /api/agent/* on to it.
+  "name": "kazbek-agent",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "VISIT", "class_name": "Visit" },
+      { "name": "GATE", "class_name": "Gate" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Visit", "Gate"] }]
+}

@@ -1,0 +1,13 @@
+{
+  // The live chat (docs/specs/live-chat.md). It has no address of its own: the site's Worker,
+  // site/wrangler.jsonc, passes questions on to it.
+  "name": "kazbek-chat",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "CHAT", "class_name": "Chat" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Chat"] }]
+}

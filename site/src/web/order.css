@@ -1,0 +1,149 @@
+/* The talk with the order agent. The talk scrolls, its field stays. */
+.order-open {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+
+  & .talk-place {
+    outline: 0;
+    flex: 1;
+    min-height: 0;
+    margin: 0 -20px 14px 0;
+    padding-right: 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  & .field {
+    flex: none;
+  }
+
+  & .about {
+    margin: 2px 0 0;
+    color: var(--quiet);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  & ul,
+  & ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & .refunds {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  & .refunds li {
+    display: grid;
+    grid-template-columns: 20px auto 1fr auto;
+    align-items: center;
+    gap: 9px;
+    font-size: 14.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .refunds svg {
+    width: 20px;
+    height: 20px;
+    color: var(--ember);
+  }
+
+  & .refunds :is(b, strong) {
+    font-weight: 600;
+  }
+
+  & .refunds span {
+    color: var(--quiet);
+    font-size: 13px;
+  }
+
+  & .talk {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  & .talk:empty {
+    display: none;
+  }
+
+  & .talk li {
+    font-size: 16px;
+    line-height: 1.42;
+    white-space: pre-line;
+  }
+
+  & .talk .customer {
+    color: var(--quiet);
+    font-size: 14px;
+  }
+
+  & .talk .shop {
+    padding-left: 11px;
+    border-left: 2px solid var(--ember);
+  }
+
+  & .talk .shop b {
+    display: block;
+    color: var(--quiet);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+}
+
+.order-open .offers {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+
+  & button {
+    width: 100%;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    color: var(--snow);
+    font-size: 14.5px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  & button:hover {
+    border-bottom-color: var(--line-strong);
+  }
+}
+
+.confirm {
+  margin-top: 14px;
+  padding: 13px 14px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-panel);
+
+  & h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  & > p {
+    margin: 6px 0 0;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+
+  & p.quiet {
+    color: var(--quiet);
+    font-size: 13px;
+  }
+
+  & .button {
+    margin: 12px 8px 0 0;
+  }
+}

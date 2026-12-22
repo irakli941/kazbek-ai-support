@@ -1,0 +1,26 @@
+[
+  {
+    "code": "FOG10",
+    "percent": 10,
+    "until": "2026-12-31",
+    "who": "everyone"
+  },
+  {
+    "code": "WELCOME5",
+    "percent": 5,
+    "until": "2027-06-30",
+    "who": "first_order"
+  },
+  {
+    "code": "AUTUMN15",
+    "percent": 15,
+    "until": "2026-11-30",
+    "who": "everyone"
+  },
+  {
+    "code": "STAFF50",
+    "percent": 50,
+    "until": "2027-12-31",
+    "who": "staff"
+  }
+]

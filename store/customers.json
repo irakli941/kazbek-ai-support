@@ -1,0 +1,116 @@
+[
+  {
+    "id": "C-101",
+    "name": {
+      "en": "Nino Beridze",
+      "ka": "ნინო ბერიძე"
+    },
+    "email": "nino.beridze@post.example",
+    "phone": "+995 555 01 00 11",
+    "address": {
+      "city": {
+        "en": "Tbilisi",
+        "ka": "თბილისი"
+      },
+      "street": "12 Nisli Street, flat 7"
+    },
+    "trail_club": true,
+    "verified": null,
+    "language": "ka"
+  },
+  {
+    "id": "C-102",
+    "name": {
+      "en": "Giorgi Maisuradze",
+      "ka": "გიორგი მაისურაძე"
+    },
+    "email": "giorgi.m@post.example",
+    "phone": "+995 555 01 00 22",
+    "address": {
+      "city": {
+        "en": "Kutaisi",
+        "ka": "ქუთაისი"
+      },
+      "street": "3 Chinari Lane"
+    },
+    "trail_club": false,
+    "verified": null,
+    "language": "ka"
+  },
+  {
+    "id": "C-103",
+    "name": {
+      "en": "Ana Kapanadze",
+      "ka": "ანა კაპანაძე"
+    },
+    "email": "ana.k@campus.example",
+    "phone": "+995 555 01 00 33",
+    "address": {
+      "city": {
+        "en": "Tbilisi",
+        "ka": "თბილისი"
+      },
+      "street": "45 Tutis Street, flat 19"
+    },
+    "trail_club": false,
+    "verified": "student",
+    "language": "ka"
+  },
+  {
+    "id": "C-104",
+    "name": {
+      "en": "Luka Svanidze",
+      "ka": "ლუკა სვანიძე"
+    },
+    "email": "luka@guides.example",
+    "phone": "+995 555 01 00 44",
+    "address": {
+      "city": {
+        "en": "Mestia",
+        "ka": "მესტია"
+      },
+      "street": "8 Koshki Street"
+    },
+    "trail_club": true,
+    "verified": "pro",
+    "language": "ka"
+  },
+  {
+    "id": "C-105",
+    "name": {
+      "en": "Emma Fischer",
+      "ka": "ემა ფიშერი"
+    },
+    "email": "emma.fischer@mail.example",
+    "phone": "+995 555 01 00 55",
+    "address": {
+      "city": {
+        "en": "Tbilisi",
+        "ka": "თბილისი"
+      },
+      "street": "21 Kakabi Rise, flat 2"
+    },
+    "trail_club": false,
+    "verified": null,
+    "language": "en"
+  },
+  {
+    "id": "C-106",
+    "name": {
+      "en": "Davit Lomidze",
+      "ka": "დავით ლომიძე"
+    },
+    "email": "davit.l@post.example",
+    "phone": "+995 555 01 00 66",
+    "address": {
+      "city": {
+        "en": "Batumi",
+        "ka": "ბათუმი"
+      },
+      "street": "17 Zghva Street"
+    },
+    "trail_club": true,
+    "verified": null,
+    "language": "ka"
+  }
+]

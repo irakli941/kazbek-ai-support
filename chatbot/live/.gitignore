@@ -1,0 +1,6 @@
+src/chatbot/
+src/shop_data.py
+python_modules/
+.venv-workers/
+.wrangler/
+pylock.toml

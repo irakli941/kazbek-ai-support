@@ -1,0 +1,317 @@
+{
+  "groups": [
+    {
+      "id": "carry",
+      "name": {
+        "en": "Carry",
+        "ka": "სატარებელი"
+      },
+      "slots": [
+        "pack",
+        "poles"
+      ]
+    },
+    {
+      "id": "shelter",
+      "name": {
+        "en": "Shelter",
+        "ka": "ღამისთვის"
+      },
+      "slots": [
+        "tent",
+        "sleeping-bag",
+        "mat"
+      ]
+    },
+    {
+      "id": "wear",
+      "name": {
+        "en": "Wear",
+        "ka": "ჩასაცმელი"
+      },
+      "slots": [
+        "boots",
+        "shell",
+        "down-jacket",
+        "fleece",
+        "gloves",
+        "glasses"
+      ]
+    },
+    {
+      "id": "climb",
+      "name": {
+        "en": "Climb",
+        "ka": "ასასვლელი"
+      },
+      "slots": [
+        "crampons",
+        "ice-axe",
+        "harness",
+        "helmet",
+        "rope"
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": {
+        "en": "Kitchen",
+        "ka": "სამზარეულო"
+      },
+      "slots": [
+        "stove",
+        "gas",
+        "pot"
+      ]
+    },
+    {
+      "id": "essentials",
+      "name": {
+        "en": "Essentials",
+        "ka": "აუცილებელი"
+      },
+      "slots": [
+        "headlamp",
+        "water-filter",
+        "first-aid"
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "trail",
+      "name": {
+        "en": "Trail",
+        "ka": "ბილიკი"
+      },
+      "days": [
+        1,
+        1
+      ],
+      "for": {
+        "en": "A day's walk from Gergeti church to the Sabertse pass and back.",
+        "ka": "ერთდღიანი ლაშქრობა გერგეტის სამებიდან საბერწის უღელტეხილამდე და უკან."
+      },
+      "items": [
+        {
+          "sku": "PACK-GZA28",
+          "quantity": 1
+        },
+        {
+          "sku": "POL-JOKHI",
+          "quantity": 1
+        },
+        {
+          "sku": "BOOT-KLDE",
+          "quantity": 1
+        },
+        {
+          "sku": "JKT-NISLIL",
+          "quantity": 1
+        },
+        {
+          "sku": "FLC-TBILI",
+          "quantity": 1
+        },
+        {
+          "sku": "LMP-400",
+          "quantity": 1
+        },
+        {
+          "sku": "FLT-TSKARO",
+          "quantity": 1
+        },
+        {
+          "sku": "AID-KIT",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "alpine",
+      "name": {
+        "en": "Alpine",
+        "ka": "ალპური"
+      },
+      "days": [
+        2,
+        2
+      ],
+      "for": {
+        "en": "Two days to Bethlemi hut across the tongue of the Gergeti glacier, with a cold night at 3,650 m.",
+        "ka": "ორი დღე ბეთლემის ქოხამდე გერგეტის მყინვარის ენის გავლით, ცივი ღამით 3650 მეტრზე."
+      },
+      "items": [
+        {
+          "sku": "PACK-GZA45",
+          "quantity": 1
+        },
+        {
+          "sku": "POL-SNOW",
+          "quantity": 1
+        },
+        {
+          "sku": "TENT-MTA2W",
+          "quantity": 1
+        },
+        {
+          "sku": "BAG-TOV10",
+          "quantity": 1
+        },
+        {
+          "sku": "MAT-BALIAIR",
+          "quantity": 1
+        },
+        {
+          "sku": "BOOT-KLDEALP",
+          "quantity": 1
+        },
+        {
+          "sku": "JKT-NISLI",
+          "quantity": 1
+        },
+        {
+          "sku": "JKT-BUDE",
+          "quantity": 1
+        },
+        {
+          "sku": "FLC-HOOD",
+          "quantity": 1
+        },
+        {
+          "sku": "GLV-WARM",
+          "quantity": 1
+        },
+        {
+          "sku": "GLS-ICE",
+          "quantity": 1
+        },
+        {
+          "sku": "CRM-TOROLA",
+          "quantity": 1
+        },
+        {
+          "sku": "STV-ALO",
+          "quantity": 1
+        },
+        {
+          "sku": "GAS-230",
+          "quantity": 1
+        },
+        {
+          "sku": "POT-SET",
+          "quantity": 1
+        },
+        {
+          "sku": "LMP-900",
+          "quantity": 1
+        },
+        {
+          "sku": "AID-MTN",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "summit",
+      "name": {
+        "en": "Summit",
+        "ka": "მწვერვალი"
+      },
+      "days": [
+        4,
+        5
+      ],
+      "for": {
+        "en": "The top of Kazbek by the normal route: four to five days, roped on the glacier, with a guide.",
+        "ka": "მყინვარწვერის მწვერვალი ჩვეულებრივი მარშრუტით: ოთხი-ხუთი დღე, მყინვარზე თოკით შეკრული, გამყოლთან ერთად."
+      },
+      "items": [
+        {
+          "sku": "PACK-GZA65",
+          "quantity": 1
+        },
+        {
+          "sku": "POL-JOKHIC",
+          "quantity": 1
+        },
+        {
+          "sku": "TENT-EXP",
+          "quantity": 1
+        },
+        {
+          "sku": "BAG-TOV20",
+          "quantity": 1
+        },
+        {
+          "sku": "MAT-EXP",
+          "quantity": 1
+        },
+        {
+          "sku": "BOOT-DBL",
+          "quantity": 1
+        },
+        {
+          "sku": "JKT-EXP",
+          "quantity": 1
+        },
+        {
+          "sku": "JKT-PARKA",
+          "quantity": 1
+        },
+        {
+          "sku": "FLC-MID",
+          "quantity": 1
+        },
+        {
+          "sku": "GLV-MITT",
+          "quantity": 1
+        },
+        {
+          "sku": "GLS-GOG",
+          "quantity": 1
+        },
+        {
+          "sku": "CRM-AUTO",
+          "quantity": 1
+        },
+        {
+          "sku": "AXE-ICE",
+          "quantity": 1
+        },
+        {
+          "sku": "HRN-SIT",
+          "quantity": 1
+        },
+        {
+          "sku": "HLM-ROCK",
+          "quantity": 1
+        },
+        {
+          "sku": "ROPE-30",
+          "quantity": 1
+        },
+        {
+          "sku": "STV-SYS",
+          "quantity": 1
+        },
+        {
+          "sku": "GAS-WIN",
+          "quantity": 2
+        },
+        {
+          "sku": "POT-TI",
+          "quantity": 1
+        },
+        {
+          "sku": "LMP-PACK",
+          "quantity": 1
+        },
+        {
+          "sku": "AID-EXP",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

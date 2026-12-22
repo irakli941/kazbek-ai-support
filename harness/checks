@@ -1,0 +1,54 @@
+# What `istack check` runs before every merge, in order. Any command in any language:
+#   check <name>: <command>
+# The formatter, given one file at a time. Claude Code runs it after each edit (`istack format-edited`):
+#   format: <command that formats the files named after it>
+# Files people see. A PR that changes one shows the changed screens, or says why not:
+#   screens: <folder or file>
+
+# The rules this project is checked by. A newer istack still checks it the same way.
+istack: 1
+
+check docs: istack docs
+check harness: istack doctor
+# This project's own guards, which istack doesn't know: the extra hard blocks, one heavy job at a time.
+check guards: harness/selftest
+# The measurement run, readme and public-copy tools, with the chatbot's ruff and mypy and its own strict settings.
+check harness-lint: cd chatbot && uv run ruff check ../harness/overnight ../harness/readme-numbers ../harness/publish && uv run ruff format --check ../harness/overnight ../harness/readme-numbers ../harness/publish && uv run mypy --strict ../harness/overnight && uv run mypy --strict ../harness/readme-numbers && uv run mypy --strict ../harness/publish
+# Every README's badges, tables and charts are what the saved runs give (rule 8). It reads files only.
+check readme-numbers: harness/readme-numbers --check
+# What the public repo would get has no private detail, dead link or key; it builds in a temp folder and pushes nothing.
+check public-copy: harness/publish --check
+
+# One block per part. Lint is the strictest setting, plus our own rules, with warnings as errors.
+# The formatter gets every edited file, so it picks the Python ones and uses that part's own ruff,
+# and the demo site's own files and uses its Biome.
+format: f() { case $1 in *.py) cd "$(dirname "$1")" && uv run ruff format "$1" ;; */site/*.ts|*/site/*.css|*/site/*.html|*/site/*.json|*/site/*.jsonc) cd "${1%%/site/*}/site" && node_modules/.bin/biome format --write "$1" ;; esac; }; f
+check format: cd chatbot && uv run ruff format --check
+check lint: cd chatbot && uv run ruff check && uv run lint-imports && npx --yes @biomejs/biome@2.6.11 lint --error-on-warnings
+check types: cd chatbot && uv run mypy
+check test: cd chatbot && uv run pytest -q
+# Stops a merge that makes search worse. It loads the search models, so it waits for its turn.
+check search: cd chatbot && ../harness/heavy uv run python -m chatbot.evals.gate
+screens: chatbot/src/chatbot/web/static
+
+check agent-format: cd agent && uv run ruff format --check
+check agent-lint: cd agent && uv run ruff check && uv run lint-imports
+check agent-types: cd agent && uv run mypy
+check agent-test: cd agent && uv run pytest -q
+check agent-replay: cd agent && uv run python -m agent.evals.replay
+
+check quality-format: cd quality && uv run ruff format --check
+check quality-lint: cd quality && uv run ruff check && uv run lint-imports && npx --yes @biomejs/biome@2.6.11 lint --error-on-warnings
+check quality-types: cd quality && uv run mypy
+check quality-test: cd quality && uv run pytest -q
+screens: quality/src/quality/web/static
+
+# The demo site (`cd site && npm ci` first). Biome checks the format and the lint in one go.
+check site-lint: cd site && npm run --silent lint
+check site-types: cd site && npm run --silent types
+check site-test: cd site && npm test --silent
+check site-build: cd site && npx vite build --logLevel error --outDir node_modules/.check-build --emptyOutDir
+# The scripts that bake the terrain and the brand's pictures, with the chatbot's ruff and their own strict settings.
+check site-tools: cd chatbot && uv run ruff check ../site/tools && uv run ruff format --check ../site/tools
+screens: site/src/web
+screens: site/index.html

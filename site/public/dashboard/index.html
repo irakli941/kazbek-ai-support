@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-public>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Kazbek: quality and cost</title>
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="preload" href="google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="brand/brand.css">
+<link rel="stylesheet" href="style.css">
+<script src="page.js" type="module"></script>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="#sky"><img src="brand/logo-white.svg" alt="Kazbek" width="126" height="28"></a>
+  <nav class="jump" id="nav"></nav>
+  <nav class="choices" id="languages" aria-label="Language / ენა">
+    <a href="?lang=en" lang="en" hreflang="en" data-lang="en">English</a>
+    <a href="?lang=ka" lang="ka" hreflang="ka" data-lang="ka">ქართული</a>
+  </nav>
+</header>
+<main>
+  <section class="sky" id="sky">
+    <div class="told">
+      <h1 data-words="title"></h1>
+      <div id="periods"></div>
+      <div class="numbers" id="numbers" aria-live="polite"></div>
+      <p class="stale" id="stale" hidden></p>
+      <div class="key" id="key"></div>
+    </div>
+    <div class="seen">
+      <div class="facts" id="facts" aria-live="polite"></div>
+      <div class="plot" id="plot"></div>
+    </div>
+  </section>
+  <div id="sections"></div>
+</main>
+<footer class="foot"><p class="wide small" id="foot"></p></footer>
+</body>
+</html>

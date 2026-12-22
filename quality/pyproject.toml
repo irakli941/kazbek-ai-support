@@ -1,0 +1,88 @@
+[project]
+name = "quality"
+version = "0.1.0"
+description = "A gateway in front of the models, judges that are checked themselves, a red team, and a dashboard of quality and cost."
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.3",
+    "httpx2>=2.18.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+quality = "quality.web.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.177.1",
+    "import-linter>=2.18",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "D",      # Comments say why, never what (CLAUDE.md): no docstring on every function.
+  "COM812", # The formatter owns commas, and ruff asks for this off beside it.
+  "CPY001", # The licence is one file for the whole repo.
+  "RUF001", # Georgian letters are text here, not look-alikes.
+  "RUF002",
+  "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+  "S101",    # pytest is written with assert.
+  "S603",    # Tests start only our own tools.
+  "PLR2004", # A test compares with plain numbers.
+  "TID251",  # Tests answer for the outside services with a fake transport.
+]
+"src/quality/evals/**" = ["T201"] # Command-line tools: printing is their job.
+"src/quality/services/**" = ["TID251"] # The layer the rule below sends everyone to.
+
+# Our own rules (ADR 0003). tests/test_guardrails.py proves each one.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"httpx".msg = "One HTTP client is enough: use httpx2, and only in quality.services."
+"httpx2".msg = "Outside services are called only from quality.services, which checks each answer. Add a function there and call that."
+"requests".msg = "Outside services are called only from quality.services, which checks each answer. Add a function there, with httpx2."
+"urllib.request".msg = "Outside services are called only from quality.services, which checks each answer. Add a function there, with httpx2."
+"sqlite3".msg = "Only quality.services.traces opens the database, which must never hold a chat's text. Add a function there."
+
+[tool.mypy]
+strict = true
+warn_unreachable = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+filterwarnings = ["error"]
+xfail_strict = true
+
+[tool.importlinter]
+root_package = "quality"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Screens use services, services use core, never the other way round"
+type = "layers"
+layers = ["quality.web | quality.evals", "quality.services", "quality.core"]
+
+[[tool.importlinter.contracts]]
+name = "No import cycles"
+type = "acyclic_siblings"
+ancestors = ["quality"]

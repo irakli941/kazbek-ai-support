@@ -1,0 +1,16 @@
+# The same strict setting as the Python parts: every rule, each exception with its reason.
+line-length = 100
+target-version = "py313"
+
+[lint]
+select = ["ALL"]
+ignore = [
+  "D",      # Comments say why, never what (CLAUDE.md): no docstring on every function.
+  "COM812", # The formatter owns commas, and ruff asks for this off beside it.
+  "CPY001", # The licence is one file for the whole repo.
+  "T201",   # A command-line tool: printing is its job.
+  "INP001", # One script run by uv, not a package.
+  "S603",   # It starts only the commands of our own plan.
+  "S607",   # uv, caffeinate and pmset are found on the path, wherever this runs.
+  "DTZ005", # Times are shown to the owner in the Mac's own zone.
+]

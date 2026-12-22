@@ -1,0 +1,152 @@
+/* The names on the mountain. Each stands on a hairline pole over its light. */
+.sign {
+  --pole: 30px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: 262px;
+  padding: 0 0 var(--pole);
+  border: 0;
+  background: linear-gradient(var(--line-strong) 0 0) 50% 100% / 1px calc(var(--pole) - 9px) no-repeat content-box;
+  background-origin: border-box;
+  background-clip: border-box;
+  background-position-y: calc(100% - 9px);
+  color: var(--snow);
+  translate: calc(var(--x) - 50%) calc(var(--y) - 100%);
+  cursor: pointer;
+  transition: opacity 240ms ease;
+
+  & > span {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 0 12px;
+    padding: 7px 7px 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--corner);
+    background: rgb(13 14 15 / 0.78);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    transition: border-color 120ms ease;
+  }
+
+  & b {
+    color: var(--tier);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+
+  & small {
+    font-size: 12.5px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & svg {
+    grid-area: 1 / 2 / 3;
+    width: 30px;
+    height: 30px;
+    padding: 7px;
+    border-radius: 2px;
+    background: rgb(234 232 223 / 0.14);
+    transition: background-color 120ms ease;
+  }
+
+  &:is(:hover, .pointed, :focus-visible) svg {
+    background: var(--rust);
+  }
+
+  &:is(:hover, .pointed, [aria-pressed="true"]) > span {
+    border-color: var(--line-strong);
+  }
+
+  &.typed:not(.pointed, [aria-pressed="true"], :focus-visible, .fresh),
+  &.away {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* The two lower names stand beside their lights, clear of the route and of the snow above them. */
+.sign:is(.tier-trail, .tier-alpine) {
+  --lead: 34px;
+
+  padding: 0 0 0 var(--lead);
+  background: linear-gradient(var(--line-strong) 0 0) 12px 50% / calc(var(--lead) - 12px) 1px no-repeat border-box;
+  translate: var(--x) calc(var(--y) - 50%);
+}
+
+/* The receipt lies where the names are. */
+.has-order:has(.receipt) .sign {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 899px) {
+  .sign {
+    --pole: 20px;
+
+    & > span {
+      padding: 5px 9px 6px;
+    }
+
+    & b {
+      font-size: 14.5px;
+    }
+
+    & small {
+      font-size: 11.5px;
+    }
+
+    & svg {
+      display: none;
+    }
+  }
+
+  /* No room beside the light for the place too; the card has it. */
+  .sign:is(.tier-trail, .tier-alpine) {
+    --lead: 26px;
+
+    & > span {
+      display: block;
+    }
+
+    & small {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign {
+    transition: none;
+  }
+}
+
+/* A replayed question passes under the stops' names, so they stay readable. On a phone there is no
+   room for its words beside them: it is a light only, and the card says "Replay". */
+.sign.replayed:not(.pointed, :focus-visible, [aria-pressed="true"]) {
+  z-index: 0;
+}
+
+@media (max-width: 899px) {
+  .sign.replayed.fresh:not(.pointed, :focus-visible, [aria-pressed="true"]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* "Replay" over the words of a question the page played by itself, here and in the card. */
+.replay-mark {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 400;
+}

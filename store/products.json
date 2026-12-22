@@ -1,0 +1,1161 @@
+[
+  {
+    "sku": "TENT-MTA2",
+    "category": "tent",
+    "slot": "tent",
+    "name": {
+      "en": "Tent, 2 people",
+      "ka": "კარავი, 2-ადგილიანი"
+    },
+    "price_gel": 690,
+    "weight_g": 2100,
+    "rating": {
+      "en": "3 seasons",
+      "ka": "3 სეზონი"
+    },
+    "specs": {
+      "people": 2,
+      "seasons": 3
+    },
+    "description": {
+      "en": "A 3-season tent for two people, with two doors and one porch. Outer tent 3,000 mm, floor 5,000 mm. Good from April to October.",
+      "ka": "3-სეზონიანი კარავი ორი ადამიანისთვის, ორი შესასვლელითა და ერთი ტამბურით. გარე კარავი 3000 მმ, იატაკი 5000 მმ. კარგია აპრილიდან ოქტომბრამდე."
+    }
+  },
+  {
+    "sku": "TENT-MTA3",
+    "category": "tent",
+    "slot": "tent",
+    "name": {
+      "en": "Tent, 3 people",
+      "ka": "კარავი, 3-ადგილიანი"
+    },
+    "price_gel": 840,
+    "weight_g": 2700,
+    "rating": {
+      "en": "3 seasons",
+      "ka": "3 სეზონი"
+    },
+    "specs": {
+      "people": 3,
+      "seasons": 3
+    },
+    "description": {
+      "en": "The same tent for three people, with two doors and two porches. A 3-season tent with a 3,000 mm outer and a 5,000 mm floor.",
+      "ka": "იგივე კარავი სამი ადამიანისთვის, ორი შესასვლელითა და ორი ტამბურით. 3-სეზონიანი კარავი, გარე ნაწილი 3000 მმ, იატაკი 5000 მმ."
+    }
+  },
+  {
+    "sku": "TENT-MTA2W",
+    "category": "tent",
+    "slot": "tent",
+    "name": {
+      "en": "Winter tent, 2 people",
+      "ka": "ზამთრის კარავი, 2-ადგილიანი"
+    },
+    "price_gel": 1290,
+    "weight_g": 3200,
+    "rating": {
+      "en": "4 seasons",
+      "ka": "4 სეზონი"
+    },
+    "specs": {
+      "people": 2,
+      "seasons": 4
+    },
+    "description": {
+      "en": "A 4-season tent for two people, for snow and strong wind. Four crossing poles, snow flaps, outer 5,000 mm, floor 10,000 mm.",
+      "ka": "4-სეზონიანი კარავი ორი ადამიანისთვის, თოვლისა და ძლიერი ქარისთვის. ოთხი გადაჯვარედინებული ძელი, თოვლის კალთები, გარე ნაწილი 5000 მმ, იატაკი 10000 მმ."
+    }
+  },
+  {
+    "sku": "BAG-TOV8",
+    "category": "sleeping bag",
+    "slot": "sleeping-bag",
+    "name": {
+      "en": "Sleeping bag, +8°C",
+      "ka": "საძილე ტომარა, +8°C"
+    },
+    "price_gel": 190,
+    "weight_g": 750,
+    "rating": {
+      "en": "Comfort +8°C",
+      "ka": "კომფორტი +8°C"
+    },
+    "specs": {
+      "comfort_c": 8,
+      "limit_c": 3,
+      "fill": "synthetic"
+    },
+    "description": {
+      "en": "A light synthetic summer bag. Comfort +8°C, limit +3°C. Packs to the size of a melon.",
+      "ka": "მსუბუქი სინთეტიკური ტომარა ზაფხულისთვის. კომფორტი +8°C, ზღვარი +3°C. ნესვის ზომამდე იკეცება."
+    }
+  },
+  {
+    "sku": "BAG-TOV0",
+    "category": "sleeping bag",
+    "slot": "sleeping-bag",
+    "name": {
+      "en": "Sleeping bag, 0°C",
+      "ka": "საძილე ტომარა, 0°C"
+    },
+    "price_gel": 320,
+    "weight_g": 1400,
+    "rating": {
+      "en": "Comfort 0°C",
+      "ka": "კომფორტი 0°C"
+    },
+    "specs": {
+      "comfort_c": 0,
+      "limit_c": -6,
+      "fill": "synthetic"
+    },
+    "description": {
+      "en": "A synthetic bag for spring and autumn. Comfort 0°C, limit -6°C. Still warms when damp.",
+      "ka": "სინთეტიკური ტომარა გაზაფხულისა და შემოდგომისთვის. კომფორტი 0°C, ზღვარი -6°C. ნესტიანიც ათბობს."
+    }
+  },
+  {
+    "sku": "BAG-TOV10",
+    "category": "sleeping bag",
+    "slot": "sleeping-bag",
+    "name": {
+      "en": "Sleeping bag, -10°C",
+      "ka": "საძილე ტომარა, -10°C"
+    },
+    "price_gel": 780,
+    "weight_g": 1200,
+    "rating": {
+      "en": "Comfort -10°C",
+      "ka": "კომფორტი -10°C"
+    },
+    "specs": {
+      "comfort_c": -10,
+      "limit_c": -17,
+      "fill": "down"
+    },
+    "description": {
+      "en": "A down bag for winter nights. Comfort -10°C, limit -17°C. 700-fill duck down.",
+      "ka": "ბუმბულის ტომარა ზამთრის ღამეებისთვის. კომფორტი -10°C, ზღვარი -17°C. იხვის ბუმბული, 700 ფილი."
+    }
+  },
+  {
+    "sku": "MAT-BALI",
+    "category": "mat",
+    "slot": "mat",
+    "name": {
+      "en": "Foam mat",
+      "ka": "პარალონი"
+    },
+    "price_gel": 60,
+    "weight_g": 410,
+    "rating": {
+      "en": "R-value 2.0",
+      "ka": "R-მაჩვენებელი 2.0"
+    },
+    "specs": {
+      "r_value": 2.0
+    },
+    "description": {
+      "en": "A folding foam mat for summer, R-value 2.0. Can't be punctured.",
+      "ka": "დასაკეცი პარალონი ზაფხულისთვის, R მაჩვენებელი 2,0. არ იხვრიტება."
+    }
+  },
+  {
+    "sku": "MAT-BALIAIR",
+    "category": "mat",
+    "slot": "mat",
+    "name": {
+      "en": "Insulated air mat",
+      "ka": "გასაბერი პარალონი"
+    },
+    "price_gel": 240,
+    "weight_g": 520,
+    "rating": {
+      "en": "R-value 4.2",
+      "ka": "R-მაჩვენებელი 4.2"
+    },
+    "specs": {
+      "r_value": 4.2
+    },
+    "description": {
+      "en": "An inflatable mat for snow and cold ground, R-value 4.2. Comes with a pump sack and a repair kit.",
+      "ka": "გასაბერი პარალონი თოვლისა და ცივი მიწისთვის, R მაჩვენებელი 4,2. მოყვება გასაბერი ტომარა და სარემონტო ნაკრები."
+    }
+  },
+  {
+    "sku": "PACK-GZA28",
+    "category": "backpack",
+    "slot": "pack",
+    "name": {
+      "en": "Day pack, 28 L",
+      "ka": "ზურგჩანთა, 28 ლ"
+    },
+    "price_gel": 260,
+    "weight_g": 980,
+    "rating": {
+      "en": "28 litres",
+      "ka": "28 ლიტრი"
+    },
+    "specs": {
+      "litres": 28,
+      "rain_cover": false
+    },
+    "description": {
+      "en": "A day pack, 28 litres, with a pocket for a water bladder. The rain cover is sold separately for 35 GEL.",
+      "ka": "ერთდღიანი ზურგჩანთა, 28 ლიტრი, წყლის რეზერვუარის ჯიბით. წვიმის საფარი ცალკე იყიდება 35 ლარად."
+    }
+  },
+  {
+    "sku": "PACK-GZA45",
+    "category": "backpack",
+    "slot": "pack",
+    "name": {
+      "en": "Backpack, 45 L",
+      "ka": "ზურგჩანთა, 45 ლ"
+    },
+    "price_gel": 420,
+    "weight_g": 1500,
+    "rating": {
+      "en": "45 litres",
+      "ka": "45 ლიტრი"
+    },
+    "specs": {
+      "litres": 45,
+      "rain_cover": true
+    },
+    "description": {
+      "en": "A 45-litre pack for two or three days. Back length adjusts from 42 to 52 cm. A rain cover is included.",
+      "ka": "45-ლიტრიანი ზურგჩანთა ორი ან სამი დღისთვის. ზურგის სიგრძე რეგულირდება 42-დან 52 სმ-მდე. წვიმის საფარი მოყვება."
+    }
+  },
+  {
+    "sku": "PACK-GZA65",
+    "category": "backpack",
+    "slot": "pack",
+    "name": {
+      "en": "Backpack, 65 L",
+      "ka": "ზურგჩანთა, 65 ლ"
+    },
+    "price_gel": 560,
+    "weight_g": 1900,
+    "rating": {
+      "en": "65 litres",
+      "ka": "65 ლიტრი"
+    },
+    "specs": {
+      "litres": 65,
+      "rain_cover": true
+    },
+    "description": {
+      "en": "A 65-litre pack for a week or more, comfortable up to 20 kg. A rain cover is included, and the lid turns into a small day bag.",
+      "ka": "65-ლიტრიანი ზურგჩანთა კვირაზე და მეტ ხანს, მოსახერხებელია 20 კგ-მდე. წვიმის საფარი მოყვება, თავსახური კი პატარა ჩანთად იქცევა."
+    }
+  },
+  {
+    "sku": "BOOT-BILIK",
+    "category": "boots",
+    "slot": "boots",
+    "name": {
+      "en": "Low hiking shoes",
+      "ka": "დაბალი სალაშქრო ფეხსაცმელი"
+    },
+    "price_gel": 310,
+    "weight_g": 720,
+    "rating": {
+      "en": "Dry paths",
+      "ka": "მშრალი ბილიკები"
+    },
+    "specs": {
+      "waterproof": false,
+      "crampons": "none"
+    },
+    "description": {
+      "en": "A low approach shoe with a sticky sole for dry rock and paths. It has no membrane, so it isn't waterproof.",
+      "ka": "დაბალი ფეხსაცმელი წებოვანი ძირით, მშრალი კლდისა და ბილიკებისთვის. მემბრანა არ აქვს, ამიტომ წყალგაუმტარი არ არის."
+    }
+  },
+  {
+    "sku": "BOOT-KLDE",
+    "category": "boots",
+    "slot": "boots",
+    "name": {
+      "en": "Waterproof hiking boots",
+      "ka": "წყალგაუმტარი სალაშქრო ფეხსაცმელი"
+    },
+    "price_gel": 480,
+    "weight_g": 1100,
+    "rating": {
+      "en": "Waterproof",
+      "ka": "წყალგაუმტარი"
+    },
+    "specs": {
+      "waterproof": true,
+      "crampons": "strap-on"
+    },
+    "description": {
+      "en": "A waterproof hiking boot for a loaded pack on rough paths. Takes strap-on crampons only.",
+      "ka": "წყალგაუმტარი სალაშქრო ფეხსაცმელი მძიმე ზურგჩანთისა და უსწორმასწორო ბილიკებისთვის. მხოლოდ თასმებიანი კრამპონი უდგება."
+    }
+  },
+  {
+    "sku": "BOOT-KLDEALP",
+    "category": "boots",
+    "slot": "boots",
+    "name": {
+      "en": "Mountain boots",
+      "ka": "სამთო ფეხსაცმელი"
+    },
+    "price_gel": 890,
+    "weight_g": 1650,
+    "rating": {
+      "en": "Class B2",
+      "ka": "B2 კლასი"
+    },
+    "specs": {
+      "waterproof": true,
+      "crampons": "semi-automatic"
+    },
+    "description": {
+      "en": "A stiff, waterproof mountain boot, class B2, with a heel ledge for semi-automatic crampons. For glaciers and winter climbs.",
+      "ka": "ხისტი, წყალგაუმტარი მთის ფეხსაცმელი, კლასი B2, ქუსლის საყრდენით ნახევრად ავტომატური კრამპონისთვის. მყინვარებისა და ზამთრის ასვლებისთვის."
+    }
+  },
+  {
+    "sku": "JKT-NISLI",
+    "category": "jacket",
+    "slot": "shell",
+    "name": {
+      "en": "Waterproof shell jacket",
+      "ka": "წყალგაუმტარი ქურთუკი"
+    },
+    "price_gel": 590,
+    "weight_g": 460,
+    "rating": {
+      "en": "20,000 mm",
+      "ka": "20 000 მმ"
+    },
+    "specs": {
+      "waterproof_mm": 20000
+    },
+    "description": {
+      "en": "A 3-layer waterproof jacket, 20,000 mm, with underarm zips and a hood that fits over a helmet.",
+      "ka": "3-ფენიანი წყალგაუმტარი ქურთუკი, 20000 მმ, იღლიის ელვა-შესაკრავებითა და კაპიუშონით, რომელიც ჩაფხუტზე ეტევა."
+    }
+  },
+  {
+    "sku": "JKT-NISLIL",
+    "category": "jacket",
+    "slot": "shell",
+    "name": {
+      "en": "Light rain jacket",
+      "ka": "მსუბუქი საწვიმარი ქურთუკი"
+    },
+    "price_gel": 340,
+    "weight_g": 290,
+    "rating": {
+      "en": "10,000 mm",
+      "ka": "10 000 მმ"
+    },
+    "specs": {
+      "waterproof_mm": 10000
+    },
+    "description": {
+      "en": "A 2.5-layer rain jacket, 10,000 mm, that packs into its own pocket. For day trips, not for long days in heavy rain.",
+      "ka": "2,5-ფენიანი საწვიმარი ქურთუკი, 10000 მმ, რომელიც საკუთარ ჯიბეში იკეცება. ერთდღიანი გასვლებისთვის, და არა მთელდღიანი კოკისპირული წვიმისთვის."
+    }
+  },
+  {
+    "sku": "JKT-BUDE",
+    "category": "jacket",
+    "slot": "down-jacket",
+    "name": {
+      "en": "Down jacket",
+      "ka": "ბუმბულის ქურთუკი"
+    },
+    "price_gel": 720,
+    "weight_g": 430,
+    "rating": {
+      "en": "Warm to -10°C",
+      "ka": "თბილია -10°C-მდე"
+    },
+    "specs": {
+      "fill_power": 650
+    },
+    "description": {
+      "en": "A warm hooded jacket with 650-fill down, comfortable standing still at about -10°C. Not waterproof: wear a shell over it in rain.",
+      "ka": "თბილი ქურთუკი კაპიუშონით და 650 ფილის ბუმბულით, უძრავად დგომისას კომფორტულია დაახლოებით -10°C-მდე. წყალგაუმტარი არ არის: წვიმაში ზემოდან წყალგაუმტარი ჩაიცვით."
+    }
+  },
+  {
+    "sku": "FLC-TBILI",
+    "category": "fleece",
+    "slot": "fleece",
+    "name": {
+      "en": "Fleece",
+      "ka": "ფლისი"
+    },
+    "price_gel": 180,
+    "weight_g": 340,
+    "rating": {
+      "en": "Mid-weight",
+      "ka": "საშუალო სისქის"
+    },
+    "specs": {},
+    "description": {
+      "en": "A mid-weight grid fleece with a full zip and thumb loops. Made from recycled polyester.",
+      "ka": "საშუალო სისქის ფლისი მთლიანი ელვა-შესაკრავითა და ცერის ჭრილებით. გადამუშავებული პოლიესტერისგან."
+    }
+  },
+  {
+    "sku": "STV-ALO",
+    "category": "stove",
+    "slot": "stove",
+    "name": {
+      "en": "Gas stove",
+      "ka": "გაზქურა"
+    },
+    "price_gel": 140,
+    "weight_g": 85,
+    "rating": {
+      "en": "1 litre in 4 min",
+      "ka": "1 ლიტრი 4 წუთში"
+    },
+    "specs": {
+      "boil_minutes_per_litre": 4
+    },
+    "description": {
+      "en": "An 85 g screw-on stove that boils 1 litre in 4 minutes. Has no built-in lighter, so bring matches.",
+      "ka": "85-გრამიანი ხრახნიანი ქურა, რომელიც 1 ლიტრ წყალს 4 წუთში ადუღებს. ჩაშენებული სანთებელა არ აქვს, ამიტომ ასანთი წაიღეთ."
+    }
+  },
+  {
+    "sku": "GAS-230",
+    "category": "gas",
+    "slot": "gas",
+    "name": {
+      "en": "Gas canister 230 g",
+      "ka": "გაზის ბალონი 230 გ"
+    },
+    "price_gel": 22,
+    "weight_g": 380,
+    "rating": {
+      "en": "230 g of gas",
+      "ka": "230 გ გაზი"
+    },
+    "specs": {
+      "gas_g": 230
+    },
+    "description": {
+      "en": "A butane and propane mix with the standard threaded valve.",
+      "ka": "ბუტანისა და პროპანის ნარევი სტანდარტული ხრახნიანი სარქველით."
+    }
+  },
+  {
+    "sku": "POT-SET",
+    "category": "cooking",
+    "slot": "pot",
+    "name": {
+      "en": "Cook set",
+      "ka": "ჭურჭლის ნაკრები"
+    },
+    "price_gel": 130,
+    "weight_g": 480,
+    "rating": {
+      "en": "1.5 litres",
+      "ka": "1.5 ლიტრი"
+    },
+    "specs": {},
+    "description": {
+      "en": "A 1.5-litre pot, a small pan and two cups in aluminium. The stove and a 230 g canister fit inside.",
+      "ka": "ალუმინის 1,5-ლიტრიანი ქვაბი, პატარა ტაფა და ორი ფინჯანი. ქურა და 230-გრამიანი ბალონი შიგნით ეტევა."
+    }
+  },
+  {
+    "sku": "LMP-400",
+    "category": "headlamp",
+    "slot": "headlamp",
+    "name": {
+      "en": "Headlamp, 400 lumens",
+      "ka": "შუბლის ფანარი, 400 ლუმენი"
+    },
+    "price_gel": 110,
+    "weight_g": 86,
+    "rating": {
+      "en": "400 lumens",
+      "ka": "400 ლუმენი"
+    },
+    "specs": {
+      "lumens": 400,
+      "ip": "IPX4",
+      "power": "AAA"
+    },
+    "description": {
+      "en": "400 lumens, three AAA batteries, up to 60 hours on low. Splash-proof (IPX4), not for use under water.",
+      "ka": "400 ლუმენი, სამი AAA ელემენტი, სუსტ რეჟიმზე 60 საათამდე. შხეფებს უძლებს (IPX4), წყალქვეშ გამოსაყენებლად არ არის."
+    }
+  },
+  {
+    "sku": "LMP-900",
+    "category": "headlamp",
+    "slot": "headlamp",
+    "name": {
+      "en": "Headlamp, 900 lumens",
+      "ka": "შუბლის ფანარი, 900 ლუმენი"
+    },
+    "price_gel": 190,
+    "weight_g": 120,
+    "rating": {
+      "en": "900 lumens",
+      "ka": "900 ლუმენი"
+    },
+    "specs": {
+      "lumens": 900,
+      "ip": "IPX7",
+      "power": "USB-C"
+    },
+    "description": {
+      "en": "900 lumens, charges by USB-C in 2 hours, up to 80 hours on low. Survives 1 metre under water for 30 minutes (IPX7).",
+      "ka": "900 ლუმენი, იტენება USB-C-ით 2 საათში, სუსტ რეჟიმზე 80 საათამდე. 1 მეტრ სიღრმეზე 30 წუთს უძლებს (IPX7)."
+    }
+  },
+  {
+    "sku": "FLT-TSKARO",
+    "category": "water filter",
+    "slot": "water-filter",
+    "name": {
+      "en": "Water filter",
+      "ka": "წყლის ფილტრი"
+    },
+    "price_gel": 160,
+    "weight_g": 75,
+    "rating": {
+      "en": "2,000 litres",
+      "ka": "2000 ლიტრი"
+    },
+    "specs": {
+      "litres_life": 2000
+    },
+    "description": {
+      "en": "A squeeze filter with 0.1 micron pores, good for 2,000 litres. Removes bacteria and parasites, not viruses.",
+      "ka": "დასაჭერი ფილტრი 0,1 მიკრონიანი ფორებით, 2000 ლიტრზე გათვლილი. აკავებს ბაქტერიებსა და პარაზიტებს, ვირუსებს კი ვერა."
+    }
+  },
+  {
+    "sku": "POL-JOKHI",
+    "category": "poles",
+    "slot": "poles",
+    "name": {
+      "en": "Trekking poles, aluminium",
+      "ka": "ლაშქრობის ჯოხები, ალუმინის"
+    },
+    "price_gel": 150,
+    "weight_g": 510,
+    "rating": {
+      "en": "110 to 135 cm",
+      "ka": "110-დან 135 სმ-მდე"
+    },
+    "specs": {
+      "material": "aluminium"
+    },
+    "description": {
+      "en": "A pair of aluminium poles, 110 to 135 cm, with cork grips.",
+      "ka": "ალუმინის ჯოხების წყვილი, 110-135 სმ, კორპის სახელურებით."
+    }
+  },
+  {
+    "sku": "POL-JOKHIC",
+    "category": "poles",
+    "slot": "poles",
+    "name": {
+      "en": "Trekking poles, carbon",
+      "ka": "ლაშქრობის ჯოხები, კარბონის"
+    },
+    "price_gel": 270,
+    "weight_g": 340,
+    "rating": {
+      "en": "110 to 130 cm",
+      "ka": "110-დან 130 სმ-მდე"
+    },
+    "specs": {
+      "material": "carbon"
+    },
+    "description": {
+      "en": "A pair of folding carbon poles, 110 to 130 cm. Lighter, but carbon can crack from a side blow against rock.",
+      "ka": "კარბონის დასაკეცი ჯოხების წყვილი, 110-130 სმ. უფრო მსუბუქია, მაგრამ კლდეზე გვერდულად დარტყმისას კარბონი შეიძლება გაიბზაროს."
+    }
+  },
+  {
+    "sku": "CRM-TOROLA",
+    "category": "crampons",
+    "slot": "crampons",
+    "name": {
+      "en": "Crampons, 12 points",
+      "ka": "კრამპონები, 12-კბილიანი"
+    },
+    "price_gel": 340,
+    "weight_g": 890,
+    "rating": {
+      "en": "For B2 boots",
+      "ka": "B2 ფეხსაცმლისთვის"
+    },
+    "specs": {
+      "points": 12,
+      "binding": "semi-automatic"
+    },
+    "description": {
+      "en": "12-point steel crampons with semi-automatic bindings. They need a boot with a heel ledge, such as our mountain boots.",
+      "ka": "12-კბილიანი ფოლადის კრამპონები ნახევრად ავტომატური სამაგრით. საჭიროებს ქუსლის საყრდენიან ფეხსაცმელს, მაგალითად ჩვენს სამთო ფეხსაცმელს."
+    }
+  },
+  {
+    "sku": "AXE-ICE",
+    "category": "ice axe",
+    "slot": "ice-axe",
+    "name": {
+      "en": "Ice axe",
+      "ka": "წერაყინი"
+    },
+    "price_gel": 260,
+    "weight_g": 450,
+    "rating": {
+      "en": "65 cm",
+      "ka": "65 სმ"
+    },
+    "specs": {
+      "length_cm": 65
+    },
+    "description": {
+      "en": "A straight 65 cm ice axe with a steel head and a leash, for glaciers and snow slopes up to about 40°. Not for steep ice climbing.",
+      "ka": "სწორი, 65 სმ სიგრძის წერაყინი ფოლადის თავითა და თასმით, მყინვარებისა და დაახლოებით 40°-მდე თოვლიანი ფერდობებისთვის. ციცაბო ყინულზე ცოცვისთვის არ არის."
+    }
+  },
+  {
+    "sku": "HRN-SIT",
+    "category": "harness",
+    "slot": "harness",
+    "name": {
+      "en": "Climbing harness",
+      "ka": "საალპინისტო ქამარი"
+    },
+    "price_gel": 240,
+    "weight_g": 420,
+    "rating": {
+      "en": "2 carabiners",
+      "ka": "2 კარაბინი"
+    },
+    "specs": {
+      "carabiners": 2,
+      "sling_cm": 120
+    },
+    "description": {
+      "en": "An adjustable harness that goes on over boots and crampons. Comes with two locking carabiners and a 120 cm sling, which is what a roped party on a glacier needs.",
+      "ka": "რეგულირებადი ქამარი, რომელიც ფეხსაცმელსა და კრამპონებზე ზემოდან იცმევა. მოყვება ორი ჩამკეტიანი კარაბინი და 120 სმ მარყუჟი, რაც მყინვარზე თოკით შეკრულ ჯგუფს სჭირდება."
+    }
+  },
+  {
+    "sku": "HLM-ROCK",
+    "category": "helmet",
+    "slot": "helmet",
+    "name": {
+      "en": "Climbing helmet",
+      "ka": "საალპინისტო ჩაფხუტი"
+    },
+    "price_gel": 210,
+    "weight_g": 330,
+    "rating": {
+      "en": "53 to 61 cm",
+      "ka": "53-დან 61 სმ-მდე"
+    },
+    "specs": {
+      "head_cm": "53-61"
+    },
+    "description": {
+      "en": "A hard-shell helmet for head sizes 53 to 61 cm, with four clips that hold a headlamp.",
+      "ka": "მყარი გარსის ჩაფხუტი, თავის გარშემოწერილობა 53-დან 61 სმ-მდე, შუბლის ფანრის ოთხი სამაგრით."
+    }
+  },
+  {
+    "sku": "ROPE-30",
+    "category": "rope",
+    "slot": "rope",
+    "name": {
+      "en": "Glacier rope, 30 m",
+      "ka": "მყინვარის თოკი, 30 მ"
+    },
+    "price_gel": 330,
+    "weight_g": 1500,
+    "rating": {
+      "en": "30 m, 8.5 mm",
+      "ka": "30 მ, 8.5 მმ"
+    },
+    "specs": {
+      "metres": 30,
+      "diameter_mm": 8.5
+    },
+    "description": {
+      "en": "A dry-treated 8.5 mm rope, 30 metres long, for a party of two or three roped together on a glacier.",
+      "ka": "წყალგაუმტარი დამუშავების 8.5 მმ თოკი, 30 მეტრი, მყინვარზე ერთად შეკრული ორი-სამი ადამიანის ჯგუფისთვის."
+    }
+  },
+  {
+    "sku": "GLV-WARM",
+    "category": "gloves",
+    "slot": "gloves",
+    "name": {
+      "en": "Insulated gloves",
+      "ka": "თბილი ხელთათმანები"
+    },
+    "price_gel": 120,
+    "weight_g": 180,
+    "rating": {
+      "en": "Warm to -10°C",
+      "ka": "თბილია -10°C-მდე"
+    },
+    "specs": {
+      "waterproof": true
+    },
+    "description": {
+      "en": "Waterproof gloves with a fleece lining, warm to about -10°C while you are moving.",
+      "ka": "წყალგაუმტარი ხელთათმანები ფლისის სარჩულით, მოძრაობისას დაახლოებით -10°C-მდე თბილია."
+    }
+  },
+  {
+    "sku": "GLS-ICE",
+    "category": "glasses",
+    "slot": "glasses",
+    "name": {
+      "en": "Glacier glasses",
+      "ka": "მყინვარის სათვალე"
+    },
+    "price_gel": 180,
+    "weight_g": 40,
+    "rating": {
+      "en": "Category 4",
+      "ka": "მე-4 კატეგორია"
+    },
+    "specs": {
+      "lens_category": 4
+    },
+    "description": {
+      "en": "Sunglasses with category 4 lenses and side shields, for snow and ice in bright sun. Too dark for driving.",
+      "ka": "მზის სათვალე მე-4 კატეგორიის ლინზებითა და გვერდითი ფარებით, კაშკაშა მზეში თოვლსა და ყინულზე. მანქანის სატარებლად ზედმეტად მუქია."
+    }
+  },
+  {
+    "sku": "AID-KIT",
+    "category": "first aid",
+    "slot": "first-aid",
+    "name": {
+      "en": "First-aid kit",
+      "ka": "პირველადი დახმარების ნაკრები"
+    },
+    "price_gel": 60,
+    "weight_g": 200,
+    "rating": {
+      "en": "For the day",
+      "ka": "ერთი დღისთვის"
+    },
+    "specs": {},
+    "description": {
+      "en": "Plasters, blister pads, a bandage, a foil blanket and a whistle, in a waterproof pouch.",
+      "ka": "ლეიკოპლასტირები, ბებერას საფენები, ბინტი, ფოლგის საბანი და სასტვენი წყალგაუმტარ ჩანთაში."
+    }
+  },
+  {
+    "sku": "POL-SNOW",
+    "category": "poles",
+    "slot": "poles",
+    "name": {
+      "en": "Trekking poles with snow baskets",
+      "ka": "ლაშქრობის ჯოხები თოვლის რგოლებით"
+    },
+    "price_gel": 190,
+    "weight_g": 540,
+    "rating": {
+      "en": "105 to 140 cm",
+      "ka": "105-დან 140 სმ-მდე"
+    },
+    "specs": {
+      "material": "aluminium"
+    },
+    "description": {
+      "en": "A pair of strong aluminium poles, 105 to 140 cm, with wide baskets that don't sink into snow.",
+      "ka": "მტკიცე ალუმინის ჯოხების წყვილი, 105-დან 140 სმ-მდე, ფართო რგოლებით, რომლებიც თოვლში არ იძირება."
+    }
+  },
+  {
+    "sku": "FLC-HOOD",
+    "category": "fleece",
+    "slot": "fleece",
+    "name": {
+      "en": "Hooded fleece",
+      "ka": "კაპიუშონიანი ფლისი"
+    },
+    "price_gel": 240,
+    "weight_g": 390,
+    "rating": {
+      "en": "Thick",
+      "ka": "სქელი"
+    },
+    "specs": {},
+    "description": {
+      "en": "A thick fleece with a close hood that fits under a helmet, and a chest pocket you can reach with a pack on.",
+      "ka": "სქელი ფლისი მჭიდრო კაპიუშონით, რომელიც ჩაფხუტის ქვეშ ეტევა, და მკერდის ჯიბით, რომელსაც ზურგჩანთითაც მისწვდებით."
+    }
+  },
+  {
+    "sku": "AID-MTN",
+    "category": "first aid",
+    "slot": "first-aid",
+    "name": {
+      "en": "Mountain first-aid kit",
+      "ka": "სამთო პირველადი დახმარების ნაკრები"
+    },
+    "price_gel": 110,
+    "weight_g": 340,
+    "rating": {
+      "en": "With a splint",
+      "ka": "არტაშანით"
+    },
+    "specs": {},
+    "description": {
+      "en": "Everything in the first-aid kit, plus a splint you can shape, a pressure bandage and tape for ankles.",
+      "ka": "ყველაფერი, რაც პირველადი დახმარების ნაკრებშია, და კიდევ მოსაღუნი არტაშანი, დამწნეხი ბინტი და კოჭის სამაგრი ლენტი."
+    }
+  },
+  {
+    "sku": "TENT-EXP",
+    "category": "tent",
+    "slot": "tent",
+    "name": {
+      "en": "Expedition dome tent, 2 people",
+      "ka": "საექსპედიციო კარავი, 2-ადგილიანი"
+    },
+    "price_gel": 2190,
+    "weight_g": 3600,
+    "rating": {
+      "en": "4 seasons",
+      "ka": "4 სეზონი"
+    },
+    "specs": {
+      "people": 2,
+      "seasons": 4
+    },
+    "description": {
+      "en": "A 4-season dome for two people, for storms high on a mountain. Five crossing poles, two porches, outer 8,000 mm, floor 10,000 mm.",
+      "ka": "4-სეზონიანი გუმბათოვანი კარავი ორი ადამიანისთვის, მაღალმთიანი ქარიშხლებისთვის. ხუთი გადაჯვარედინებული ჭოკი, ორი ტამბური, გარე ნაწილი 8000 მმ, იატაკი 10 000 მმ."
+    }
+  },
+  {
+    "sku": "BAG-TOV20",
+    "category": "sleeping bag",
+    "slot": "sleeping-bag",
+    "name": {
+      "en": "Sleeping bag, -20°C",
+      "ka": "საძილე ტომარა, -20°C"
+    },
+    "price_gel": 1290,
+    "weight_g": 1550,
+    "rating": {
+      "en": "Comfort -20°C",
+      "ka": "კომფორტი -20°C"
+    },
+    "specs": {
+      "comfort_c": -20,
+      "limit_c": -28,
+      "fill": "down"
+    },
+    "description": {
+      "en": "Our warmest sleeping bag, for nights on snow high on a mountain. Comfort -20°C, limit -28°C. 800-fill goose down in a shell that keeps off damp.",
+      "ka": "ჩვენი ყველაზე თბილი საძილე ტომარა, მაღალ მთაში თოვლზე ღამის გასათევად. კომფორტი -20°C, ზღვარი -28°C. 800 fill ბატის ბუმბული, ნესტისგან დამცავი გარსით."
+    }
+  },
+  {
+    "sku": "MAT-EXP",
+    "category": "mat",
+    "slot": "mat",
+    "name": {
+      "en": "Expedition air mat",
+      "ka": "საექსპედიციო გასაბერი პარალონი"
+    },
+    "price_gel": 390,
+    "weight_g": 640,
+    "rating": {
+      "en": "R-value 7.0",
+      "ka": "R-მაჩვენებელი 7.0"
+    },
+    "specs": {
+      "r_value": 7.0
+    },
+    "description": {
+      "en": "A thick inflatable mat for sleeping on snow and ice, R-value 7.0. Comes with a pump sack and a repair kit.",
+      "ka": "სქელი გასაბერი პარალონი თოვლსა და ყინულზე დასაძინებლად, R-მაჩვენებელი 7.0. მოყვება გასაბერი ტომარა და შესაკეთებელი ნაკრები."
+    }
+  },
+  {
+    "sku": "BOOT-DBL",
+    "category": "boots",
+    "slot": "boots",
+    "name": {
+      "en": "Double boots",
+      "ka": "ორმაგი ჩექმა"
+    },
+    "price_gel": 1690,
+    "weight_g": 2300,
+    "rating": {
+      "en": "Class B3",
+      "ka": "B3 კლასი"
+    },
+    "specs": {
+      "waterproof": true,
+      "crampons": "automatic"
+    },
+    "description": {
+      "en": "A stiff, waterproof boot for high and cold mountains, class B3, with a warm inner boot you can take out and dry in your sleeping bag. Has ledges at the toe and heel for automatic crampons.",
+      "ka": "ხისტი, წყალგაუმტარი ჩექმა მაღალი და ცივი მთებისთვის, B3 კლასი, თბილი შიდა ჩექმით, რომელსაც ამოიღებთ და საძილე ტომარაში გააშრობთ. წვერსა და ქუსლზე აქვს საყრდენი ავტომატური კრამპონებისთვის."
+    }
+  },
+  {
+    "sku": "JKT-EXP",
+    "category": "jacket",
+    "slot": "shell",
+    "name": {
+      "en": "Expedition shell jacket",
+      "ka": "საექსპედიციო წყალგაუმტარი ქურთუკი"
+    },
+    "price_gel": 890,
+    "weight_g": 520,
+    "rating": {
+      "en": "28,000 mm",
+      "ka": "28 000 მმ"
+    },
+    "specs": {
+      "waterproof_mm": 28000
+    },
+    "description": {
+      "en": "A tough 3-layer waterproof jacket, 28,000 mm, cut long, with a snow skirt and pockets that a harness doesn't cover.",
+      "ka": "გამძლე 3-ფენიანი წყალგაუმტარი ქურთუკი, 28 000 მმ, გრძელი, თოვლის კალთითა და ჯიბეებით, რომლებსაც საალპინისტო ქამარი არ ფარავს."
+    }
+  },
+  {
+    "sku": "JKT-PARKA",
+    "category": "jacket",
+    "slot": "down-jacket",
+    "name": {
+      "en": "Down parka",
+      "ka": "ბუმბულის პარკა"
+    },
+    "price_gel": 1380,
+    "weight_g": 780,
+    "rating": {
+      "en": "Warm to -25°C",
+      "ka": "თბილია -25°C-მდე"
+    },
+    "specs": {
+      "fill_power": 800
+    },
+    "description": {
+      "en": "A long hooded parka with 800-fill down, comfortable standing still at about -25°C. Goes on over everything else, a harness included. Not waterproof.",
+      "ka": "გრძელი კაპიუშონიანი პარკა 800 fill ბუმბულით, უძრავად დგომისას დაახლოებით -25°C-მდე კომფორტული. ყველაფერზე ზემოდან იცმევა, საალპინისტო ქამარზეც. წყალგაუმტარი არ არის."
+    }
+  },
+  {
+    "sku": "FLC-MID",
+    "category": "fleece",
+    "slot": "fleece",
+    "name": {
+      "en": "Insulated mid layer",
+      "ka": "დათბილული შუა ფენა"
+    },
+    "price_gel": 360,
+    "weight_g": 380,
+    "rating": {
+      "en": "Quilted",
+      "ka": "დალიანდაგებული"
+    },
+    "specs": {},
+    "description": {
+      "en": "A thin quilted jacket with synthetic filling that lets sweat out while you climb. Wear it under a shell.",
+      "ka": "თხელი დალიანდაგებული ქურთუკი სინთეტიკური შემავსებლით, რომელიც ასვლისას ოფლს ატარებს. ჩაიცვით წყალგაუმტარი ქურთუკის ქვეშ."
+    }
+  },
+  {
+    "sku": "GLV-MITT",
+    "category": "gloves",
+    "slot": "gloves",
+    "name": {
+      "en": "Expedition mitts",
+      "ka": "საექსპედიციო ცერიანი ხელთათმანები"
+    },
+    "price_gel": 260,
+    "weight_g": 290,
+    "rating": {
+      "en": "Warm to -25°C",
+      "ka": "თბილია -25°C-მდე"
+    },
+    "specs": {
+      "waterproof": true
+    },
+    "description": {
+      "en": "Waterproof mitts with a removable warm liner and wrist leashes, warm to about -25°C while you are moving.",
+      "ka": "წყალგაუმტარი ცერიანი ხელთათმანები მოსახსნელი თბილი სარჩულითა და მაჯის თასმებით, მოძრაობისას დაახლოებით -25°C-მდე თბილია."
+    }
+  },
+  {
+    "sku": "GLS-GOG",
+    "category": "glasses",
+    "slot": "glasses",
+    "name": {
+      "en": "Snow goggles",
+      "ka": "თოვლის სათვალე-ნიღაბი"
+    },
+    "price_gel": 280,
+    "weight_g": 130,
+    "rating": {
+      "en": "Category 4",
+      "ka": "მე-4 კატეგორია"
+    },
+    "specs": {
+      "lens_category": 4
+    },
+    "description": {
+      "en": "Goggles that seal against wind and blowing snow and fit over a helmet. Category 4 lens for the day and a clear one for the night start.",
+      "ka": "ნიღაბი, რომელიც ქარსა და ნამქერს არ უშვებს და ჩაფხუტს ერგება. მე-4 კატეგორიის ლინზა დღისთვის და გამჭვირვალე ღამით გასვლისთვის."
+    }
+  },
+  {
+    "sku": "CRM-AUTO",
+    "category": "crampons",
+    "slot": "crampons",
+    "name": {
+      "en": "Step-in crampons",
+      "ka": "კრამპონები მავთულის სამაგრით"
+    },
+    "price_gel": 460,
+    "weight_g": 940,
+    "rating": {
+      "en": "For B3 boots",
+      "ka": "B3 ფეხსაცმლისთვის"
+    },
+    "specs": {
+      "points": 12,
+      "binding": "automatic"
+    },
+    "description": {
+      "en": "Steel crampons that step in with a wire at the toe and a lever at the heel. They need a boot with ledges at both ends, such as our double boots.",
+      "ka": "ფოლადის კრამპონები მავთულის სამაგრით წვერზე და ბერკეტით ქუსლზე. საჭიროებს ორივე მხარეს საყრდენიან ფეხსაცმელს, მაგალითად ჩვენს ორმაგ ჩექმას."
+    }
+  },
+  {
+    "sku": "STV-SYS",
+    "category": "stove",
+    "slot": "stove",
+    "name": {
+      "en": "Expedition stove",
+      "ka": "საექსპედიციო ქურა"
+    },
+    "price_gel": 420,
+    "weight_g": 390,
+    "rating": {
+      "en": "1 litre in 3 min",
+      "ka": "1 ლიტრი 3 წუთში"
+    },
+    "specs": {
+      "boil_minutes_per_litre": 3
+    },
+    "description": {
+      "en": "A low stove on three legs, joined to the canister by a hose, with a wind shield and a built-in lighter. Boils 1 litre in 3 minutes.",
+      "ka": "დაბალი ქურა სამ ფეხზე, რომელიც ბალონს შლანგით უერთდება, ქარსაფარითა და ჩაშენებული სანთებელით. 1 ლიტრს 3 წუთში ადუღებს."
+    }
+  },
+  {
+    "sku": "GAS-WIN",
+    "category": "gas",
+    "slot": "gas",
+    "name": {
+      "en": "Winter gas canister",
+      "ka": "ზამთრის გაზის ბალონი"
+    },
+    "price_gel": 34,
+    "weight_g": 380,
+    "rating": {
+      "en": "Burns at -15°C",
+      "ka": "იწვის -15°C-ზე"
+    },
+    "specs": {
+      "gas_g": 230
+    },
+    "description": {
+      "en": "An isobutane and propane mix that keeps burning well down to about -15°C, with the standard threaded valve. The same size as our ordinary canister.",
+      "ka": "იზობუტანისა და პროპანის ნარევი, რომელიც დაახლოებით -15°C-მდე კარგად იწვის, სტანდარტული ხრახნიანი სარქველით. ჩვენი ჩვეულებრივი ბალონის ზომისაა."
+    }
+  },
+  {
+    "sku": "POT-TI",
+    "category": "cooking",
+    "slot": "pot",
+    "name": {
+      "en": "Titanium pot set",
+      "ka": "ტიტანის ქვაბების ნაკრები"
+    },
+    "price_gel": 290,
+    "weight_g": 260,
+    "rating": {
+      "en": "2 litres",
+      "ka": "2 ლიტრი"
+    },
+    "specs": {
+      "litres": 2.0
+    },
+    "description": {
+      "en": "A 2-litre pot for melting snow, a lid that works as a pan and two cups, in titanium.",
+      "ka": "2-ლიტრიანი ქვაბი თოვლის დასადნობად, ტაფად გამოსადეგი სახურავი და ორი ფინჯანი, ტიტანისგან."
+    }
+  },
+  {
+    "sku": "LMP-PACK",
+    "category": "headlamp",
+    "slot": "headlamp",
+    "name": {
+      "en": "Headlamp with battery pack",
+      "ka": "შუბლის ფანარი ცალკე ელემენტით"
+    },
+    "price_gel": 340,
+    "weight_g": 230,
+    "rating": {
+      "en": "1,200 lumens",
+      "ka": "1200 ლუმენი"
+    },
+    "specs": {
+      "lumens": 1200,
+      "ip": "IPX4",
+      "power": "USB-C"
+    },
+    "description": {
+      "en": "1,200 lumens, with the battery on a cable so it stays warm inside your jacket. Splash-proof (IPX4).",
+      "ka": "1200 ლუმენი, ელემენტი კაბელზეა, რომ ქურთუკის შიგნით თბილად იყოს. შხეფებს უძლებს (IPX4)."
+    }
+  },
+  {
+    "sku": "AID-EXP",
+    "category": "first aid",
+    "slot": "first-aid",
+    "name": {
+      "en": "Expedition first-aid kit",
+      "ka": "საექსპედიციო პირველადი დახმარების ნაკრები"
+    },
+    "price_gel": 190,
+    "weight_g": 520,
+    "rating": {
+      "en": "For three people",
+      "ka": "სამი ადამიანისთვის"
+    },
+    "specs": {},
+    "description": {
+      "en": "Everything in the mountain first-aid kit for a party of three, plus a clip that reads the oxygen in your blood and a card with the signs of altitude sickness.",
+      "ka": "ყველაფერი, რაც სამთო ნაკრებშია, სამკაციანი ჯგუფისთვის, და კიდევ სისხლში ჟანგბადის საზომი და ბარათი სიმაღლის დაავადების ნიშნებით."
+    }
+  }
+]

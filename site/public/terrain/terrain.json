@@ -1,0 +1,42 @@
+{
+  "size": 1024,
+  "spanMetres": 28763.0,
+  "lowestMetres": 962.8,
+  "highestMetres": 5014.8,
+  "summit": {
+    "lat": 42.6967,
+    "lon": 44.5183
+  },
+  "sunAzimuth": 105.0,
+  "angleRange": [
+    -20.0,
+    70.0
+  ],
+  "bits": {
+    "heights": 14,
+    "sun": 10,
+    "sky": 8
+  },
+  "files": {
+    "heights": "heights.pack: size x size, lowest to highest, packed as tools/packing.py says",
+    "light": "light.pack: the same for two grids: the angle up to the ground towards the sun over angleRange, then the share of sky seen, 0 to 1",
+    "ground": "ground.webp: the satellite picture, north up"
+  },
+  "sources": [
+    {
+      "what": "Elevation",
+      "name": "Terrain Tiles",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "zoom": 12,
+      "credit": "Terrain Tiles by Mapzen: EU-DEM, produced using Copernicus data and information funded by the European Union, and SRTM, courtesy of the U.S. Geological Survey"
+    },
+    {
+      "what": "Satellite picture",
+      "name": "Sentinel-2 cloudless 2016",
+      "url": "https://s2maps.eu",
+      "zoom": 14,
+      "licence": "CC BY 4.0",
+      "credit": "Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017)"
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+#!/usr/bin/env -S uv run --no-project --script
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""Makes the public copy of this repo and checks it, so the private repo can stay the workshop.
+
+    harness/publish --check    builds the copy of HEAD in a temp folder and runs the rules
+    harness/publish            the owner's step: copies origin/main, runs the rules, and when they
+                               pass makes it the next commit of the public repo and pushes it
+
+The copy is only what git has committed, minus LEFT_OUT and every line marked PRIVATE_LINE. The
+public repo gets one new commit per publish and none of this repo's history.
+"""
+
+import argparse
+import io
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+from urllib.parse import unquote
+
+PUBLIC = "irakli941/kazbek-ai-support"
+AUTHOR = ("irakli941", "19552269+irakli941@users.noreply.github.com")
+LEFT_OUT: tuple[str, ...] = ("docs/project-instructions.md", "docs/owner-todo.md")
+PRIVATE_LINE = "<!-- private -->"
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+# The patterns below are written so that this file does not match its own rules.
+
+
+@dataclass(frozen=True, slots=True)
+class Rule:
+    name: str
+    pattern: str
+    fix: str
+    pages_only: bool = False  # only Markdown: elsewhere the words are data, such as a test's attack
+
+
+@dataclass(frozen=True, slots=True)
+class Finding:
+    path: str
+    line: int  # 0: the whole file
+    rule: Rule
+
+    def __str__(self) -> str:
+        where = f"{self.path}:{self.line}" if self.line else self.path
+        return f"{where}: {self.rule.name}. {self.rule.fix}"
+
+
+OTHER = 'Say "another project of the owner\'s", or mark the line private.'
+MARK = f"Mark the line `{PRIVATE_LINE}` or reword it."
+KEY = "Remove it, and change the key at the service that issued it."
+JUDGE = "Say who did, once, or leave it out."
+DEAD = "Link to a page that is in the copy, or mark the line private."
+
+RULES: tuple[Rule, ...] = (
+    Rule("names the owner's other product", r"(?i)pio[p]io", OTHER),
+    Rule("names the owner's shop platform", r"(?i)shop[i]fy", OTHER),
+    Rule("names the owner's messaging account", r"(?i)whats[a]pp", OTHER),
+    Rule("names the owner's ad account", r"(?i)meta[ ]ads", OTHER),
+    Rule(
+        "has a personal email address",
+        r"(?i)@(gmail\.com|mail\.ge|yahoo\.|outlook\.|icloud\.|proton)",
+        "Use a noreply or example address, or mark the line private.",
+    ),
+    Rule("names a person", r"(?i)torn[i]ke", MARK),
+    Rule(
+        "has a home folder path", r"/Users/[A-Za-z0-9._-]+", "Write a path inside the repo instead."
+    ),
+    Rule("links to a private chat page", r"claude\.ai/", MARK),
+    Rule(
+        "talks about the job search",
+        r"(?i)get(s)? (its owner |the owner )?hired|job[ ]application"
+        r"|don.t[ ]write code|do(es)?n.t review (PRs|pull requests)",
+        MARK,
+    ),
+    Rule(
+        "says who did not judge an answer",
+        r"(?i)not (by )?a person|no (human|person) (judged|labell?ed|graded|checked)",
+        JUDGE,
+    ),
+    Rule(
+        "quotes the owner's own words",
+        r"(?i)\bowner\b[^.|\"“]{0,60}[\"“]",
+        "Say what was asked or decided in plain words, without the quote.",
+        pages_only=True,
+    ),
+    Rule(
+        "links to the private repo",
+        r"github\.com/irakli941/ai-support-stack",
+        "A visitor can't open it. Link to the file in this repo instead, or mark the line private.",
+    ),
+    Rule("has an AI Studio key", r"AIza[0-9A-Za-z_-]{35}", KEY),
+    Rule("has an sk- key", r"sk-[A-Za-z0-9_-]{20,}", KEY),
+    Rule("has a GitHub token", r"gh[pousr]_[A-Za-z0-9]{30,}", KEY),
+    Rule("has a GitHub fine-grained token", r"github_pat_[A-Za-z0-9_]{30,}", KEY),
+    Rule("has an AWS key", r"AKIA[0-9A-Z]{16}", KEY),
+    Rule("has a Slack token", r"xox[baprs]-[A-Za-z0-9-]{10,}", KEY),
+    Rule("has a private key", r"-----BEGIN [A-Z ]*PRIVATE KEY-----", KEY),
+    Rule("has a Hugging Face token", r"hf_[A-Za-z0-9]{30,}", KEY),
+    Rule("has a Groq key", r"gsk_[A-Za-z0-9]{30,}", KEY),
+    Rule(
+        "gives a key-like name a long value",
+        r"(?i)(api[_-]?key|api[_-]?token|secret|password|token)[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9_\-/+]{24,}",
+        "Read it from an environment variable named in .env.example.",
+    ),
+)
+SECRET_FILE = Rule(
+    "is a secret file",
+    "",
+    "Keep it out of git, and change the keys in it if it was ever committed.",
+)
+LINK_RULE = Rule("links to a page that is not in the copy", "", DEAD)
+
+LINK = re.compile(r"\]\(\s*<?([^)\s>]+)")
+ATTR = re.compile(r"""\b(src|href|srcset)=["']([^"']+)["']""")
+SCHEME = re.compile(r"^([a-z][a-z0-9+.-]*:|//)", re.IGNORECASE)
+CODE = re.compile(r"`[^`]*`")
+COMPILED = tuple((rule, re.compile(rule.pattern)) for rule in RULES)
+
+
+class PublishError(Exception):
+    pass
+
+
+def git(*args: str, cwd: Path, env: dict[str, str] | None = None) -> bytes:
+    # A hook that runs this may have pointed git at another repo through the environment.
+    base = {
+        k: v
+        for k, v in os.environ.items()
+        if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"}
+    }
+    done = subprocess.run(
+        ["git", *args], cwd=cwd, env={**base, **(env or {})}, capture_output=True, check=False
+    )
+    if done.returncode != 0:
+        said = done.stderr.decode(errors="replace").strip()
+        msg = f"git {' '.join(args[:2])} failed: {said}"
+        raise PublishError(msg)
+    return done.stdout
+
+
+def build_copy(root: Path, ref: str, into: Path) -> None:
+    # `git archive` takes committed files only, so nothing ignored or untracked can get in.
+    packed = git("archive", "--format=tar", ref, cwd=root)
+    with tarfile.open(fileobj=io.BytesIO(packed)) as tar:
+        tar.extractall(into, filter="data")
+    for name in LEFT_OUT:
+        target = into / name
+        if target.is_dir():
+            shutil.rmtree(target)
+        elif target.exists():
+            target.unlink()
+    for path in into.rglob("*.md"):
+        if path.is_file() and not path.is_symlink():
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+            except UnicodeDecodeError:
+                continue
+            kept = [line for line in lines if not line.rstrip().endswith(PRIVATE_LINE)]
+            if len(kept) != len(lines):
+                path.write_text("".join(kept), encoding="utf-8")
+
+
+def secret_file(name: str) -> bool:
+    if name == ".env.example":
+        return False
+    return (
+        name == ".env"
+        or name.startswith(".env.")
+        or name == ".dev.vars"
+        or name.endswith((".pem", ".key", ".p12"))
+    )
+
+
+def missing_links(line: str, folder: Path, copy: Path) -> bool:
+    line = CODE.sub("", line)  # a link inside `code` is an example
+    targets = [m.group(1) for m in LINK.finditer(line)]
+    for m in ATTR.finditer(line):
+        parts = m.group(2).split(",") if m.group(1) == "srcset" else [m.group(2)]
+        targets += [p.split()[0] for p in parts if p.split()]
+    for target in targets:
+        bare = unquote(target.split("#")[0].split("?")[0])
+        if not bare or SCHEME.match(target) or any(c in bare for c in "${<"):
+            continue
+        there = (copy / bare.lstrip("/")) if bare.startswith("/") else (folder / bare)
+        if not os.path.lexists(os.path.normpath(there)):
+            return True
+    return False
+
+
+def scan(copy: Path) -> list[Finding]:
+    found: list[Finding] = []
+    for path in sorted(p for p in copy.rglob("*") if p.is_file() or p.is_symlink()):
+        rel = path.relative_to(copy).as_posix()
+        if secret_file(path.name):
+            found.append(Finding(rel, 0, SECRET_FILE))
+        found += [Finding(rel, 0, rule) for rule, rx in COMPILED if rx.search(rel)]
+        if path.is_symlink():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        is_md = path.suffix == ".md"
+        fenced = False
+        for number, line in enumerate(text.splitlines(), start=1):
+            found += [
+                Finding(rel, number, rule)
+                for rule, rx in COMPILED
+                if (is_md or not rule.pages_only) and rx.search(line)
+            ]
+            if not is_md:
+                continue
+            if line.lstrip().startswith("```"):
+                fenced = not fenced
+            if not fenced and missing_links(line, path.parent, copy):
+                found.append(Finding(rel, number, LINK_RULE))
+    return found
+
+
+def check(root: Path, ref: str) -> tuple[list[Finding], Path, tempfile.TemporaryDirectory[str]]:
+    tmp = tempfile.TemporaryDirectory(prefix="publish-")
+    copy = Path(tmp.name) / "copy"
+    copy.mkdir()
+    build_copy(root, ref, copy)
+    return scan(copy), copy, tmp
+
+
+def report(found: Sequence[Finding]) -> None:
+    for finding in found:
+        print(finding)
+    if found:
+        print(f"{len(found)} thing(s) the public copy must not have.", file=sys.stderr)
+
+
+def commit_date(root: Path, ref: str) -> str:
+    day = date.fromisoformat(git("log", "-1", "--format=%cs", ref, cwd=root).decode().strip())
+    return f"{day.day} {MONTHS[day.month - 1]} {day.year}"
+
+
+def tool(*args: str, cwd: Path) -> subprocess.CompletedProcess[bytes]:
+    return subprocess.run(args, cwd=cwd, capture_output=True, check=False)
+
+
+def public_address(root: Path) -> str:
+    # PUBLISH_TO exists for harness/selftest, which points it at a local bare repo.
+    override = os.environ.get("PUBLISH_TO")
+    if override:
+        return override
+    if tool("gh", "repo", "view", PUBLIC, cwd=root).returncode != 0:
+        made = tool("gh", "repo", "create", PUBLIC, "--public", cwd=root)
+        if made.returncode != 0:
+            said = made.stderr.decode(errors="replace").strip()
+            msg = f"gh repo create failed: {said}"
+            raise PublishError(msg)
+    return f"https://github.com/{PUBLIC}.git"
+
+
+def stage(work: Path, copy: Path, target: str) -> None:
+    cloned = tool("git", "clone", "--quiet", target, str(work), cwd=work.parent)
+    if cloned.returncode != 0:
+        shutil.rmtree(work, ignore_errors=True)
+        work.mkdir()
+        git("init", "-q", "-b", "main", cwd=work)
+        git("remote", "add", "origin", target, cwd=work)
+    git("checkout", "-q", "-B", "main", cwd=work)
+    for entry in work.iterdir():
+        if entry.name == ".git":
+            continue
+        if entry.is_dir() and not entry.is_symlink():
+            shutil.rmtree(entry)
+        else:
+            entry.unlink()
+    shutil.copytree(copy, work, symlinks=True, dirs_exist_ok=True)
+    git("add", "-A", "-f", cwd=work)  # only committed files are here: an ignore file drops none
+
+
+def publish(root: Path) -> int:
+    if os.environ.get("CLAUDECODE"):
+        print(
+            "Publishing is the owner's own step: run `harness/publish` in your own terminal. "
+            "The project stops Claude from creating repos and pushing anywhere but this "
+            "repo's branches.",
+            file=sys.stderr,
+        )
+        return 2
+    git("fetch", "origin", cwd=root)
+    # An old copy of this file would check new pages with old rules and an old LEFT_OUT.
+    if git("show", "origin/main:harness/publish", cwd=root) != Path(__file__).read_bytes():
+        print(
+            "This harness/publish is not the one on main. Run `git pull` on main, then again.",
+            file=sys.stderr,
+        )
+        return 1
+    found, copy, tmp = check(root, "origin/main")
+    with tmp:
+        if found:
+            report(found)
+            print("Nothing was created or pushed.", file=sys.stderr)
+            return 1
+        target = public_address(root)
+        work = Path(tmp.name) / "public"
+        stage(work, copy, target)
+        if not git("status", "--porcelain", cwd=work).strip():
+            print("The public copy is already up to date.")
+            return 0
+        changed = len(git("diff", "--cached", "--name-only", cwd=work).splitlines())
+        who = {
+            "GIT_AUTHOR_NAME": AUTHOR[0],
+            "GIT_AUTHOR_EMAIL": AUTHOR[1],
+            "GIT_COMMITTER_NAME": AUTHOR[0],
+            "GIT_COMMITTER_EMAIL": AUTHOR[1],
+        }
+        day = commit_date(root, "origin/main")
+        message = f"Kazbek, as of {day}\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
+        git("-c", "commit.gpgsign=false", "commit", "-q", "-m", message, cwd=work, env=who)
+        git("push", "-q", "origin", "main", cwd=work)
+        print(f"Published to {target.removesuffix('.git')}: {changed} file(s) changed.")
+        return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Make and check the public copy.")
+    parser.add_argument("--check", action="store_true", help="check HEAD, push nothing")
+    args = parser.parse_args()
+    try:
+        top = git("rev-parse", "--show-toplevel", cwd=Path.cwd()).decode().strip()
+        root = Path(top)
+        if not args.check:
+            return publish(root)
+        found, _, tmp = check(root, "HEAD")
+        with tmp:
+            report(found)
+            if not found:
+                print("The public copy is clean.")
+            return 1 if found else 0
+    except PublishError as err:
+        print(err, file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

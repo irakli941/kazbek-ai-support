@@ -1,0 +1,22 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"files": {
+		"includes": ["src/quality/web/static/*.js", "src/quality/web/static/*.css"]
+	},
+	"formatter": {
+		"enabled": false
+	},
+	"linter": {
+		"rules": {
+			"preset": "recommended",
+			"correctness": "error",
+			"suspicious": {
+				"useBaseline": "off"
+			},
+			"security": "error",
+			"performance": "error",
+			"a11y": "error",
+			"complexity": "error"
+		}
+	}
+}

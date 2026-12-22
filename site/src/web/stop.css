@@ -1,0 +1,105 @@
+/* The questions of one stop, in the card. */
+.stop-open {
+  & h2 {
+    color: var(--tier);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    line-height: 1.2;
+  }
+
+  & .about {
+    margin: 3px 0 0;
+    color: var(--quiet);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & ul {
+    margin: 14px 0 16px;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+
+  & ul:last-child {
+    margin-bottom: -10px;
+  }
+
+  & ul:last-child li:last-child button {
+    border-bottom: 0;
+  }
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--snow);
+  font-size: 15.5px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+
+  & svg,
+  & i {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 2px;
+  }
+
+  & svg {
+    padding: 7px;
+    background: rgb(234 232 223 / 0.14);
+    transition: background-color 120ms ease;
+  }
+
+  /* As its light would be: a heart when it is answered, an empty ring for "I don't know". */
+  & .answered {
+    background: radial-gradient(circle, var(--ember) 4.5px, transparent 5.5px);
+  }
+
+  & .unknown {
+    background: radial-gradient(circle, transparent 4.5px, var(--snow) 5px 6.5px, transparent 7px);
+  }
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 5px;
+  margin: 12px 20px -8px 15px;
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font-size: 13.5px;
+  cursor: pointer;
+
+  & svg {
+    width: 16px;
+    height: 16px;
+    rotate: 180deg;
+  }
+
+  &:hover {
+    color: var(--snow);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.question:is(:hover, :focus-visible) svg {
+  background: var(--rust);
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazbek order support</title>
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="preload" href="google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="brand/brand.css">
+<link rel="stylesheet" href="style.css">
+<script src="page.js" type="module"></script>
+</head>
+<body class="paper" data-side="chat">
+<header class="top">
+  <span class="home"><img src="brand/logo-black.svg" alt="Kazbek"></span>
+  <div class="choices" role="group" id="sides">
+    <button type="button" data-side="chat" aria-pressed="true" data-words="chat"></button>
+    <button type="button" data-side="desk" aria-pressed="false"><span data-words="desk"></span><span class="count" id="count" hidden></span></button>
+  </div>
+  <div class="choices" role="group" id="languages" aria-label="Language / ენა">
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="ka" lang="ka">ქართული</button>
+  </div>
+  <button type="button" class="button quiet" id="restart"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.6 7.4A6.2 6.2 0 1 1 3.8 11M4.4 3.4v4.2h4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-words="restart"></span></button>
+</header>
+
+<main>
+  <section class="chat" aria-labelledby="chat-title">
+    <div class="map" aria-hidden="true"></div>
+    <div class="scroll" id="scroll">
+      <div class="column">
+        <h1 id="chat-title" data-words="title"></h1>
+        <label class="person"><span data-words="you"></span>
+          <select id="people"></select>
+        </label>
+        <p class="about" id="about"></p>
+        <ul class="tries" id="tries"></ul>
+        <ol class="talk" id="talk" role="log" aria-live="polite"></ol>
+        <div id="now"></div>
+      </div>
+    </div>
+    <form class="column write" id="write">
+      <div class="field">
+        <textarea id="text" rows="1" maxlength="2000"></textarea>
+        <button type="submit" id="send" class="button go"><svg aria-hidden="true"><use href="brand/icons.svg#up"/></svg></button>
+      </div>
+      <p class="small" data-words="private"></p>
+    </form>
+  </section>
+
+  <aside class="desk" aria-labelledby="desk-title">
+    <h2 id="desk-title" data-words="deskTitle"></h2>
+    <p class="lead" data-words="deskLead"></p>
+    <div id="refunds" aria-live="polite"></div>
+    <section id="tickets" hidden><h3 data-words="tickets"></h3><ul class="rows"></ul></section>
+    <section><h3 id="orders-title"></h3><ul class="rows" id="orders"></ul></section>
+    <section><h3 data-words="log"></h3><p class="lead" data-words="logLead"></p><ol class="log" id="log"></ol></section>
+  </aside>
+</main>
+</body>
+</html>

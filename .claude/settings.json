@@ -1,0 +1,72 @@
+{
+  "extraKnownMarketplaces": {
+    "pstack-claude": {
+      "source": { "source": "github", "repo": "michael-denyer/pstack-claude" }
+    }
+  },
+  "enabledPlugins": {
+    "pstack@pstack-claude": true
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git * --no-verify*)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * main)",
+      "Bash(git push * main *)",
+      "Bash(git push *:main*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(git push *+*)",
+      "Bash(git push *--mirror*)",
+      "Bash(git push *--delete*)",
+      "Bash(git push * -d *)",
+      "Bash(git push * :*)",
+      "Bash(git push *://*)",
+      "Bash(git remote add *)",
+      "Bash(gh repo create *)",
+      "Read(//**/.env)",
+      "mcp__ddd4704f-7747-4dc3-b0d0-d4f60c4894dd",
+      "mcp__617e6d1b-8a28-4d5b-90b9-b2d0cc1619d5",
+      "mcp__613f5627-4801-49b8-accd-b1b1b6668e9c",
+      "mcp__99811c56-3fa9-4245-a58c-72fabab0c434"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git -C \"$CLAUDE_PROJECT_DIR\" config core.hooksPath .githooks"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/harness/heavy\" --hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "istack format-edited",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

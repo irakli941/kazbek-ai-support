@@ -1,0 +1,10 @@
+# What the free host installs for the live order agent. The agent itself is copied in by
+# `uv run python -m agent.live`, run in agent/.
+[project]
+name = "kazbek-agent"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["fastapi", "httpx2", "mcp>=2.4.0", "pydantic", "pydantic-settings"]
+
+[dependency-groups]
+dev = ["workers-py"]

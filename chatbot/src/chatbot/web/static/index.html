@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazbek help</title>
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="preload" href="google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="brand/brand.css">
+<link rel="stylesheet" href="style.css">
+<script src="page.js" type="module"></script>
+</head>
+<body class="paper">
+<header class="top">
+  <span class="home"><img src="brand/logo-black.svg" alt="Kazbek"></span>
+  <div class="choices" role="group" id="languages" aria-label="Language / ენა">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="ka" lang="ka" aria-pressed="false">ქართული</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="column">
+      <h1 data-words="title"></h1>
+      <p class="lead" data-words="lead"></p>
+      <ul class="tries" id="tries"></ul>
+      <p class="small" data-words="alone"></p>
+    </div>
+  </section>
+  <ol class="talk column" id="talk" aria-live="polite"></ol>
+</main>
+
+<form class="write" id="write">
+  <div class="column">
+    <div class="field">
+      <textarea id="question" rows="1" maxlength="500"></textarea>
+      <button type="submit" id="send" class="button go"><svg aria-hidden="true"><use href="brand/icons.svg#up"/></svg></button>
+    </div>
+    <p class="small" id="notice"></p>
+  </div>
+</form>
+</body>
+</html>

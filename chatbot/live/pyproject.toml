@@ -1,0 +1,10 @@
+# What the free host installs for the live chat. The chatbot itself is copied in by
+# `uv run python -m chatbot.services.pack_live`.
+[project]
+name = "kazbek-chat"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["httpx", "pydantic"]
+
+[dependency-groups]
+dev = ["workers-py"]

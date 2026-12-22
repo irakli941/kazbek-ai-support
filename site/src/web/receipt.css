@@ -1,0 +1,221 @@
+/* The paper receipt and the track to sign it on. It lies beside the card, over the mountain. */
+.receipt-place {
+  position: fixed;
+  top: 45%;
+  left: calc((100vw - var(--card) - var(--edge)) / 2);
+  z-index: 5;
+  translate: -50% -50%;
+
+  &:empty,
+  body:not(.has-order) & {
+    display: none;
+  }
+}
+
+.receipt {
+  --signed: 0;
+  --tooth: 9px;
+
+  width: min(320px, calc(100vw - 2 * var(--edge)));
+  padding: 20px 20px 26px;
+  /* The torn foot: a row of teeth cut out of the paper. */
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2)
+    var(--tooth) repeat-x;
+  outline: 0;
+  animation: paper-in 620ms var(--out);
+
+  & header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  & header img {
+    width: 26px;
+    height: 26px;
+  }
+
+  & h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  & p {
+    margin: 10px 0 0;
+    color: var(--quiet);
+    font-size: 13.5px;
+    line-height: 1.42;
+  }
+
+  & dl {
+    margin: 14px 0 0;
+    padding: 12px 0;
+    border-block: 1px dashed var(--line-strong);
+  }
+
+  & dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 3px 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & dt {
+    color: var(--quiet);
+  }
+
+  & dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  & .sum :is(dt, dd) {
+    padding-top: 4px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  & .ink {
+    display: block;
+    width: 190px;
+    height: 48px;
+    margin: 6px auto 4px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  & .ink path {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: calc(1.02 - var(--signed) * 1.02);
+    transition: stroke-dashoffset 260ms var(--out);
+  }
+
+  & footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  & footer button {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+
+  & small {
+    display: block;
+    margin-top: 10px;
+    color: var(--quiet);
+    font-size: 12px;
+  }
+
+  &.decided :is(.swipe, footer) {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  &.leaving {
+    animation: paper-out 520ms 860ms var(--out) forwards;
+  }
+}
+
+.swipe {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  & span {
+    padding-left: 40px;
+    opacity: calc(1 - var(--signed) * 2);
+    font-size: 14.5px;
+  }
+
+  & i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--corner);
+    background: var(--rust);
+    color: #fff;
+    transform: translateX(calc(var(--signed) * (100cqw - 46px)));
+    transition: transform 260ms var(--out);
+  }
+
+  & svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.signing {
+  & .swipe {
+    cursor: grabbing;
+  }
+
+  & .swipe i,
+  & .ink path {
+    transition: none;
+  }
+}
+
+@keyframes paper-in {
+  from {
+    opacity: 0;
+    transform: translateY(46px) rotate(-2.5deg);
+  }
+}
+
+@keyframes paper-out {
+  to {
+    opacity: 0;
+    transform: translateY(-60px) rotate(1.5deg);
+  }
+}
+
+@media (max-width: 899px) {
+  .receipt-place {
+    top: auto;
+    bottom: 14px;
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt,
+  .receipt.leaving {
+    animation: none;
+  }
+
+  .swipe i,
+  .receipt .ink path {
+    transition: none;
+  }
+}

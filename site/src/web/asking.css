@@ -1,0 +1,281 @@
+/* Asking on the mountain: the words at the foot, the stops on their poles, and the card.
+   Colours and controls come from the brand. */
+@import "../../../store/brand/brand.css";
+@import "./field.css";
+@import "./signs.css";
+@import "./stop.css";
+@import "./answer.css";
+@import "./order.css";
+@import "./receipt.css";
+@import "./pointer.css";
+
+.asking {
+  --card: 400px;
+
+  font-family: var(--font);
+
+  & .foot {
+    display: none;
+  }
+
+  & button {
+    font-family: inherit;
+  }
+}
+
+.unseen {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.links {
+  position: fixed;
+  top: calc(var(--edge) - 6px);
+  right: var(--edge);
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  font-size: 13.5px;
+}
+
+.bar {
+  position: fixed;
+  bottom: var(--edge);
+  left: var(--edge);
+  width: min(420px, calc(100vw - 2 * var(--edge)));
+  color: var(--snow);
+
+  /* The snow is bright, so the words stand on a darker corner of the picture. */
+  &::before {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    width: 820px;
+    height: 620px;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 0% 100%, rgb(13 14 15 / 0.9), rgb(13 14 15 / 0.6) 42%, transparent 70%);
+  }
+
+  & h1 {
+    margin: 0;
+    font-size: clamp(27px, 2.7vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.032em;
+    line-height: 1.08;
+  }
+
+  & h1 span {
+    display: block;
+  }
+
+  /* Georgian letters are wider. */
+  & h1:lang(ka) {
+    font-size: clamp(24px, 2.35vw, 35px);
+  }
+
+  & .under {
+    margin: 12px 0 16px;
+    max-width: 44ch;
+    color: var(--quiet);
+    font-size: 14px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  & .said {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+  }
+
+  & .said:empty {
+    display: none;
+  }
+
+  & .credit {
+    position: fixed;
+    right: var(--edge);
+    bottom: var(--edge);
+  }
+}
+
+/* It stays in the page while closed, so the picture knows how much room it needs. */
+.card {
+  position: fixed;
+  top: calc(var(--edge) + 48px);
+  right: var(--edge);
+  z-index: 4;
+  width: var(--card);
+  /* The credits at the foot stay in sight. */
+  max-height: calc(100dvh - 2 * var(--edge) - 156px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--corner-panel);
+  outline: 0;
+  background: rgb(23 24 26 / 0.92);
+  color: var(--snow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(28px);
+  transition:
+    transform 160ms var(--out),
+    opacity 160ms var(--out),
+    visibility 0s 160ms;
+
+  .has-card & {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 220ms var(--out),
+      opacity 220ms var(--out);
+  }
+
+  & .card-inside {
+    display: flex;
+    min-height: 0;
+    max-height: inherit;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  & article {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 20px 20px;
+  }
+
+  & header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  & h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  & .says-now {
+    margin: 12px 0 0;
+    color: var(--quiet);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  & .says-now + .button {
+    margin-top: 12px;
+  }
+}
+
+.close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: -6px -8px 0 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.waiting::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, transparent, var(--ember), transparent) 0 / 40% 100% no-repeat var(--line);
+  animation: looking 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes looking {
+  to {
+    background-position-x: 100%;
+  }
+}
+
+/* Too narrow for the card beside the mountain: it comes up from the foot. */
+@media (max-width: 899px) {
+  .bar {
+    right: var(--edge);
+    width: auto;
+  }
+
+  .has-card .bar {
+    visibility: hidden;
+  }
+
+  .bar .credit {
+    position: static;
+    margin: 12px 0 0;
+    max-width: none;
+    font-size: 10px;
+    text-align: left;
+  }
+
+  /* No room beside the logo and the languages: it stands under the logo, and leaves while a card
+     is open, when the view climbs and the summit's name comes up here. */
+  .links .link {
+    position: fixed;
+    top: calc(var(--edge) + 22px);
+    left: var(--edge);
+    padding-block: 12px;
+  }
+
+  .has-card .links .link {
+    display: none;
+  }
+
+  /* The moon may pass behind it. */
+  .links .choices {
+    background: rgb(13 14 15 / 0.6);
+  }
+
+  .card {
+    inset: auto 0 0;
+    width: auto;
+    max-height: 62dvh;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    background: rgb(23 24 26 / 0.97);
+    transform: translateY(28px);
+  }
+}
+
+@media (pointer: coarse) {
+  .close {
+    width: 44px;
+    height: 44px;
+    margin: -12px -14px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .has-card .card {
+    transform: none;
+    transition: none;
+  }
+
+  .waiting::after {
+    animation: none;
+  }
+}
+
+/* Saved answers: nothing to type, and they can't be asked again without a passage. */
+.saved .bar form,
+.saved .leave-out {
+  display: none;
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0e0f" />
+    <title>Kazbek</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/opening-wide.webp" as="image" media="(min-aspect-ratio: 3/2)" fetchpriority="high" />
+    <link rel="preload" href="/opening-tall.webp" as="image" media="not (min-aspect-ratio: 3/2)" fetchpriority="high" />
+    <link rel="preload" href="/terrain/terrain.json" as="fetch" crossorigin />
+    <link rel="preload" href="/terrain/heights.pack" as="fetch" crossorigin />
+    <link rel="preload" href="/terrain/light.pack" as="fetch" crossorigin />
+    <link rel="preload" href="/terrain/ground.webp" as="image" crossorigin />
+    <link rel="stylesheet" href="/src/web/style.css" />
+  </head>
+  <body>
+    <main id="stage" aria-label="Mount Kazbek in 3D."></main>
+    <header class="brand"><img id="logo" alt="Kazbek" /></header>
+    <footer class="foot">
+      <p class="place" id="place">
+        <span class="place-name">Mount Kazbek</span>
+        <span class="place-facts"><span lang="ka">მყინვარწვერი</span><span>5,054 m</span><span>42.6967° N, 44.5183° E</span></span>
+        <span class="place-note" id="place-note">Built from real elevation and satellite data.<span id="moon"></span></span>
+        <button type="button" class="retry" id="retry" hidden>Try again</button>
+      </p>
+      <p class="credit" id="credit">
+        <a href="https://registry.opendata.aws/terrain-tiles/" rel="noreferrer">Terrain Tiles by Mapzen: EU-DEM, produced using Copernicus data and information funded by the European Union, and SRTM, courtesy of the U.S. Geological Survey</a>
+        <a href="https://s2maps.eu" rel="noreferrer">Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017)</a>
+      </p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

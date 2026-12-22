@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the answer backed?</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { max-width: 720px; margin: 0 auto; padding: 32px 20px 160px; color: #1d3a2f; font: 18px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 1.5rem; line-height: 1.2; }
+  .small { color: #56655c; font-size: .9rem; }
+  .question { margin-top: 32px; font-weight: 600; }
+  .answer { margin-top: 12px; padding: 16px 20px; border-radius: 20px 20px 20px 4px; background: #eceee9; }
+  .source { margin-top: 12px; padding: 14px 20px; border: 1px solid #c8cdc3; border-radius: 16px; white-space: pre-line; }
+  .bar { position: fixed; inset: auto 0 0; padding: 16px 20px; background: #fff; border-top: 1px solid #c8cdc3; }
+  .bar > div { display: flex; flex-wrap: wrap; gap: 10px; max-width: 680px; margin: 0 auto; align-items: center; }
+  button { min-height: 48px; padding: 0 22px; border: 1px solid #1d3a2f; border-radius: 99px; background: #fff; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  button[aria-pressed="true"] { background: #1d3a2f; color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  :focus-visible { outline: 3px solid #1d3a2f; outline-offset: 2px; }
+  .claude { margin-top: 20px; padding: 14px 20px; border-left: 4px solid #1d3a2f; }
+  #next { margin-left: auto; }
+</style>
+</head>
+<body>
+<h1>Do the sources say everything in the answer?</h1>
+<p class="small">Judge only against the sources shown. An answer that leaves something out is still a yes. One claim the sources don’t have, or say differently, makes it a no.</p>
+<main id="item" aria-live="polite"></main>
+<div class="bar"><div>
+  <button type="button" id="yes">Yes, all of it</button>
+  <button type="button" id="no">No</button>
+  <span class="small" id="place"></span>
+  <button type="button" id="back">Back</button>
+  <button type="button" id="next">Next</button>
+</div></div>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const items = await (await fetch("api/items")).json();
+let at = Math.max(0, items.findIndex((item) => item.backed === null));
+
+function make(tag, props, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function show() {
+  const item = items[at];
+  const done = items.filter((one) => one.backed !== null).length;
+  $("item").replaceChildren(
+    make("p", { className: "question", lang: item.lang }, item.question),
+    make("p", { className: "answer", lang: item.lang }, item.answer),
+    ...item.sources.map((source, i) => make("div", { className: "source" }, make("b", {}, `[${i + 1}] ${source.title}\n`), source.text)),
+  );
+  if (item.claude !== null) {
+    const same = item.claude === item.backed ? "Claude said the same" : `Claude said ${item.claude ? "yes" : "no"}`;
+    $("item").append(make("p", { className: "claude" }, `${same}: ${item.why} You can still change yours.`));
+  }
+  $("yes").setAttribute("aria-pressed", item.backed === true);
+  $("no").setAttribute("aria-pressed", item.backed === false);
+  $("back").disabled = at === 0;
+  $("next").disabled = at === items.length - 1 || item.backed === null;
+  $("place").textContent = done === items.length ? "All done, thank you. You can close this page." : `${at + 1} of ${items.length}`;
+}
+
+async function choose(backed) {
+  const chosen = at; // Back or Next may be pressed before the answer is in
+  const answer = await fetch("api/labels", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: items[chosen].id, backed }),
+  }).catch(() => null);
+  if (!answer?.ok) {
+    $("place").textContent = "Not saved. Is the program still running?";
+    return;
+  }
+  items[chosen] = await answer.json();
+  show();
+}
+
+function go(step) {
+  at += step;
+  show();
+  scrollTo(0, 0);
+}
+
+$("yes").onclick = () => choose(true);
+$("no").onclick = () => choose(false);
+$("back").onclick = () => go(-1);
+$("next").onclick = () => go(1);
+show();
+</script>
+</body>
+</html>

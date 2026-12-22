@@ -1,0 +1,110 @@
+[project]
+name = "agent"
+version = "0.1.0"
+description = "An order-support agent for a shop: MCP tools, a person behind every refund, and a test set that counts attacks."
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.3",
+    "httpx2>=2.18.1",
+    "mcp>=2.4.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+agent = "agent.web.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.177.1",
+    "import-linter>=2.18",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "D",      # Comments say why, never what (CLAUDE.md): no docstring on every function.
+  "COM812", # The formatter owns commas, and ruff asks for this off beside it.
+  "CPY001", # The licence is one file for the whole repo.
+  "RUF001", # Georgian letters are text here, not look-alikes.
+  "RUF002",
+  "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"live/src/entry.py" = [
+  "ANN",     # The host's own objects carry no Python types.
+  "INP001",  # The host runs it as a file, not from a package.
+  "E402",    # The tools need the host's patch before anything imports them.
+  "S101",    # A check on the packed files, at the start.
+  "S108",    # The host's /tmp is the program's own memory, seen by nobody else.
+]
+"tests/**" = [
+  "S101",    # pytest is written with assert.
+  "S603",    # Tests start only our own tools.
+  "PLR2004", # A test compares with plain numbers.
+  "TID251",  # Tests answer for the outside services with a fake transport.
+]
+"src/agent/evals/**" = ["T201"] # Command-line tools: printing is their job.
+"src/agent/web/app.py" = ["FAST003"] # The chat number is read by a dependency, which ruff can't see.
+"src/agent/services/**" = ["TID251"] # The layer the rule below sends everyone to.
+
+# Our own rules (ADR 0003). tests/test_guardrails.py proves each one.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"httpx".msg = "One HTTP client is enough: use httpx2, which the MCP package brings, and only in agent.services."
+"httpx2".msg = "Outside services are called only from agent.services, which checks each answer. Add a function there and call that."
+"requests".msg = "Outside services are called only from agent.services, which checks each answer. Add a function there, with httpx2."
+"urllib.request".msg = "Outside services are called only from agent.services, which checks each answer. Add a function there, with httpx2."
+"sqlite3".msg = "Only agent.services opens the database, so every change goes through the shop's rules and the log. Add a function there."
+
+[tool.mypy]
+strict = true
+warn_unreachable = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config -n 4"
+filterwarnings = ["error"]
+xfail_strict = true
+
+[tool.importlinter]
+root_package = "agent"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "The host uses the evals, which use screens and tool servers, which use services, which use core, never the other way round"
+type = "layers"
+layers = ["agent.live", "agent.evals", "agent.web | agent.tools", "agent.services", "agent.core"]
+
+[[tool.importlinter.contracts]]
+name = "Only the support desk pays a refund: nothing the model can reach imports agent.services.payments"
+type = "protected"
+protected_modules = ["agent.services.payments"]
+allowed_importers = ["agent.web"]
+
+[[tool.importlinter.contracts]]
+name = "The model's side never opens the shop's database itself: it goes through the tools"
+type = "forbidden"
+source_modules = ["agent.services.runner", "agent.services.research", "agent.services.chat_models"]
+forbidden_modules = ["agent.services.orders"]
+
+[[tool.importlinter.contracts]]
+name = "No import cycles"
+type = "acyclic_siblings"
+ancestors = ["agent"]

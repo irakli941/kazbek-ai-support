@@ -1,0 +1,470 @@
+#!/usr/bin/env -S uv run --no-project --script
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""Runs every step of the measurement plan, one after another, and can be started again at any time.
+
+    harness/overnight                 what is left, until it is all measured or --until comes
+    harness/overnight --list          what is done and what is left
+    harness/overnight --fresh         a new measurement: forgets what was done
+
+A step asks one model. It ends with 0 when its result is whole, and with 75 when a limit stopped it
+with what it had saved; then steps on other models go on (ADR 0017, docs/specs/overnight-run.md).
+"""
+
+import argparse
+import json
+import os
+import shlex
+import signal
+import socket
+import subprocess
+import sys
+import time
+import tomllib
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
+from dataclasses import dataclass, field, replace
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+STOPPED = 75
+AGAIN_AFTER = timedelta(hours=1)
+# Away from the ports people open the programs on, so a run and a demo don't meet.
+PORTS = {"gateway": 8430, "chatbot": 8410, "agent": 8420}
+PARTS_READY_IN = 300  # seconds: the chatbot loads its search models first
+
+
+@dataclass(frozen=True, slots=True)
+class Allowance:
+    name: str
+    day: ZoneInfo | None  # where its day starts at midnight. None: it has no limit
+
+    def today(self, now: datetime) -> str:
+        return now.astimezone(self.day or UTC).date().isoformat()
+
+    def next_day(self, now: datetime) -> datetime:
+        there = now.astimezone(self.day or UTC)
+        return (there + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+
+
+def allowance_of(model: str) -> Allowance:
+    """One model at Google, the whole account at Cloudflare (docs/platforms/)."""
+    if model.startswith("gemini"):
+        return Allowance(model, ZoneInfo("America/Los_Angeles"))
+    if model.startswith("@cf/"):
+        return Allowance("cloudflare", ZoneInfo("UTC"))
+    return Allowance(model, None)  # no provider we know: its own allowance, with no day
+
+
+@dataclass(frozen=True, slots=True)
+class Step:
+    name: str
+    folder: str
+    run: str
+    model: str = ""  # the one model it asks. Empty: none
+    calls: int = 0  # about how many it needs
+    neurons: int = 0  # the same for Cloudflare, which counts in neurons
+    after: Sequence[str] = ()  # steps whose results it reads
+    parts: bool = False  # it needs the three programs running, with only this model behind them
+
+    @property
+    def allowance(self) -> Allowance:
+        return allowance_of(self.model)
+
+
+@dataclass(frozen=True, slots=True)
+class Plan:
+    steps: Sequence[Step]
+    budget: int  # Cloudflare neurons this run may use in a day
+    rates: dict[str, tuple[float, float]]  # neurons for a million tokens read and written
+    limits: dict[str, int]  # calls a day, where we know them
+    in_all: int  # Cloudflare neurons the whole run may use, over all its days
+
+
+def load_plan(path: Path) -> Plan:
+    raw = tomllib.loads(path.read_text("utf-8"))
+    steps = [
+        Step(
+            name=one["name"],
+            folder=one["in"],
+            run=one["run"],
+            model=one.get("model", ""),
+            calls=one.get("calls", 0),
+            neurons=one.get("neurons", 0),
+            after=tuple(one.get("after", ())),
+            parts=one.get("parts", False),
+        )
+        for one in raw["step"]
+    ]
+    names = [step.name for step in steps]
+    for step in steps:
+        if names.count(step.name) > 1 or set(step.after) - set(names):
+            sys.exit(f"The plan is wrong at {step.name!r}: a name twice, or an unknown 'after'.")
+        if step.allowance.name == "cloudflare" and not step.neurons:
+            sys.exit(f"The plan is wrong at {step.name!r}: a Cloudflare step says its neurons.")
+    return Plan(
+        steps,
+        raw.get("cloudflare_neurons_a_day", 0),
+        {name: (read, wrote) for name, (read, wrote) in raw.get("neurons", {}).items()},
+        raw.get("calls_a_day", {}),
+        raw.get("cloudflare_neurons_in_all", 10**9),
+    )
+
+
+@dataclass(slots=True)
+class Notes:
+    """What a run remembers between starts. Results live in each part; these are only notes."""
+
+    folder: Path
+    since: str = ""
+    done: dict[str, str] = field(default_factory=dict)  # a step's name, and the command that did it
+    spent: dict[str, dict[str, float]] = field(default_factory=dict)  # allowance, day, amount
+
+    @classmethod
+    def load(cls, folder: Path, *, fresh: bool) -> "Notes":
+        notes = cls(folder, since=datetime.now(UTC).date().isoformat())
+        if (folder / "spent.json").exists():  # also after --fresh: the day's allowance is the same
+            notes.spent = json.loads((folder / "spent.json").read_text("utf-8"))
+        if not fresh and (folder / "done.json").exists():
+            saved = json.loads((folder / "done.json").read_text("utf-8"))
+            notes.since, notes.done = saved["since"], saved["done"]
+        return notes
+
+    def save(self) -> None:
+        self.folder.mkdir(parents=True, exist_ok=True)
+        for name, value in (
+            ("done", {"since": self.since, "done": self.done}),
+            ("spent", self.spent),
+        ):
+            unfinished = self.folder / f"{name}.new"
+            unfinished.write_text(json.dumps(value, indent=1) + "\n", "utf-8")
+            unfinished.replace(self.folder / f"{name}.json")
+
+    def is_done(self, step: Step) -> bool:
+        return self.done.get(step.name) == step.run
+
+    def spent_today(self, allowance: Allowance, now: datetime) -> float:
+        return self.spent.get(allowance.name, {}).get(allowance.today(now), 0)
+
+    def spent_since(self, allowance: Allowance, day: str) -> float:
+        days = self.spent.get(allowance.name, {})
+        return sum(amount for one, amount in days.items() if one >= day)
+
+    def spend(self, allowance: Allowance, now: datetime, amount: float) -> None:
+        days = self.spent.setdefault(allowance.name, {})
+        days[allowance.today(now)] = round(days.get(allowance.today(now), 0) + amount, 1)
+
+
+def used(output: str) -> tuple[int, int, int] | None:
+    """The sum of a runner's `USED <calls> <tokens read> <tokens written>` lines."""
+    calls = read = wrote = 0
+    said = False
+    for line in output.splitlines():
+        match line.split():
+            case ["USED", a, b, c] if a.isdigit() and b.isdigit() and c.isdigit():
+                calls, read, wrote, said = calls + int(a), read + int(b), wrote + int(c), True
+    return (calls, read, wrote) if said else None
+
+
+def cost(plan: Plan, step: Step, output: str) -> float:
+    """Calls, or neurons at Cloudflare. A runner that says nothing is charged what the plan says."""
+    said = used(output)
+    if step.allowance.name != "cloudflare":
+        return said[0] if said else step.calls
+    if said and step.model in plan.rates:
+        read, wrote = plan.rates[step.model]
+        return (said[1] * read + said[2] * wrote) / 1_000_000
+    return step.neurons
+
+
+def command(step: Step, since: str) -> list[str]:
+    places = {name: f"http://127.0.0.1:{port}" for name, port in PORTS.items()}
+    asked = shlex.split(step.run.format(since=since, **places))
+    if step.parts:
+        asked = [str(ROOT / "harness" / "overnight"), "--with-parts", step.model, "--", *asked]
+    return [str(ROOT / "harness" / "heavy"), *asked]
+
+
+def run_step(step: Step, notes: Notes, keys: Path, lines: list[str]) -> int:
+    """Runs it, and adds what it prints to `lines` as it comes."""
+    log = notes.folder / "logs" / f"{step.name}.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    environment = dict(os.environ)
+    if keys.exists():
+        environment["UV_ENV_FILE"] = str(
+            keys
+        )  # uv hands the keys to the program; we never read them
+    with (
+        log.open("a", encoding="utf-8") as file,
+        subprocess.Popen(
+            command(step, notes.since),
+            cwd=ROOT / step.folder,
+            env=environment,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        ) as job,
+    ):
+        file.write(f"\n=== {datetime.now(UTC):%Y-%m-%d %H:%M} UTC\n")
+        assert job.stdout is not None  # noqa: S101 - asked for above
+        for line in job.stdout:
+            file.write(line)
+            file.flush()
+            lines.append(line)
+    return job.returncode
+
+
+def tail(output: str, count: int = 6) -> str:
+    return "\n".join(f"    {line}" for line in output.splitlines()[-count:])
+
+
+def say(text: str) -> None:
+    print(f"{datetime.now().astimezone():%H:%M} {text}", flush=True)
+
+
+@dataclass(slots=True)
+class Run:
+    plan: Plan
+    notes: Notes
+    keys: Path
+    only: str = ""  # just the steps with this in their name
+    resting: dict[str, datetime] = field(default_factory=dict)  # an allowance, and until when
+    too_big: dict[str, datetime] = field(default_factory=dict)  # a step that waits for a new day
+    failed: dict[str, str] = field(default_factory=dict)  # a step, and its last lines
+
+    def _has_its_results(self, step: Step) -> bool:
+        return all(self.notes.is_done(one) for one in self.plan.steps if one.name in step.after)
+
+    def waiting(self) -> list[Step]:
+        """Steps that could run now, were their allowance free."""
+        return [
+            step
+            for step in self.plan.steps
+            if not self.notes.is_done(step)
+            and self.only in step.name
+            and step.name not in self.failed
+            and self._has_its_results(step)
+        ]
+
+    def _fits(self, step: Step, now: datetime) -> bool:
+        """Cloudflare is never run into: going over blocked the account for longer than a day."""
+        allowance = step.allowance
+        if self._free_at(step, now) > now:
+            return False
+        if allowance.name != "cloudflare":
+            return True
+        in_all = self.plan.in_all - self.notes.spent_since(allowance, self.notes.since)
+        if step.neurons > min(self.plan.budget, in_all):
+            self.failed[step.name] = (
+                f"    it needs {step.neurons} neurons: more than a day's {self.plan.budget}, or "
+                f"than the {in_all:.0f} left of the whole run's. Raise the plan's numbers to run it"
+            )
+            return False
+        left = self.plan.budget - self.notes.spent_today(allowance, now)
+        if step.neurons > left:  # smaller steps after it may still fit today
+            say(f"{step.name}: needs {step.neurons} neurons, {left:.0f} of today's are left")
+            self.too_big[step.name] = allowance.next_day(now)
+        return step.neurons <= left
+
+    def _free_at(self, step: Step, now: datetime) -> datetime:
+        return max(self.resting.get(step.allowance.name, now), self.too_big.get(step.name, now))
+
+    def _attempt(self, step: Step) -> None:
+        say(f"{step.name}: started")
+        lines: list[str] = []
+        try:
+            code = run_step(step, self.notes, self.keys, lines)
+        finally:  # also when Ctrl-C ends it: what it used today is used
+            output, now = "".join(lines), datetime.now(UTC)
+            self.notes.spend(step.allowance, now, cost(self.plan, step, output))
+            self.notes.save()
+        if code == 0:
+            self.notes.done[step.name] = step.run
+            say(f"{step.name}: done")
+        elif code == STOPPED:
+            self.resting[step.allowance.name] = now + AGAIN_AFTER
+            say(f"{step.name}: a limit stopped it, what it had is saved\n{tail(output, 3)}")
+        else:
+            self.failed[step.name] = tail(output)
+            say(f"{step.name}: FAILED with exit {code}\n{self.failed[step.name]}")
+        self.notes.save()
+
+    def _one_pass(self) -> None:
+        for step in self.plan.steps:
+            if broken := [name for name in step.after if name in self.failed]:
+                self.failed[step.name] = f"    it reads the results of {broken[0]!r}, which failed"
+            elif step in self.waiting() and self._fits(step, datetime.now(UTC)):
+                self._attempt(step)
+
+    def go(self, until: datetime) -> int:
+        while True:
+            self._one_pass()
+            waiting = self.waiting()
+            if not waiting:
+                break
+            now = datetime.now(UTC)
+            wake = min(self._free_at(step, now) for step in waiting)
+            if wake > until:
+                break
+            if wake > now:
+                say(f"waiting until {wake.astimezone():%H:%M} for an allowance")
+                time.sleep((wake - now).total_seconds())
+        print()
+        print("\n".join(listing(self.plan, self.notes)))
+        for name, why in self.failed.items():
+            print(f"\nFAILED: {name}\n{why}")
+        if self.failed:
+            return 1
+        mine = [step for step in self.plan.steps if self.only in step.name]
+        return 0 if all(map(self.notes.is_done, mine)) else STOPPED
+
+
+def listing(plan: Plan, notes: Notes) -> Iterator[str]:
+    now = datetime.now(UTC)
+    yield f"Measuring since {notes.since}. Logs: {notes.folder / 'logs'}"
+    for step in plan.steps:
+        mark = "done" if notes.is_done(step) else "left"
+        needs = (
+            f"{step.neurons} neurons" if step.neurons else f"{step.calls} calls" * bool(step.calls)
+        )
+        asks = f"{step.model}, about {needs}" if needs else step.model or "no model"
+        yield f"  {mark}  {step.name}  ({asks})"
+    left = [step for step in plan.steps if not notes.is_done(step)]
+    yield ""
+    for name in dict.fromkeys(step.allowance.name for step in left if step.model):
+        mine = [step for step in left if step.allowance.name == name]
+        allowance = mine[0].allowance
+        spent = notes.spent_today(allowance, now)
+        if name == "cloudflare":
+            need = sum(step.neurons for step in mine)
+            days = -(-need // plan.budget) if plan.budget else 0
+            yield (
+                f"Cloudflare: about {need} neurons left to use, {plan.budget} a day are ours "
+                f"({spent:.0f} used today): {days} of its days"
+            )
+        elif allowance.day:
+            need = sum(step.calls for step in mine)
+            limit = plan.limits.get(name)
+            long = f"{-(-need // limit)} of its days at {limit} a day" if limit else "limit unknown"
+            yield f"{name}: about {need} calls left ({spent:.0f} made today): {long}"
+        else:
+            yield f"{name}: {len(mine)} steps left, no limit known"
+    if not left:
+        yield "Everything is measured."
+
+
+def port_open(port: int) -> bool:
+    with socket.socket() as probe:
+        probe.settimeout(1)
+        return probe.connect_ex(("127.0.0.1", port)) == 0
+
+
+@contextmanager
+def running_parts(model: str, folder: Path) -> Iterator[None]:
+    """The gateway with one model behind it, and the chatbot and the agent asking through it."""
+    gateway = f"http://127.0.0.1:{PORTS['gateway']}"
+    own = {
+        "gateway": (
+            "quality",
+            {"ONLY_MODEL": model, "JUDGE_SHARE": "0", "DATA_DIR": str(folder / "gateway")},
+        ),
+        "chatbot": ("chatbot", {"GATEWAY_URL": gateway}),
+        "agent": ("agent", {"GATEWAY_URL": gateway, "VISITS_DIR": str(folder / "visits")}),
+    }
+    for name, port in PORTS.items():
+        if port_open(port):
+            sys.exit(f"Port {port} is taken, so the {name} for this run can't start.")
+    started: list[subprocess.Popen[bytes]] = []
+    try:
+        for name, (part, settings) in own.items():
+            environment = {**os.environ, **settings, "PORT": str(PORTS[name])}
+            with (folder / "logs" / f"program {name}.log").open("ab") as log:
+                started.append(
+                    subprocess.Popen(
+                        ["uv", "run", part],
+                        cwd=ROOT / part,
+                        env=environment,
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                        start_new_session=True,
+                    )
+                )
+        give_up = time.monotonic() + PARTS_READY_IN
+        while not all(map(port_open, PORTS.values())):
+            if time.monotonic() > give_up or any(one.poll() is not None for one in started):
+                sys.exit("The programs for this step did not start. See the 'program' logs.")
+            time.sleep(1)
+        yield
+    finally:
+        for one in started:
+            if one.poll() is None:
+                os.killpg(one.pid, 15)  # the group: "uv run" starts the real program as a child
+        for one in started:
+            one.wait()
+
+
+def stay_awake(arguments: Sequence[str], *, on_battery: bool) -> None:
+    """Starts this program again under caffeinate, which holds the Mac awake until it ends."""
+    if sys.platform != "darwin" or os.environ.get("OVERNIGHT_AWAKE"):
+        return
+    power = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True, check=False)
+    if "AC Power" not in power.stdout and not on_battery:
+        sys.exit(
+            "The Mac is on battery. Plug it in and leave the lid open: on battery it sleeps when\n"
+            "the lid shuts, and a run can take days. --on-battery overrides."
+        )
+    os.environ["OVERNIGHT_AWAKE"] = "1"
+    # -i: no sleep while idle. -s: none at all on mains power. -m: the disk stays up.
+    os.execvp("caffeinate", ["caffeinate", "-ims", *arguments])  # noqa: S606
+
+
+def main() -> None:
+    ask = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawTextHelpFormatter
+    )
+    ask.add_argument("--plan", type=Path, default=ROOT / "harness" / "overnight.toml")
+    ask.add_argument("--notes", type=Path, default=ROOT / ".cache" / "overnight")
+    ask.add_argument("--keys", type=Path, default=ROOT / "chatbot" / ".env", help="uv reads it")
+    ask.add_argument("--until", default="09:00", metavar="HH:MM", help="stop waiting then")
+    ask.add_argument("--only", default="", metavar="TEXT", help="steps with this in their name")
+    ask.add_argument("--no-waiting", action="store_true", help="stop when only waiting is left")
+    ask.add_argument(
+        "--cloudflare-neurons", type=int, metavar="A_DAY", help="instead of the plan's"
+    )
+    ask.add_argument("--list", action="store_true")
+    ask.add_argument("--fresh", action="store_true")
+    ask.add_argument("--on-battery", action="store_true")
+    ask.add_argument(
+        "--with-parts", metavar="MODEL", help="for a step: run a command beside the programs"
+    )
+    ask.add_argument("rest", nargs=argparse.REMAINDER)
+    chosen = ask.parse_args()
+    if chosen.with_parts:
+        # harness/heavy ends a step with TERM. Without this the programs would outlive it.
+        for sign in (signal.SIGTERM, signal.SIGHUP):
+            signal.signal(sign, lambda *_: sys.exit(143))
+        with running_parts(chosen.with_parts, chosen.notes):
+            sys.exit(subprocess.run(chosen.rest[1:], check=False).returncode)
+    plan = load_plan(chosen.plan)
+    if chosen.cloudflare_neurons is not None:
+        plan = replace(plan, budget=chosen.cloudflare_neurons)
+    notes = Notes.load(chosen.notes, fresh=chosen.fresh)
+    if chosen.list:
+        print("\n".join(listing(plan, notes)))
+        return
+    stay_awake(sys.argv, on_battery=chosen.on_battery)
+    hour, minute = map(int, chosen.until.split(":"))
+    until = datetime.now().astimezone().replace(hour=hour, minute=minute, second=0)
+    if until < datetime.now().astimezone():
+        until += timedelta(days=1)
+    if chosen.no_waiting:
+        until = datetime.now().astimezone()
+    notes.save()
+    sys.exit(Run(plan, notes, chosen.keys, chosen.only).go(until.astimezone(UTC)))
+
+
+if __name__ == "__main__":
+    main()

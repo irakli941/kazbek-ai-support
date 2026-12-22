@@ -1,0 +1,135 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "files": {
+    "includes": ["src/**", "tests/**", "index.html", "*.ts", "*.json", "*.jsonc", "!package-lock.json"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "correctness": "error",
+      "security": "error",
+      "performance": "error",
+      "a11y": "error",
+      "complexity": "error",
+      "suspicious": "error",
+      "style": "error"
+    }
+  },
+  "overrides": [
+    {
+      // Every rule of every group is on. Each one switched off here has its reason beside it.
+      "includes": ["**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            // A rule for the Qwik framework, which this page doesn't use. It misreads plain callbacks.
+            "useQwikValidLexicalScope": "off"
+          },
+          "suspicious": {
+            // The page needs WebGL 2 already; newer CSS here only refines, and falls back to plain wrapping.
+            "useBaseline": "off"
+          },
+          "style": {
+            // The look is numbers: colours, angles, falloffs. Each sits beside the name or comment that explains it.
+            "noMagicNumbers": "off",
+            // The terrain is walked row by row; i++ is the plain way to write that.
+            "noIncrementDecrement": "off",
+            // A ternary is the plain way to pick one of two values.
+            "noTernary": "off",
+            // A type is exported where it is declared, beside the code that uses it.
+            "useExportsLast": "off",
+            // The brand's colours are written as docs/product.md writes them.
+            "noHexColors": "off"
+          }
+        }
+      }
+    },
+    {
+      // Tests run in Node, and read the baked files and run the linter from there.
+      "includes": ["tests/**"],
+      "linter": { "rules": { "correctness": { "noNodejsModules": "off" } } }
+    },
+    {
+      // Vite and Vitest read their settings from a default export, and Cloudflare its Worker.
+      "includes": ["*.config.ts", "worker.ts"],
+      "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+    },
+    {
+      // Seeded random numbers and numbers made from a text are bit work.
+      "includes": ["src/core/noise.ts", "src/core/hash.ts"],
+      "linter": { "rules": { "suspicious": { "noBitwiseOperators": "off" } } }
+    },
+    {
+      // The rule for the whole site. The two layers below repeat it inside their own, stricter rule.
+      "includes": ["src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/chatbot/**", "**/agent/**"],
+                    "message": "Parts don't import each other (ADR 0008). The site reaches the chatbot and the agent over HTTP through services/, and shares only store/."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "three": "core/ is plain logic that tests run without a browser. Take numbers in and give numbers out, and let web/ turn them into three.js objects."
+                },
+                "patterns": [
+                  {
+                    "group": ["**/services/**", "**/web/**", "three/**", "**/chatbot/**", "**/agent/**"],
+                    "message": "core/ is the inside layer: it imports nothing from services/, web/ or another part. Pass what it needs in as an argument."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/services/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "three": "services/ loads and checks outside data. Give web/ plain data and let it build the three.js objects."
+                },
+                "patterns": [
+                  {
+                    "group": ["**/web/**", "three/**", "**/chatbot/**", "**/agent/**"],
+                    "message": "services/ sits under web/ and imports only from core/. The site reaches the chatbot and the agent over HTTP, never by import (ADR 0008)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

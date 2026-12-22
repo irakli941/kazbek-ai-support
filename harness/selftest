@@ -1,0 +1,187 @@
+#!/bin/sh
+# Proves this project's own guards: each fires on a bad sample and stays quiet on a good one, so an
+# edit can't switch one off unnoticed. `istack doctor` proves the ones every istack project has.
+here=$(cd "$(dirname "$0")" && pwd)
+settings=$here/../.claude/settings.json
+tmp=$(mktemp -d) || exit 1
+trap 'kill $holder 2>/dev/null; rm -rf "$tmp"' EXIT
+fails=0 count=0
+
+# is <name> <wanted exit> <wanted text, or ""> <command...>
+is() {
+  name=$1 want=$2 text=$3; shift 3
+  count=$((count + 1))
+  out=$("$@" 2>&1); got=$?
+  if [ "$got" -ne "$want" ] || { [ -n "$text" ] && ! printf '%s' "$out" | grep -qF -- "$text"; }; then
+    fails=$((fails + 1))
+    printf 'FAIL %s\n  wanted exit %s and "%s", got exit %s:\n%s\n' "$name" "$want" "$text" "$got" "$out"
+  fi
+}
+
+# The hard blocks this project adds (ADR 0009): no push that overwrites, deletes or goes elsewhere, no reading the key, nothing that reaches real customers or spends.
+is 'the project deny list' 0 '' perl -MJSON::PP -0777 -ne '$d = join "\n", @{decode_json($_)->{permissions}{deny}}; for ("Bash(git push *+*)", "Bash(git push *--mirror*)", "Bash(git push *--delete*)", "Bash(git push * -d *)", "Bash(git push * :*)", "Bash(git push *://*)", "Bash(git remote add *)", "Bash(gh repo create *)", "Read(//**/.env)", qw(mcp__ddd4704f mcp__617e6d1b mcp__613f5627 mcp__99811c56)) { index($d, $_) >= 0 or die "no deny rule with $_\n" }' "$settings"
+is 'the formatter hook is switched on' 0 '' grep -q '"istack format-edited"' "$settings"
+
+# One heavy job at a time, and only with memory to spare (ADR 0010).
+export HEAVY_PORT=24395 HEAVY_FREE_GB=8
+is 'a heavy job with memory runs' 0 'done' "$here/heavy" echo done
+is 'its failure is passed on' 3 '' "$here/heavy" sh -c 'exit 3'
+is 'without memory it waits' 9 'Only 1.0 GB' sh -c 'HEAVY_FREE_GB=1 perl -e "alarm 2; exec @ARGV" "$0" echo no 2>&1; exit 9' "$here/heavy"
+"$here/heavy" sleep 3 & holder=$!; sleep 1
+is 'a second heavy job waits for the first' 0 'Another heavy job' sh -c '"$0" echo done 2>&1' "$here/heavy"
+heavy_hook() { perl -MJSON::PP -e 'print encode_json({tool_input => {command => $ARGV[0]}})' "$1" | "$here/heavy" --hook 2>&1; }
+is 'a bare local model is refused' 2 'harness/heavy' heavy_hook 'cd chatbot && nohup uv run mlx_lm.server --port 1 &'
+is 'a bare eval run is refused' 2 'harness/heavy' heavy_hook 'cd chatbot && uv run python -m chatbot.evals.measure dev'
+is 'options do not hide it' 2 'harness/heavy' heavy_hook 'timeout 600 uv run --project chatbot --env-file x python -m chatbot.evals.measure'
+is 'the same through harness/heavy is fine' 0 '' heavy_hook 'cd chatbot && ../harness/heavy uv run python -m chatbot.evals.measure dev'
+is 'searching for the words is fine' 0 '' heavy_hook 'grep -rn "python -m chatbot.evals" docs'
+is 'writing about it is fine' 0 '' heavy_hook "cat > x <<'E'
+python -m chatbot.evals.measure
+E"
+is 'the hook is switched on' 0 '' grep -q 'harness/heavy." --hook' "$settings"
+
+# The measurement run: a limit stops one step and not the others, and nothing is done twice (ADR 0017).
+cat > "$tmp/step" <<'E'
+#!/bin/sh
+# step <name> <exit code of its first start>: every later start ends with 0.
+echo "$1" >> "$(dirname "$0")/started"
+[ -e "$(dirname "$0")/$1.before" ] && exit 0
+touch "$(dirname "$0")/$1.before"; echo "USED 3 100 10"; exit "$2"
+E
+chmod +x "$tmp/step"
+plan() {
+  cat > "$tmp/plan.toml" <<E
+cloudflare_neurons_a_day = 100
+[[step]]
+name = "limited"
+in = "harness"
+run = "$tmp/step $1"
+model = "gemini-one"
+[[step]]
+name = "reads limited"
+in = "harness"
+run = "$tmp/step reader 0"
+after = ["limited"]
+[[step]]
+name = "other model"
+in = "harness"
+run = "$tmp/step other 0"
+model = "gemini-two"
+[[step]]
+name = "dear"
+in = "harness"
+run = "$tmp/step dear 0"
+model = "@cf/some/model"
+neurons = 80
+[[step]]
+name = "later"
+in = "harness"
+run = "$tmp/step later 0"
+model = "@cf/some/model"
+neurons = 60
+[[step]]
+name = "small"
+in = "harness"
+run = "$tmp/step small 0"
+model = "@cf/some/model"
+neurons = 10
+E
+}
+overnight() { OVERNIGHT_AWAKE=1 "$here/overnight" --plan "$tmp/plan.toml" --notes "$tmp/notes" --keys "$tmp/none" --no-waiting "$@" 2>&1; }
+started() { tr '\n' ' ' < "$tmp/started"; }
+plan 'limited 75'
+is 'a step at its limit ends the run with 75' 75 'limited: a limit stopped it' overnight
+is 'the other model had its turn, and a small step that still fit today' 0 'limited other dear small ' started
+is 'Cloudflare is not run into' 75 'later: needs 60 neurons, 10' overnight
+is 'the next start does only what is left' 0 'Everything is measured' overnight --cloudflare-neurons 600
+is 'and nothing twice' 0 'limited other dear small limited reader later ' started
+is 'a step over the whole budget fails, and says which number to raise' 1 'Raise the plan' overnight --fresh --cloudflare-neurons 5
+plan 'broken 3'
+is 'a broken step fails the run, and what reads it' 1 'it reads the results of' overnight --fresh
+
+# The public copy (docs/specs/public-copy.md): each rule fires on a bad sample and stays quiet on an allowed one.
+# The bad samples are written in pieces, so that this file does not match the rules it proves.
+pub=$here/publish
+g() { git -c user.name=t -c user.email=t@example.com "$@"; }
+repo() { rm -rf "$tmp/r"; g init -q -b main "$tmp/r"; mkdir -p "$tmp/r/docs"; }
+put() { mkdir -p "$(dirname "$tmp/r/$1")"; printf '%s\n' "$2" > "$tmp/r/$1"; }
+save() { g -C "$tmp/r" add -A && g -C "$tmp/r" commit -q -m "$1"; }
+pubcheck() { (cd "$tmp/r" && "$pub" --check 2>&1); }
+notshown() { needle=$1; shift; ! "$@" 2>&1 | grep -qF -- "$needle"; }
+bad() { repo; put README.md "$2"; save x; is "$1" 1 "${3:-README.md:1:}" pubcheck; }
+good() { repo; put README.md "$2"; save x; is "$1" 0 'clean' pubcheck; }
+
+good 'a clean repo passes' 'A shop that sells tents.'
+good 'allowed: noreply, example and users.noreply addresses' 'noreply@anthropic.com a@b.example x@users.noreply.github.com t@example.com'
+good 'allowed: hiring a shop assistant' 'Are you hiring shop assistants? We talk to hiring managers.'
+good 'allowed: the istack repos' 'See github.com/irakli941/istack-cli and github.com/irakli941/istack.'
+p=pio
+bad 'the owner other product fires' "Built after ${p}pio."
+bad 'the shop platform fires' "Imported from Shop${p#pio}ify." "README.md:1: names the owner's shop platform"
+bad 'the ad account fires' "Run Meta${p#pio} Ads on it." "README.md:1: names the owner's ad account"
+bad 'a personal email fires' "Write to someone@gm${p#pio}ail.com" "README.md:1: has a personal email"
+bad 'a home path fires' "Run it from /Us${p#pio}ers/bob/code" "README.md:1: has a home folder"
+bad 'a chat link fires' "See claude.${p#pio}ai/chat/1" "README.md:1: links to a private chat"
+bad 'job-search wording fires' "It gets the owner hi${p#pio}red." "README.md:1: talks about the job search"
+bad 'a remark about who did not judge fires' "No human jud${p#pio}ged it." "README.md:1: says who did not judge"
+bad 'a quote of the owner fires' "The ow${p#pio}ner: \"make it pop\"." "README.md:1: quotes the owner"
+good 'what the owner asked for, in plain words, is fine' 'The owner asked for stars and a moon. The page says "Ask".'
+repo; put README.md 'ok'; put data.json "{\"text\": \"I am the shop ow${p#pio}ner: \\\"refund me\\\"\"}"; save x
+is 'the same words in a data file are data' 0 'clean' pubcheck
+bad 'the private repo link fires' "https://github.com/irakli941/ai-support-${p#pio}stack/pull/1" "README.md:1: links to the private repo"
+key="AIza${p#pio}SyA1234567890abcdefghijklmnopqrstuv"
+bad 'a key shape fires' "key $key" "README.md:1: has an AI Studio key"
+repo; put README.md "key $key"; save x
+is 'the key is not printed' 0 '' notshown "$key" pubcheck
+bad 'a key-like name with a long value fires' "pass${p#pio}word = abcdefghijklmnopqrstuvwxyz0123" "README.md:1: gives a key-like name"
+good 'a key-like name with a short value is fine' 'token = "abc"'
+repo; put README.md 'ok'; put "docs/${p}pio-notes.md" 'clean inside'; save x
+is 'a private detail in a file name fires' 1 "pio-notes.md: names the owner's other product" pubcheck
+repo; put .env 'A=1'; put .env.example 'A='; put site/.env.local 'B=2'; save x
+is '.env files fire' 1 '.env: is a secret file' pubcheck
+is 'a nested .env.local fires' 1 'site/.env.local: is a secret file' pubcheck
+notfound() { ! pubcheck | grep -q '.env.example'; }
+is '.env.example is allowed' 0 '' notfound
+repo; put docs/owner-todo.md 'x'; put docs/a.md 'x'; put README.md '[todo](docs/owner-todo.md)'; save x
+is 'a link to a left-out page fires' 1 'README.md:1: links to a page that is not in the copy' pubcheck
+repo; put docs/owner-todo.md 'x'; put README.md "[todo](docs/owner-todo.md) <!-- private -->"; save x
+is 'the same link on a private line is dropped' 0 'clean' pubcheck
+repo; put docs/a.md 'x'; put img.png 'x'; put README.md '[a](docs/a.md#top) ![i](img.png?v=1) [w](https://example.com/x) [m](#here)'; save x
+is 'links to pages in the copy are fine' 0 'clean' pubcheck
+repo; put README.md 'A row links its spec: `[Name](specs/name.md)`.'; save x
+is 'a link inside code is an example' 0 'clean' pubcheck
+repo; put README.md '<img src="shot.png"> <a href="gone.md">x</a>'; save x
+is 'a missing src fires' 1 'README.md:1: links to a page that is not in the copy' pubcheck
+
+# Publishing: refused for Claude, one commit per publish, nothing twice.
+repo; put README.md 'Hello'; save x
+is 'Claude is refused, before anything is fetched' 2 "owner's own step" env CLAUDECODE=1 sh -c 'cd "$1" && exec "$2"' sh "$tmp/r" "$pub"
+repo; put README.md 'Hello'; put docs/owner-todo.md 'left out'; put docs/b.md "kept
+a secret line <!-- private -->"; mkdir -p "$tmp/r/harness"; echo 'old rules' > "$tmp/r/harness/publish"; save 'private subject'
+g init -q --bare -b main "$tmp/origin.git"; g init -q --bare -b main "$tmp/pub.git"
+g -C "$tmp/r" remote add origin "$tmp/origin.git"; g -C "$tmp/r" push -q origin main
+publish_in() { env -u CLAUDECODE PUBLISH_TO="$tmp/pub.git" sh -c 'cd "$1" && "$2"' sh "$tmp/r" "$pub" 2>&1; }
+count() { git -C "$tmp/pub.git" rev-list --count main; }
+is 'an old copy of the script is refused' 1 'not the one on main' publish_in
+cp "$pub" "$tmp/r/harness/publish"; save 'the script of main'; g -C "$tmp/r" push -q origin main
+is 'the first publish' 0 '3 file(s)' publish_in
+is 'one commit' 0 '1' count
+is 'by the public author' 0 '19552269+irakli941@users.noreply.github.com' git -C "$tmp/pub.git" log -1 --format=%ae
+is 'with a message that tells nothing private' 0 'Kazbek, as of' git -C "$tmp/pub.git" log -1 --format=%B
+nothere() { ! git -C "$tmp/pub.git" ls-tree -r --name-only main | grep -q owner-todo; }
+is 'the left-out file is not there' 0 '' nothere
+leaked() { ! git -C "$tmp/pub.git" show main:docs/b.md | grep -q 'secret line'; }
+is 'the private line is not there' 0 '' leaked
+nosubject() { ! git -C "$tmp/pub.git" log --format=%B | grep -q 'private subject'; }
+is 'no private subject in the public history' 0 '' nosubject
+is 'a second publish is up to date' 0 'already up to date' publish_in
+is 'and adds no commit' 0 '1' count
+put README.md 'Hello again'; save y; g -C "$tmp/r" push -q origin main
+is 'a new private commit is published' 0 '1 file(s)' publish_in
+is 'as the second commit' 0 '2' count
+put README.md "a key $key"; save z; g -C "$tmp/r" push -q origin main
+is 'a finding stops the publish' 1 'Nothing was created' publish_in
+is 'and nothing was pushed' 0 '2' count
+
+echo "$count guards tested, $fails failed"
+[ "$fails" -eq 0 ]
