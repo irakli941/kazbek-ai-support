@@ -95,6 +95,10 @@ function writesHtml(code: string): boolean {
   return AS_HTML.test(code);
 }
 
+// The one file that reads HTML. It reads the test results' own page, a file published with the site, from a
+// fixed address, and no visitor or model writes to it (ADR 0022).
+const READS_OUR_PAGE = "services/results-page.ts";
+
 describe("text goes on the page as text", () => {
   it("is caught when code writes HTML, and not when it writes text", () => {
     expect(writesHtml("answer.innerHTML = told.text;")).toBe(true);
@@ -113,7 +117,15 @@ describe("text goes on the page as text", () => {
     );
     expect(files.length).toBeGreaterThan(10);
     const offenders = files.filter((file) => writesHtml(readFileSync(`${SITE}src/${file}`, "utf8")));
-    expect(offenders).toEqual([]);
+    expect(offenders).toEqual([READS_OUR_PAGE]);
+  });
+
+  it("lets that one file parse one page, at one address written in it", () => {
+    const code = readFileSync(`${SITE}src/${READS_OUR_PAGE}`, "utf8");
+    expect(code.match(new RegExp(AS_HTML, "gu"))).toEqual(["parseFromString"]);
+    expect(code.match(/\bfetch\(/gu)).toHaveLength(1);
+    expect(code).toContain('const PLACE = import.meta.env.DEV ? "dashboard/index.html" : "dashboard/";');
+    expect(code).toContain("fetch(at)");
   });
 });
 

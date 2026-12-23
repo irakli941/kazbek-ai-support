@@ -1,6 +1,7 @@
 /* Colours and controls come from the brand. */
 @import "../../../store/brand/brand.css";
 @import "./links.css";
+@import "./descent.css";
 
 @font-face {
   font-family: "Google Sans";
@@ -27,19 +28,19 @@
   box-sizing: border-box;
 }
 
+/* Only here: on the body too it would lie over the still pictures behind the page. */
+html {
+  background: var(--night);
+}
+
 html,
 body {
-  height: 100%;
   margin: 0;
-  background: var(--night);
   color: var(--snow);
   font-family: "Google Sans", system-ui, sans-serif;
-  overflow: hidden;
 }
 
 #stage {
-  position: fixed;
-  inset: 0;
   opacity: 0;
   transition: opacity 0.6s ease-out;
 }
@@ -54,6 +55,7 @@ body {
 
 .brand {
   position: fixed;
+  z-index: 3;
   top: 20px;
   left: var(--edge);
   pointer-events: none;
@@ -71,7 +73,7 @@ body {
 }
 
 .foot {
-  position: fixed;
+  position: absolute;
   inset: auto var(--edge) var(--edge);
   display: flex;
   justify-content: space-between;
@@ -118,17 +120,19 @@ body {
 /* The opening view, there from the first paint and under the 3D one when that fades in. The camera
    keeps the height in a wide window and the width in a narrow one (core/camera.ts), and so does
    "cover" with these two shapes. */
-body {
+body::before {
+  content: "";
+  z-index: -1;
   background: var(--night) url(/opening-tall.webp) center / cover no-repeat;
 }
 @media (min-aspect-ratio: 3 / 2) {
-  body {
+  body::before {
     background-image: url(/opening-wide.webp);
   }
 }
 
 /* When the mountain can't be drawn, a still picture of it stands in. */
-body.still-picture {
+body.still-picture::before {
   background: var(--night) url(/still.jpg) center / cover no-repeat;
 }
 .retry {

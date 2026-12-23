@@ -1,6 +1,6 @@
 # Publish the live order agent, or stop it
 
-Used last: 23 Dec 2026, publishing.
+Used last: 23 Dec 2026, publishing. A refund went from the question to the shop's approval on the published site afterwards.
 
 The live order agent is the Cloudflare Worker `kazbek-agent` ([spec](../specs/live-agent.md)). It has no address of its own: the site's Worker passes `/api/agent/*` to it.
 

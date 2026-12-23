@@ -1052,3 +1052,26 @@ This morning's move to one repo ("One repo on GitHub, and merging on the Mac", a
 - **The lesson:** a change that takes away a backup is said out loud, with its price, before it is made.
 
 (ADR 0021)
+
+## Scrolling down from the mountain into the test results (23 Dec 2026)
+The owner's idea. The site had two pages with a switch between them; now the results are under the mountain.
+
+| Way | For | Against |
+|---|---|---|
+| Open `/dashboard/` when the scroll reaches the end | Little to build | The scroll stops at an edge, and going back up leads nowhere |
+| An iframe under the mountain | The results stay as they are | A window of its own: its first screen, dialog and header measure the frame, and two scrolls fight |
+| **The results' own files in a shadow tree, over the pinned mountain** | One mountain, one scroll, one copy of the results | Part 3's page has to work in two places |
+
+When to load them, measured on the same day (Chrome, no cache, 20 Mbit/s, three visits):
+
+| Way | A first visit downloads | Results ready |
+|---|---|---|
+| With the page | 2.92 MB | at once |
+| **On the first scroll** | 2.53 MB, as before | 0.29 to 0.31 s later, before they come into the window |
+
+- **The first picture and the moving mountain are as early as before:** 0.12 s and 1.35 s.
+- **The results' own picture of Kazbek is left out there.** The live mountain takes its place at the foot of the chart.
+- **Going back through the browser's history is gone,** with its test. There is no second page to go back to.
+- **Found while trying it:** Escape in an answer also closed the card on the mountain, and a reload landed at the first chart instead of where the visitor was.
+
+(ADR 0022, [spec](specs/scroll-to-results.md))

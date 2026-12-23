@@ -1,6 +1,8 @@
 // What a row's drawing does when the reader gets to it, once. Only marks move: every word and number is
 // there from the start, so nothing has to be waited for. The moves are in down.css.
 
+import { tree } from "./where.js";
+
 const CALM = matchMedia("(prefers-reduced-motion: reduce)");
 const ROWS = ".job tbody tr, .caught tbody tr, .target li";
 const seen = new Set(); // rows that have arrived, so a change of language doesn't play them again
@@ -22,7 +24,7 @@ function arrive(row, isPlayed) {
 }
 
 // A keyboard can reach a row before the scroll does.
-document.addEventListener("focusin", ({ target }) => {
+tree.addEventListener("focusin", ({ target }) => {
   const row = target.closest(".waiting");
   if (row) arrive(row, false);
 });

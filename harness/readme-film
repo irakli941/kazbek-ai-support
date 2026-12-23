@@ -168,7 +168,7 @@ async def opened(take: Take, address: str, wait: float) -> None:
     await take.roll()
 
 
-async def answered(take: Take, question: str) -> None:
+async def answered(take: Take, question: str, read: float = 4.0) -> None:
     """Types a question into the page's field and waits for the answer, however long it takes."""
     page = take.page
     await take.hold(1.4)
@@ -181,11 +181,14 @@ async def answered(take: Take, question: str) -> None:
     await take.skip(why.wait_for(timeout=60_000), keep=1.0)
     await take.hold(3.0)
     await take.press(why, 0.7)
-    await take.hold(4.0)
+    await take.hold(read)
 
 
 async def a_question(take: Take) -> None:
-    await answered(take, "Can I return boots I have already worn?")
+    """One answer and why it is right, then down the page into the test results."""
+    await answered(take, "Can I return boots I have already worn?", read=2.4)
+    await take.scroll("#results", 2.6)
+    await take.hold(2.4)
 
 
 async def a_question_in_latin_letters(take: Take) -> None:
@@ -291,7 +294,7 @@ async def the_dashboard(take: Take) -> None:
 
 
 FILMS: dict[str, Film] = {
-    "demo": Film("docs/readme/demo.webp", DEMO, a_question, asks=1, quality=58),
+    "demo": Film("docs/readme/demo.webp", DEMO, a_question, asks=1, quality=52),
     "chatbot": Film("chatbot/demo.webp", DEMO, a_question_in_latin_letters, asks=1, opens=3.0),
     "agent": Film("agent/demo.webp", DEMO, a_refund, asks=2, opens=2.6),
     "quality": Film("quality/demo.webp", f"{DEMO}/dashboard/", the_dashboard, wait=2.0, opens=2.6),

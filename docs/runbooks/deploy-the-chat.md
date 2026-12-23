@@ -1,6 +1,6 @@
 # Publish the live chat, or stop it
 
-Used last: 22 Dec 2026, publishing.
+Used last: 23 Dec 2026, publishing. A typed question was answered on the published site afterwards.
 
 The live chat is the Cloudflare Worker `kazbek-chat` ([spec](../specs/live-chat.md)). It has no address of its own.
 

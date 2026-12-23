@@ -1,6 +1,7 @@
 import logoUrl from "../../store/brand/logo-white.svg";
 import { between } from "./core/camera";
 import { type Clock, startClock, tick } from "./core/clock";
+import { frameDown } from "./core/descent";
 import { LOOK } from "./core/look";
 import { moonLit, moonPhase } from "./core/moon";
 import { advance, LIMITS, type OrbitLimits, turnToward } from "./core/orbit";
@@ -10,8 +11,10 @@ import { switchesFor } from "./core/switches";
 import { FIRST_VIEW, SWAY } from "./core/view";
 import { GROUND_URL, loadTerrain } from "./services/terrain-files";
 import type { Asking, AskingParts } from "./web/asking";
+import { Descent } from "./web/descent";
 import { startLinks } from "./web/links";
 import { createMountain, type Mountain } from "./web/mountain";
+import { Results } from "./web/results";
 import type { Showing } from "./web/showing";
 import { loadGround } from "./web/textures";
 
@@ -54,7 +57,8 @@ async function loadMountain(): Promise<{ mountain: Mountain; relief: Relief }> {
 
 // One frame's worth of moving: towards a stop or a light when one is open, otherwise the drift.
 function moved(showing: Showing, step: number, limits: Limits): void {
-  showing.frame = between(showing.frame, showing.framing, limits.calm ? 1 : 1 - Math.exp(-step / TURN_SETTLES));
+  showing.near = between(showing.near, showing.framing, limits.calm ? 1 : 1 - Math.exp(-step / TURN_SETTLES));
+  showing.frame = frameDown(showing.near, showing.down);
   if (showing.heading === undefined) {
     showing.orbit = advance(showing.orbit, step, showing.still ? { ...limits, drift: 0 } : limits);
     return;
@@ -66,22 +70,38 @@ function moved(showing: Showing, step: number, limits: Limits): void {
   }
 }
 
-function run(mountain: Mountain, showing: Showing, limits: () => Limits, asking: () => Asking | undefined): void {
+interface Running {
+  readonly mountain: Mountain;
+  readonly showing: Showing;
+  readonly descent: Descent;
+  readonly limits: () => Limits;
+  readonly asking: () => Asking | undefined;
+}
+
+function run({ mountain, showing, descent, limits, asking }: Running): void {
   let clock: Clock | undefined;
   let pace = startPace();
   globalThis.addEventListener("resize", () => {
     pace = measureAgain(pace);
   });
   const frame = (now: number): void => {
-    if (clock) {
-      const next = paced(pace, now - clock.at);
-      if (next.share !== pace.share) {
-        mountain.drawShare(next.share);
-      }
-      pace = next;
-    }
-    clock = clock ? tick(clock, now, LONGEST_FRAME) : startClock(now);
     const limit = limits();
+    const next = clock ? tick(clock, now, LONGEST_FRAME) : startClock(now);
+    // Under the test results nobody sees the mountain, so it rests.
+    if (!descent.frame(next.step, limit.calm)) {
+      clock = clock && { ...clock, at: now };
+      requestAnimationFrame(frame);
+      return;
+    }
+    showing.down = descent.share;
+    if (clock) {
+      const held = paced(pace, now - clock.at);
+      if (held.share !== pace.share) {
+        mountain.drawShare(held.share);
+      }
+      pace = held;
+    }
+    clock = next;
     moved(showing, clock.step, limit);
     asking()?.frame(clock.step, limit.calm);
     showing.seconds = showing.frozenAt ?? OPENS_AT + clock.elapsed;
@@ -106,12 +126,38 @@ globalThis.addEventListener("vite:preloadError", (event) => {
   }
 });
 
+function firstShowing(speed: number): Showing {
+  const { turn, lift, frame } = FIRST_VIEW;
+  return {
+    orbit: { turn, lift, speed },
+    heading: undefined,
+    near: frame,
+    framing: frame,
+    frame,
+    down: 0,
+    still: false,
+    seconds: 0,
+    frozenAt: undefined,
+  };
+}
+
 async function start(): Promise<void> {
   const links = startLinks({
     pages: element("pages"),
     mountain: element("mountain"),
-    results: element<HTMLAnchorElement>("results"),
+    results: element("to-results"),
+    below: element("below"),
+    missing: element("missing"),
     languages: element("languages"),
+  });
+  const results = element("results");
+  // The way down works without the mountain too, over the still picture.
+  const descent = new Descent({
+    results: new Results(results),
+    night: element("night"),
+    opening: element("opening"),
+    mountain: element("mountain"),
+    toResults: element("to-results"),
   });
   const stage = element("stage");
   element<HTMLImageElement>("logo").src = logoUrl;
@@ -131,24 +177,25 @@ async function start(): Promise<void> {
     drift: calm.matches ? 0 : LIMITS.drift,
     calm: calm.matches,
   });
-  const showing: Showing = {
-    orbit: { turn: FIRST_VIEW.turn, lift: FIRST_VIEW.lift, speed: limits().drift },
-    heading: undefined,
-    frame: FIRST_VIEW.frame,
-    framing: FIRST_VIEW.frame,
-    still: false,
-    seconds: 0,
-    frozenAt: undefined,
-  };
+  const showing = firstShowing(limits().drift);
   // The mountain moves first; the stops join it when they arrive.
   let asking: Asking | undefined;
-  run(mountain, showing, limits, () => asking);
+  run({ mountain, showing, descent, limits, asking: () => asking });
   stage.classList.add("ready");
   if (import.meta.env.DEV) {
     const { buildTools } = await import("./web/dev");
     buildTools(mountain, showing, relief);
   }
-  asking = await startAsking({ links, stage, mountain, relief, showing });
+  asking = await startAsking({
+    links,
+    stage,
+    descent,
+    opening: element("opening"),
+    results,
+    mountain,
+    relief,
+    showing,
+  });
 }
 
 function showFailure(error: unknown): void {

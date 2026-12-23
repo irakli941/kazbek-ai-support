@@ -36,7 +36,7 @@ Every picture is the product or a drawing in its look ([the identity](../../stor
 
 | Picture | What it is | Made by |
 |---|---|---|
-| `docs/readme/demo.webp` | The live page: a typed question, its answer with the source, "Why this answer" | `harness/readme-film` |
+| `docs/readme/demo.webp` | The live page: a typed question, its answer with the source, "Why this answer", then the scroll down into the test results | `harness/readme-film` |
 | `chatbot/demo.webp` | A question in Georgian typed in Latin letters, answered on the live page | the same |
 | `agent/demo.webp` | The refund on the live page: the question, the card, the receipt signed | the same |
 | `quality/demo.webp` | The public dashboard: a wrong answer's light opened, the prices, the two finals, the judges' dots arriving, one attack | the same |
@@ -97,7 +97,7 @@ The owner asked on 22 Dec 2026 for the whole repo to look professional: pictures
 - **"I built"?** No voice of a person at all. The pages say what the code does and what was measured, so nothing on them is a claim about who typed what.
 - **A GIF, or an animated WebP?** Measured on the same frames, in [the log](../decisions.md). WebP won.
 - **Record the public page, or a copy on the Mac?** The public page. A copy would need the search models on the Mac, and a picture of the live page can't show more than a visitor gets.
-- **How much may the main page weigh?** Under 10 MB for everything it loads, the first recording under 4 MB. More than that and the page opens slowly on a phone.
+- **How much may the main page weigh?** Under 10 MB for everything it loads, the first recording under 4.5 MB. More than that and the page opens slowly on a phone.
 - **Night pictures on GitHub's light page?** Yes, as before: the product is night, and a recording can't change its ground. Each has a small corner radius so it sits on either page.
 - **The trade-offs as a table?** On the parts' pages, where they are looked up. On the main page a table with five columns breaks into narrow cells; six findings as short paragraphs read better and say the same.
 - **Numbers that the model comparison will change.** They stay inside the markers and the charts. A sentence outside them names no model's score, so one run of `harness/readme-numbers` after the comparison is enough, and the sentences are read once more by hand.

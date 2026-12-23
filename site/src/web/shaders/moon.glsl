@@ -2,6 +2,8 @@
 // uMoonLight points from the moon to the sun, with x to the right, y up and z to the viewer.
 uniform vec3 uMoonAt;
 uniform vec3 uMoonLight;
+// How much of it still shows: it goes out on the way down to the test results.
+uniform float uMoonShows;
 uniform float uMoonSize;
 uniform float uPixel;
 
@@ -84,7 +86,7 @@ vec3 withMoon(vec3 sky, vec3 dir) {
   vec2 q = onFace(dir);
   float r = length(q);
   float lit = 0.5 + 0.5 * uMoonLight.z;
-  sky += vec3(0.05) * lit * exp(-max(r - 1.0, 0.0) * 1.1);
+  sky += vec3(0.05) * uMoonShows * lit * exp(-max(r - 1.0, 0.0) * 1.1);
   float cover = moonCover(dir);
   if (cover <= 0.0) {
     return sky;
@@ -95,5 +97,5 @@ vec3 withMoon(vec3 sky, vec3 dir) {
   float sun = dot(n, uMoonLight);
   // Moon dust sends light back the way it came, so a full moon is as bright at its rim.
   float day = smoothstep(-0.03, 0.16, sun) * (0.5 + 0.5 * sqrt(clamp(sun, 0.0, 1.0)));
-  return sky + vec3(0.96, 0.98, 1.0) * moonGround(n) * (day * 0.95 + 0.012) * cover;
+  return sky + vec3(0.96, 0.98, 1.0) * moonGround(n) * (day * 0.95 + 0.012) * uMoonShows * cover;
 }

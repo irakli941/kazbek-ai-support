@@ -13,6 +13,7 @@ import {
 import type { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 import type { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { cameraAt, drawnSize, type Frame } from "../core/camera";
+import { nightDown } from "../core/descent";
 import { LOOK } from "../core/look";
 import type { Orbit } from "../core/orbit";
 import type { Pane } from "../core/pick";
@@ -51,6 +52,8 @@ export interface Drawn {
   readonly orbit: Orbit;
   readonly frame: Frame;
   readonly seconds: number;
+  // How much of the way down to the test results is done.
+  readonly down: number;
 }
 
 interface Rig {
@@ -72,6 +75,8 @@ interface Rig {
   readonly stretch: number;
   pane: Pane;
   share: number;
+  // The size it was last made for.
+  madeFor: string;
 }
 
 function build(relief: Relief, ground: Texture, sunAzimuth: number): Rig {
@@ -103,6 +108,7 @@ function build(relief: Relief, ground: Texture, sunAzimuth: number): Rig {
     stretch: relief.stretch,
     pane: { width: 1, height: 1, left: 0, up: 0 },
     share: 1,
+    madeFor: "",
   };
 }
 
@@ -116,6 +122,12 @@ function resize(rig: Rig): void {
   const width = Math.max(1, canvas.clientWidth);
   const height = Math.max(1, canvas.clientHeight);
   const size = drawnSize(width, height, globalThis.devicePixelRatio, rig.share);
+  // A phone's address bar resizes the window in the middle of a scroll, and the canvas stays as it is.
+  const madeFor = `${width} ${height} ${size.ratio}`;
+  if (madeFor === rig.madeFor) {
+    return;
+  }
+  rig.madeFor = madeFor;
   rig.renderer.setPixelRatio(size.ratio);
   rig.renderer.setSize(width, height, false);
   rig.drawn.setSize(size.width, size.height);
@@ -128,10 +140,11 @@ function resize(rig: Rig): void {
   shift(rig, { ...rig.pane, width, height });
 }
 
-function place(rig: Rig, { orbit, frame, seconds }: Drawn): void {
+function place(rig: Rig, { orbit, frame, seconds, down }: Drawn): void {
   const { shared, camera } = rig;
   const sun = sunAt(seconds, rig.sunAzimuth, rig.stretch);
   shared.time.value = seconds;
+  shared.moonShows.value = 1 - nightDown(down);
   shared.sunSlope.value = sun.slope;
   shared.dawn.value = sun.dawn;
   shared.sunDir.value.set(...sun.direction);

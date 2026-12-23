@@ -9,7 +9,7 @@ import { layWay, type Way } from "../core/route";
 import { type Sign, signsOf } from "../core/signs";
 import { langOf, REFUND, type Ready, STOPS, type StopId } from "../core/stops";
 import { type Switches, underFor } from "../core/switches";
-import { FIRST_VIEW, leaningTo, STOP_VIEWS, type View } from "../core/view";
+import { type View, viewOf } from "../core/view";
 import {
   ARRIVING,
   checkQuestion,
@@ -38,6 +38,7 @@ import type { StopShown } from "./stop-card";
 
 export interface AskingParts extends MountainParts {
   readonly credit: HTMLElement;
+  readonly opening: HTMLElement;
   readonly links: Links;
   readonly switches: Switches;
 }
@@ -92,7 +93,10 @@ export class Asking {
     });
     const { element, news } = this.#card;
     this.#room = new Room(parts.stage, parts.mountain, element);
-    document.body.append(this.#on.element, this.#bar.element, element, this.#errand.receipt, news);
+    parts.opening.append(this.#bar.element);
+    // Before the test results, so the keyboard reaches them first.
+    parts.opening.before(this.#on.element);
+    parts.opening.after(element, this.#errand.receipt, news);
     document.body.classList.add("asking");
     this.#listen();
     this.#write();
@@ -107,13 +111,19 @@ export class Asking {
   // Once a frame, after the view has moved.
   readonly frame = (step: number, calm: boolean): void => {
     this.#playIfDue();
-    const edge = this.#room.frame(this.#visit.open !== undefined, step, calm);
+    const edge = this.#room.frame({
+      isOpen: this.#visit.open !== undefined,
+      down: this.#parts.showing.down,
+      step,
+      calm,
+    });
     this.#on.frame(this.#visit.reached, { step, calm, edge });
   };
 
   readonly #playIfDue = (): void => {
     const now = this.#parts.showing.seconds;
-    const question = dueQuestion(this.#replay, now, this.#visit.open !== undefined, this.#lang);
+    const isBusy = this.#visit.open !== undefined || this.#parts.descent.place !== "mountain";
+    const question = dueQuestion(this.#replay, now, isBusy, this.#lang);
     if (question !== undefined) {
       this.#replay = playedOne(this.#replay, now);
       this.#play(question, this.#replay).catch(reportError);
@@ -139,7 +149,8 @@ export class Asking {
       });
     }
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+      // Among the test results Escape closes what is open there.
+      if (event.key === "Escape" && this.#parts.descent.place === "mountain") {
         this.#close();
       }
     });
@@ -233,17 +244,9 @@ export class Asking {
     const isAnswered =
       happened.kind === "told" && typeof open === "number" && this.#visit.asked[open]?.question === happened.question;
     if (this.#visit.open !== open || isAnswered) {
-      this.#goTo(this.#viewNow());
+      const light = this.#lit().find(({ chosen }) => chosen);
+      this.#goTo(viewOf(openStop(this.#visit), light?.position));
     }
-  };
-
-  readonly #viewNow = (): View => {
-    const stop = openStop(this.#visit);
-    const light = this.#lit().find((sign) => sign.chosen);
-    if (stop) {
-      return STOP_VIEWS[stop];
-    }
-    return light ? leaningTo(light.position) : FIRST_VIEW;
   };
 
   readonly #goTo = (view: View): void => {
@@ -258,8 +261,7 @@ export class Asking {
       return;
     }
     const chosen = this.#lit().find((each) => each.chosen);
-    const { activeElement } = document;
-    const held = this.#card.holdsFocus() || this.#errand.receipt.contains(activeElement);
+    const held = this.#card.holdsFocus() || this.#errand.receipt.contains(document.activeElement);
     this.#happen({ kind: "closed" });
     const sign = chosen && this.#on.nameOf(chosen.key);
     if (held && sign) {

@@ -118,7 +118,7 @@ Things move when the data changes or when you act. Nothing moves to decorate.
 - A panel opens from the thing you pressed, in 0.22 s, and closes in 0.16 s. The curve is `--out`.
 - A number never counts up for show. It changes when the data does.
 - Where there is a mouse, the test results have a lamp: the map and the snow come up around the pointer. It lights what is there and adds nothing.
-- Between the demo site's two pages the logo, the page switch and the languages stay in place.
+- Scrolling down the demo site, the mountain sinks to the foot of the window and the test results rise over it. The scroll drives it and is never held. The logo, the switch and the languages stay in place.
 - Asked for less motion, everything rests and nothing stays hidden.
 
 ## Charts

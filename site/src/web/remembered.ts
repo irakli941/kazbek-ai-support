@@ -1,4 +1,4 @@
-// The language of the last visit, kept in their own browser and nowhere else.
+// The language of the last visit and the place on the page, kept in their own browser and nowhere else.
 
 import type { Lang } from "../core/answer";
 
@@ -18,5 +18,25 @@ export function remember(lang: Lang): void {
     localStorage.setItem(REMEMBERED, lang);
   } catch {
     // Nothing is lost but the memory of the choice.
+  }
+}
+
+// Where the page stood when this tab left it. The browser's own history state, written on the way out,
+// doesn't outlive a reload.
+const STOOD = "kazbek-stood";
+
+export function placeKept(): number {
+  try {
+    return Number(sessionStorage.getItem(STOOD));
+  } catch {
+    return 0;
+  }
+}
+
+export function keepPlace(down: number): void {
+  try {
+    sessionStorage.setItem(STOOD, String(down));
+  } catch {
+    // A reload then starts at the top.
   }
 }

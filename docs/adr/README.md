@@ -26,6 +26,7 @@ One short file per lasting technical choice. Every decision, small or large, is 
 | [0019](0019-one-way-to-merge.md) | `istack merge` is the one way to `main` | Accepted |
 | [0020](0020-one-repo-on-github.md) | One repo on GitHub, the public copy; branches merge on the Mac | Replaced by 0021 |
 | [0021](0021-the-private-repo-is-the-workshop-again.md) | The private GitHub repo is the workshop again, so nothing is only on the Mac | Accepted |
+| [0022](0022-the-results-run-inside-the-mountains-page.md) | The test results run inside the mountain's page, in a shadow tree filled from their published files | Accepted |
 
 0001 to 0005 and 0019 came with the starter kit, now istack.
 

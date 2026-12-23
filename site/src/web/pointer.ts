@@ -13,7 +13,10 @@ export interface Pointer {
   readonly frame: (camera: CameraPlace, pane: Pane, now: number) => void;
 }
 
-export function createPointer(stage: HTMLElement, mountain: Mountain, relief: Relief): Pointer {
+// More places than a hand passes between two frames.
+const MOST_PASSED = 64;
+
+export function createPointer(grounds: readonly HTMLElement[], mountain: Mountain, relief: Relief): Pointer {
   const trail = new Trail();
   const moves = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   let passed: { x: number; y: number }[] = [];
@@ -21,19 +24,25 @@ export function createPointer(stage: HTMLElement, mountain: Mountain, relief: Re
   let lamp: Lamp | undefined;
   let over: { x: number; y: number } | undefined;
   let before = 0;
-  stage.addEventListener("pointermove", (event) => {
+  const moved = (event: PointerEvent): void => {
     if (event.pointerType !== "mouse") {
       return;
     }
     over = { x: event.clientX, y: event.clientY };
     // A fast hand passes several places between two frames, and the browser remembers them.
     const all = event.getCoalescedEvents();
-    passed.push(...(all.length > 0 ? all : [event]).map(({ clientX, clientY }) => ({ x: clientX, y: clientY })));
-  });
-  stage.addEventListener("pointerleave", () => {
+    const places = (all.length > 0 ? all : [event]).map(({ clientX, clientY }) => ({ x: clientX, y: clientY }));
+    // While the mountain rests under the test results no frame takes them.
+    passed = [...passed, ...places].slice(-MOST_PASSED);
+  };
+  const gone = (): void => {
     left = true;
     over = undefined;
-  });
+  };
+  for (const ground of grounds) {
+    ground.addEventListener("pointermove", moved);
+    ground.addEventListener("pointerleave", gone);
+  }
   return {
     frame: (camera, pane, now) => {
       if (moves.matches) {

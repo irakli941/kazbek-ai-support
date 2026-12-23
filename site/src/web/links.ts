@@ -1,14 +1,28 @@
-// The top corner: the site's two pages and the language. It stands in index.html, so it is there
+// The top corner: the way to the mountain and to the test results, and the language. It stands in index.html, so it is there
 // before the mountain is, and at the same place as on the test results (quality's index.html).
 
 import type { Lang } from "../core/answer";
 import { isLang, startingLang } from "../core/lang";
-import { lastSeen } from "../core/pages";
+import { icon } from "./elements";
 import { remember, remembered } from "./remembered";
 
 const SAYS = {
-  en: { mountain: "Mountain", results: "Test results", pages: "Pages", language: "Language" },
-  ka: { mountain: "მთა", results: "შედეგები", pages: "გვერდები", language: "ენა" },
+  en: {
+    mountain: "Mountain",
+    results: "Test results",
+    pages: "Pages",
+    language: "Language",
+    below: "See the test results",
+    missing: "The test results didn't load here. Open their own page",
+  },
+  ka: {
+    mountain: "მთა",
+    results: "შედეგები",
+    pages: "გვერდები",
+    language: "ენა",
+    below: "ნახეთ შედეგები",
+    missing: "შედეგები აქ ვერ ჩაიტვირთა. გახსენით ცალკე გვერდზე",
+  },
 } as const satisfies Record<Lang, unknown>;
 
 export interface Links {
@@ -20,34 +34,25 @@ export interface Links {
 interface Corner {
   readonly pages: HTMLElement;
   readonly mountain: HTMLElement;
-  readonly results: HTMLAnchorElement;
+  readonly results: HTMLElement;
+  // The line at the foot of the first screen, which leads down.
+  readonly below: HTMLElement;
+  // Stands where the test results would, when they didn't load.
+  readonly missing: HTMLElement;
   readonly languages: HTMLElement;
 }
 
-function write({ pages, mountain, results, languages }: Corner, lang: Lang): void {
+function write({ pages, mountain, results, below, missing, languages }: Corner, lang: Lang): void {
   const says = SAYS[lang];
   document.documentElement.lang = lang;
   pages.setAttribute("aria-label", says.pages);
   mountain.textContent = says.mountain;
   results.textContent = says.results;
-  // The search part only: the rest is in index.html.
-  results.search = `?lang=${lang}`;
+  below.replaceChildren(says.below, icon("up"));
+  missing.textContent = says.missing;
   languages.setAttribute("aria-label", says.language);
   for (const choice of languages.querySelectorAll("button")) {
     choice.setAttribute("aria-pressed", String(choice.lang === lang));
-  }
-}
-
-// Without the browser's Navigation API the link just opens the page.
-function goBackTo(event: MouseEvent, page: URL): void {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || !("navigation" in globalThis)) {
-    return;
-  }
-  const { navigation } = globalThis;
-  const seen = lastSeen(navigation.entries(), navigation.currentEntry?.index ?? -1, page);
-  if (seen) {
-    event.preventDefault();
-    navigation.traverseTo(seen.key);
   }
 }
 
@@ -56,7 +61,7 @@ export function startLinks(corner: Corner): Links {
   const isNew = !(visit instanceof PerformanceNavigationTiming) || visit.type === "navigate";
   const asked = new URLSearchParams(location.search).get("lang");
   let lang = startingLang({ asked, remembered: remembered(), isNew }, navigator.languages);
-  // Also when it came from the address, so the test results open and return in the same one.
+  // Also when it came from the address, so dashboard/ opens in the same one.
   remember(lang);
   let heard: ((lang: Lang) => void) | undefined;
   const speak = (next: Lang): void => {
@@ -72,8 +77,7 @@ export function startLinks(corner: Corner): Links {
       }
     });
   }
-  corner.results.addEventListener("click", (event) => goBackTo(event, new URL(corner.results.href)));
-  // Back from the test results the page is as it was left, but the language may have changed there.
+  // Back from dashboard/ the page is as it was left, but the language may have changed there.
   globalThis.addEventListener("pageshow", ({ persisted }) => {
     const chosen = remembered();
     if (persisted && isLang(chosen) && chosen !== lang) {

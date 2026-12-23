@@ -26,12 +26,8 @@ The page goes on as the way down from the summit, and what moves shows what the 
 - **Only drawings move.** Every word and number is there from the start. A row plays once, also after a change of language. The page scrolls as it always does.
 - **Less motion asked for:** the whole route is drawn, nothing waits and nothing plays.
 
-## Between the two pages
-Both pages have the same switch at the same place, "Mountain" and "Test results", beside the languages. On a phone it is under the logo; on the results it stays at the top while scrolling.
-
-- **Going back is going back.** When the other page is already in this tab's history, the switch goes to that entry, so the browser shows it as it was left: the open card, the scroll position, the turn of the mountain. Otherwise it opens the page afresh.
-- **The language comes along,** also when it was changed on the other page.
-- The switch, the languages and the logo stand at the same place on both pages. Where the browser can, the rest fades from one page to the other. Chrome often skips the fade when it leaves the 3D mountain (seen on 22 Dec 2026) and simply opens the page.
+## With the mountain
+Scrolling down from the mountain leads into the results ([scroll-to-results.md](scroll-to-results.md)). `/dashboard/` is still a page of its own, for a link to the results alone. Its switch has the same two choices at the same place, and "Mountain" opens the top of the mountain's page in the same language. On a phone the switch is under the logo.
 
 ## How it works
 It is the dashboard of part 3 ([quality-dashboard.md](quality-dashboard.md)) as plain files, with the saved runs and nothing else.
@@ -50,7 +46,7 @@ writes the page, its fonts, the brand files it uses and `measured.json` (the sav
 
 The two rounds never share a chart, because their questions differ: all seven models on the 102 practice questions, then the best three on the 195 held-back ones, and the three on the order agent's 90 held-back cases.
 
-On the mountain page the switch is in `site/index.html`, so it is there before the mountain is, and `site/src/web/links.ts` gives it its words.
+The page's program works in two places: on its own, and inside the mountain's page. `where.js` tells it which, and `inside.css` holds what differs there ([ADR 0022](../adr/0022-the-results-run-inside-the-mountains-page.md)).
 
 ## Rules it must follow
 - **No made-up numbers** (rule 8). Every number is from a saved run and has its date.

@@ -23,7 +23,7 @@ The threat model was checked line by line against the code on 23 Dec 2026. Last 
 | `GET /api/agent/people` | Anyone. The made-up customers' names and what to try with each. It asks no model and needs no visit |
 | `GET /api/live` | Anyone. The day's counts and cost, and for each recent question the help page that answered it and the minute, never its words. Made at most once a minute in each of Cloudflare's machines |
 | `POST /api/owner` | Anyone, but it does something only for whoever knows the owner's pass: 256 random bits. It then sets a cookie that lifts the limits for each visitor, never the day's dollars ([owner-pass.md](../specs/owner-pass.md)) |
-| The page's files, `/dashboard/` too | Anyone. Files that take no input. The dashboard shows saved measurements only |
+| The page's files, `/dashboard/` too | Anyone. Files that take no input. The dashboard shows saved measurements only. The mountain's page reads `/dashboard/` as HTML and runs it: it is the same site's own file, at one fixed address, and nothing a visitor or a model writes gets into it |
 
 
 | Way in, on this computer | Who is calling |

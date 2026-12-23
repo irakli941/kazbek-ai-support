@@ -14,7 +14,7 @@
 }
 
 /* The colours and the controls come from brand/brand.css. This file is the page's own layout. */
-:root {
+:root, :host {
   /* How high the mountain stands in its picture: the picture covers the first screen, and the
      rock begins 62% of the way down. The picture hangs a tenth lower than the screen, so the
      summit stands at 72%. Nothing with numbers is drawn below that line. */
@@ -27,7 +27,7 @@
 
 * { box-sizing: border-box; margin: 0; }
 html { color-scheme: dark; scroll-padding-top: calc(var(--top) + 24px); background: var(--night); }
-body {
+body, .inside {
   min-height: 100dvh;
   color: var(--text);
   font: 400 1rem/1.5 var(--font);
@@ -211,7 +211,7 @@ b.bad { padding-left: 8px; border-left: 2px solid var(--ember); }
 @keyframes pulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(5); } }
 
 @media (max-width: 1000px) {
-  :root { --picture: max(112vw, 62svh); --top: 60px; }
+  :root, :host { --picture: max(112vw, 62svh); --top: 60px; }
   .jump { display: none; }
   .sky { display: block; padding-bottom: calc(var(--rock-line) * .8); }
   .sky::before { background-size: auto var(--picture); }

@@ -42,3 +42,11 @@ export function leaningTo([east, up, south]: Triple): View {
     frame: between(WHOLE, { east, south, up, distance: CLOSE_KM }, LEANS),
   };
 }
+
+// Where the view goes for the open stop, or else for the light whose answer is open.
+export function viewOf(stop: StopId | undefined, light: Triple | undefined): View {
+  if (stop) {
+    return STOP_VIEWS[stop];
+  }
+  return light ? leaningTo(light) : FIRST_VIEW;
+}

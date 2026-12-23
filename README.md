@@ -20,7 +20,7 @@ The demo is Mount Kazbek in WebGL. Climb to a stop and ask it something in Engli
   &nbsp;·&nbsp; <a href="docs/decisions.md">Decision log</a>
 </p>
 
-<a href="https://kazbek.iraklishelia941.workers.dev"><img src="docs/readme/demo.webp" width="100%" alt="On the live page a visitor types &quot;Can I return boots I have already worn?&quot;. A light lands on Mount Kazbek, the answer opens with its source, and &quot;Why this answer&quot; shows the passages, their scores, the model, the time and the cost"></a>
+<a href="https://kazbek.iraklishelia941.workers.dev"><img src="docs/readme/demo.webp" width="100%" alt="On the live page a visitor types &quot;Can I return boots I have already worn?&quot;. A light lands on Mount Kazbek, the answer opens with its source, and &quot;Why this answer&quot; shows the passages, their scores, the model, the time and the cost. Then the page scrolls: the mountain sinks and the test results of seven models rise over it as lights"></a>
 
 <p align="center"><sub>The public page on 22 Dec 2026: a typed question, the cited answer, and the retrieval trace behind it.</sub></p>
 

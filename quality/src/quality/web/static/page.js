@@ -3,9 +3,10 @@ import { drawSky, lightAlone, make } from "./draw.js";
 import { Field, SLOW } from "./field.js";
 import { carryLamp } from "./pointer.js";
 import { walkDown } from "./route.js";
+import { isInside, page, tree } from "./where.js";
 import { words } from "./words.js";
 
-const $ = (id) => document.getElementById(id);
+const $ = (id) => tree.getElementById(id);
 const DAYS = [1, 7, 30];
 const LANGS = ["en", "ka", "latin"];
 const REFRESH = 15_000;
@@ -14,8 +15,8 @@ const STEPS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 const SHOWN_FALLBACKS = 6;
 const SHOWN = ["en", "ka"];
 // The copy on the demo site (quality.web.export): saved runs only, no traffic and nothing to ask.
-const PUBLIC = "public" in document.documentElement.dataset;
-const TITLE = PUBLIC ? "h1" : "h2";
+const PUBLIC = isInside || "public" in document.documentElement.dataset;
+const TITLE = PUBLIC && !isInside ? "h1" : "h2";
 
 // The mountain page keeps the visitor's language under this name, so a choice made on either counts on both.
 const LANGUAGE = PUBLIC ? "kazbek-lang" : "lang";
@@ -23,7 +24,7 @@ const LANGUAGE = PUBLIC ? "kazbek-lang" : "lang";
 // On a reload or on the way back the last choice comes first: it may be newer than the link.
 const isNew = (performance.getEntriesByType("navigation")[0]?.type ?? "navigate") === "navigate";
 const asked = new URLSearchParams(location.search).get("lang");
-let lang = (isNew ? [asked, saved(LANGUAGE)] : [saved(LANGUAGE), asked]).find((one) => SHOWN.includes(one)) ?? (navigator.language.startsWith("ka") ? "ka" : "en");
+let lang = isInside ? document.documentElement.lang : (isNew ? [asked, saved(LANGUAGE)] : [saved(LANGUAGE), asked]).find((one) => SHOWN.includes(one)) ?? (navigator.language.startsWith("ka") ? "ka" : "en");
 let days = 7;
 let shownDays = days; // stays with the numbers on the page when new ones can't be fetched
 let traffic = null;
@@ -373,18 +374,17 @@ function drawAttacks() {
 // Putting it together.
 
 function drawSections() {
-  const focused = document.activeElement?.closest("#sections section")?.id;
-  const opened = [...document.querySelectorAll("#sections details")].map((one) => one.open);
+  const focused = tree.activeElement?.closest("#sections section")?.id;
+  const opened = [...$("sections").querySelectorAll("details")].map((one) => one.open);
   $("sections").replaceChildren(...[drawTested(), drawFinal(), PUBLIC ? null : drawRoutes(), drawJudge(), drawAttacks()].filter(Boolean));
-  document.querySelectorAll("#sections details").forEach((one, index) => { one.open = opened[index] ?? false; });
+  $("sections").querySelectorAll("details").forEach((one, index) => { one.open = opened[index] ?? false; });
   if (focused) $(focused).focus({ preventScroll: true });
   letArrive($("sections"));
 }
 
 function draw() {
-  document.documentElement.lang = lang;
-  document.title = text().page;
-  for (const node of document.querySelectorAll("[data-words]")) node.textContent = text()[node.dataset.words];
+  if (!isInside) [document.documentElement.lang, document.title] = [lang, text().page];
+  for (const node of tree.querySelectorAll("[data-words]")) node.textContent = text()[node.dataset.words];
   for (const link of $("languages").children) {
     if (link.dataset.lang === lang) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
@@ -412,7 +412,7 @@ async function refresh() {
     if (drawn) return; // files don't change under a reader
     drawn = "public";
     try {
-      measured = await get("measured.json");
+      measured = await get(new URL("measured.json", import.meta.url));
     } catch {}
     isRead = true;
     draw();
@@ -477,24 +477,28 @@ if (!PUBLIC) {
   setInterval(() => document.hidden || refresh(), REFRESH);
 }
 
-// The demo site has two pages: the mountain and this one. Whoever came from the mountain goes back
-// to the page they left, as they left it, and it isn't loaded again.
-const MOUNTAIN = new URL("../", location.href);
-function toMountain(event) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-  const { navigation } = window;
-  const here = navigation?.currentEntry?.index ?? -1;
-  const far = (one) => Math.abs(one.index - here);
-  const isMountain = ({ url }) => url && new URL(url).pathname === MOUNTAIN.pathname;
-  const [left] = (navigation?.entries() ?? []).filter(isMountain).sort((a, b) => far(a) - far(b));
-  if (!left) return;
-  event.preventDefault();
-  navigation.traverseTo(left.key);
-}
-if (PUBLIC) {
+// The mountain page has these results under it too, so its own top is named.
+const MOUNTAIN = new URL("../#top", location.href);
+if (isInside) {
+  // An address can't name a place in a shadow tree.
+  $("nav").addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    event.preventDefault();
+    $(link.hash.slice(1)).scrollIntoView();
+  });
+  $("up").href = "#top";
+  $("up").hidden = false;
+  // The language is chosen in the mountain page's corner.
+  new MutationObserver(() => {
+    const now = document.documentElement.lang;
+    if (now === lang) return;
+    lang = now;
+    draw();
+  }).observe(document.documentElement, { attributeFilter: ["lang"] });
+} else if (PUBLIC) {
   for (const link of [document.querySelector(".home"), $("places").firstElementChild, $("up")]) {
     link.href = MOUNTAIN.href;
-    link.addEventListener("click", toMountain);
   }
   $("up").hidden = false;
   addEventListener("pageshow", (event) => {
@@ -508,7 +512,7 @@ if (PUBLIC) {
   let before = 0;
   addEventListener("scroll", () => {
     if (Math.abs(scrollY - before) < 6) return;
-    document.body.classList.toggle("up", scrollY < before && scrollY > innerHeight / 2);
+    page.classList.toggle("up", scrollY < before && scrollY > innerHeight / 2);
     before = scrollY;
   }, { passive: true });
 }

@@ -4,7 +4,7 @@
 
 One page for the whole support stack of [Kazbek](../store/README.md), a made-up outdoor shop. Mount Kazbek fills the screen in real 3D, built from open elevation and satellite data, and turns slowly by itself. It is drawn as what it is, a snow mountain: snow and rock in black and white, with contour lines from its real heights. Orange is kept for what is drawn on it: the route to the summit and the lights that questions leave.
 
-**How far it is:** the mountain itself is done and was tried in a real browser on 21 Dec 2026. Asking on it is built: three stops on the real route to the summit with customers' questions at each, a field for your own, and one card for the answer, "Why this answer", the order agent and the refund you sign ([the spec](../docs/specs/demo-site-lights.md)). All of it is on the public page since 22 Dec 2026: the stops with answers the real chatbot gave that day, a question of your own, the refund with the live order agent, and today's numbers ([the plan](../docs/specs/demo-site.md)). When nobody is asking, saved questions play on it marked "Replay" ([Replay](../docs/specs/demo-site-replay.md)). Each part has its own switch in `src/core/switches.ts`. The mountain is [online](https://kazbek.iraklishelia941.workers.dev), tried there in a real browser on 21 Dec 2026.
+**How far it is:** the mountain itself is done and was tried in a real browser on 21 Dec 2026. Asking on it is built: three stops on the real route to the summit with customers' questions at each, a field for your own, and one card for the answer, "Why this answer", the order agent and the refund you sign ([the spec](../docs/specs/demo-site-lights.md)). All of it is on the public page since 22 Dec 2026: the stops with answers the real chatbot gave that day, a question of your own, the refund with the live order agent, and today's numbers ([the plan](../docs/specs/demo-site.md)). Scroll down and the mountain sinks to the foot of the window while [the test results](../quality/README.md) of all seven models rise over it ([the spec](../docs/specs/scroll-to-results.md)). When nobody is asking, saved questions play on it marked "Replay" ([Replay](../docs/specs/demo-site-replay.md)). Each part has its own switch in `src/core/switches.ts`. The mountain is [online](https://kazbek.iraklishelia941.workers.dev), tried there in a real browser on 21 Dec 2026.
 
 ## Try it
 You need Node 22 or newer.
@@ -36,7 +36,8 @@ Measured on 21 Dec 2026 on a MacBook with an M4 chip, in Chrome.
 | First visit to the live page at 20 Mbit/s: a picture of the mountain | after 0.17 to 0.18 s | Chrome without a cache, 1,440 by 900 at double sharpness, 40 ms added delay, three runs |
 | The same visit: the moving mountain | after 1.5 s; 4.1 to 4.2 s before the files were packed | the same runs |
 | Everything a first visit downloads | 2.5 MB; 9.2 MB before | the same runs |
-| The program the browser loads | 591 kB, 153 kB zipped; asking is 46 kB more, 17 kB zipped | `npx vite build` |
+| Test results under the mountain | 0.29 to 0.31 s after the first scroll, 0.39 MB; nothing of them before it | three visits on 23 Dec 2026, the build on this computer, the same connection as above |
+| The program the browser loads | 599 kB, 157 kB zipped; asking is 58 kB more, 21 kB zipped | `npx vite build`, 23 Dec 2026 |
 | The mountain's files | 2.2 MB | the folder `public/terrain/` |
 | Points in the mesh | 262,144 | every second point of 1,024 by 1,024 |
 
@@ -69,6 +70,8 @@ flowchart LR
 - **The moon is tonight's.** `src/core/moon.ts` works out its phase from the clock, with no service asked, and tests hold it to six eclipses. Its dark plains lie where they do on the real one. Its place is ours: right of the summit in the first view, and three times as wide as from Earth. `?moon=0.12` shows another phase while building.
 - **Stars are points,** one drawn pixel wide at any size of window. They are not a map of the real sky.
 - **The files hold only what can be seen.** Heights are kept in steps of 0.25 m, each stored as the difference from its neighbours and then zipped (`tools/packing.py`, `src/core/packing.ts`): a quarter of the size, and no height moves by more than 0.13 m.
+- **Scrolling moves the camera, never the page's own scroll.** The mountain is pinned. How far down the page is decides how far the camera stands back, how low the summit sinks and how dark the night over it is (`src/core/descent.ts`), so scrolling up plays it backwards. Under the results' own ground it isn't drawn at all.
+- **The test results are part 3's own page,** fetched on the first scroll and run in a shadow tree, so the two parts' styles never meet and nothing is written twice ([ADR 0022](../docs/adr/0022-the-results-run-inside-the-mountains-page.md)).
 - **When it can't draw,** because the browser has no WebGL 2 or a file didn't arrive, the page shows a still picture of the same view, says why in one line, and offers to try again.
 
 | Folder | Holds |
@@ -77,7 +80,7 @@ flowchart LR
 | `src/services/` | Loads the terrain files, asks the chatbot and talks to the order agent; refuses files and replies that don't fit |
 | `src/web/` | three.js, the shaders, the page |
 | `tools/` | The two Python scripts that fetch the tiles and make the files, `packing.py`, which says how they are stored, and `brand_art.py`, which makes the brand's contour map and night picture in `store/brand/` from them |
-| `tests/` | 172 tests, among them each of this folder's own lint rules tried on a line that breaks it |
+| `tests/` | 250 tests, among them each of this folder's own lint rules tried on a line that breaks it |
 
 ## Choices, and what they cost
 | Choice | Instead of | Why | The cost |

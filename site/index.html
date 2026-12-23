@@ -16,17 +16,20 @@
   </head>
   <body>
     <main id="stage" aria-label="Mount Kazbek in 3D."></main>
+    <div class="night" id="night"></div>
     <header class="brand"><img id="logo" alt="Kazbek" width="126" height="28" /></header>
     <div class="links">
       <nav class="choices places" id="pages" aria-label="Pages">
-        <a href="./" id="mountain" aria-current="true">Mountain</a>
-        <a href="dashboard/" id="results">Test results</a>
+        <a href="#top" id="mountain" aria-current="true">Mountain</a>
+        <a href="#results" id="to-results">Test results</a>
       </nav>
       <nav class="choices" id="languages" aria-label="Language">
         <button type="button" lang="en">English</button>
         <button type="button" lang="ka">ქართული</button>
       </nav>
     </div>
+    <div id="opening">
+    <a class="below" id="below" href="#results">See the test results</a>
     <footer class="foot">
       <p class="place" id="place">
         <span class="place-name">Mount Kazbek</span>
@@ -39,6 +42,8 @@
         <a href="https://s2maps.eu" rel="noreferrer">Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017)</a>
       </p>
     </footer>
+    </div>
+    <div id="results"><a class="button quiet" id="missing" href="dashboard/">Test results</a></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

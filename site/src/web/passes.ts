@@ -49,6 +49,7 @@ export interface Shared {
   readonly ratio: Uniform<number>;
   // From the moon to the sun, as the viewer sees it. All zeros while there is no moon to show.
   readonly moonLight: Uniform<Vector3>;
+  readonly moonShows: Uniform<number>;
   // The pointer's track and its lamp (trail.glsl).
   readonly trail: Uniform<Vector4[]>;
   readonly trailSteps: Uniform<number>;
@@ -71,6 +72,7 @@ export function sharedNumbers(camera: Camera): Shared {
     size: { value: new Vector2(1, 1) },
     ratio: { value: 1 },
     moonLight: { value: new Vector3() },
+    moonShows: { value: 1 },
     trail: { value: Array.from({ length: MOST_STEPS }, () => new Vector4()) },
     trailSteps: { value: 0 },
     trailBox: { value: new Vector4() },
@@ -139,6 +141,7 @@ export function domePass(shared: Shared): FullScreenQuad {
     uClipToView: shared.clipToView,
     uMoonAt: { value: towards(LOOK.moonTowards, LOOK.moonUp) },
     uMoonLight: shared.moonLight,
+    uMoonShows: shared.moonShows,
     uMoonSize: { value: Math.sin((LOOK.moonAcross / 2) * RADIANS) },
   });
 }

@@ -7,9 +7,13 @@ export interface Showing {
   orbit: Orbit;
   // Where the view is moving to.
   heading: Pick<Orbit, "turn" | "lift"> | undefined;
-  // What the view circles now, and what it is moving to.
-  frame: Frame;
+  // What the view circles at the mountain, what that is moving to, and what it circles now, which is
+  // further off the further down the page is.
+  near: Frame;
   framing: Frame;
+  frame: Frame;
+  // How much of the way down to the test results is done.
+  down: number;
   // The card is open, so the view doesn't drift away from it.
   still: boolean;
   // Seconds on the page's own clock at the last frame.

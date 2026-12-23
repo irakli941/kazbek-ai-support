@@ -32,7 +32,9 @@
 }
 
 .bar {
-  position: fixed;
+  position: absolute;
+  /* Its dark corner stays over the mountain. */
+  isolation: isolate;
   bottom: var(--edge);
   left: var(--edge);
   width: min(420px, calc(100vw - 2 * var(--edge)));
@@ -41,14 +43,15 @@
   /* The snow is bright, so the words stand on a darker corner of the picture. */
   &::before {
     content: "";
-    position: fixed;
-    bottom: 0;
-    left: 0;
+    position: absolute;
+    bottom: calc(-1 * var(--edge) - 620px);
+    left: calc(-1 * var(--edge));
     z-index: -1;
     width: 820px;
-    height: 620px;
+    /* Half of it is under the window, and comes in when the page scrolls. */
+    height: 1240px;
     pointer-events: none;
-    background: radial-gradient(ellipse at 0% 100%, rgb(13 14 15 / 0.9), rgb(13 14 15 / 0.6) 42%, transparent 70%);
+    background: radial-gradient(ellipse at 0% 50%, rgb(13 14 15 / 0.9), rgb(13 14 15 / 0.6) 42%, transparent 70%);
   }
 
   & h1 {
@@ -87,9 +90,10 @@
   }
 
   & .credit {
-    position: fixed;
-    right: var(--edge);
-    bottom: var(--edge);
+    position: absolute;
+    right: calc(100% + 2 * var(--edge) - 100vw);
+    bottom: 0;
+    width: max-content;
   }
 }
 
@@ -131,6 +135,7 @@
     min-height: 0;
     max-height: inherit;
     overflow-y: auto;
+    overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--line-strong) transparent;
   }
@@ -199,6 +204,8 @@
 @media (max-width: 899px) {
   .bar {
     right: var(--edge);
+    /* The way down stands under it. */
+    bottom: calc(var(--edge) + 26px);
     width: auto;
   }
 
@@ -208,6 +215,7 @@
 
   .bar .credit {
     position: static;
+    width: auto;
     margin: 12px 0 0;
     max-width: none;
     font-size: 10px;

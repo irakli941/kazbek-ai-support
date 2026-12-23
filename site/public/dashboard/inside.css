@@ -1,0 +1,28 @@
+/* Inside the demo site's mountain page (where.js). The real mountain is pinned behind it, so this page
+   leaves out its own picture of it, and the corner is the mountain page's. */
+
+.inside { position: relative; isolation: isolate; min-height: 0; }
+.inside main { z-index: auto; }
+.inside .measured { overflow: visible; background: none; }
+.inside .measured > :is(.rock, .lamp) { display: none; }
+/* Drawn before the lamp and after the mountain. */
+.inside #sections { margin-top: 12svh; }
+.inside #sections::before { content: ""; position: absolute; z-index: -2; inset: -20svh 0 0; background: linear-gradient(rgb(13 14 15 / 0), var(--night) 20svh); }
+.inside .foot { z-index: auto; }
+.inside .foot::after { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--night); }
+
+/* Of the header only the links to the sections, beside the mountain page's own corner. */
+.inside :is(.home, .places, .places i) { view-transition-name: none; }
+.inside .top > * { visibility: hidden; }
+.inside .top { opacity: 0; transition: opacity 240ms ease; pointer-events: none; }
+.inside.here .top { opacity: 1; }
+.inside.here .jump { visibility: visible; pointer-events: auto; }
+.inside:not(.here) > .lamp { opacity: 0; }
+/* The links to the sections have no room here, but the corner still needs a dark ground under it. */
+@media (min-width: 900px) and (max-width: 1000px) {
+  .inside .top { position: fixed; height: 68px; background: linear-gradient(rgb(13 14 15 / .94) 55%, rgb(13 14 15 / 0)); }
+}
+/* Here the corner leaves with the scroll (the mountain page's descent.css). */
+@media (max-width: 899px) {
+  .inside .top { display: none; }
+}

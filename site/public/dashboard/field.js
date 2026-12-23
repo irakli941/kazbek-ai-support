@@ -1,10 +1,12 @@
 // Every practice answer as a light, one row to a model. The same lights show who was right, how
 // long each answer took and what it cost: they move, and the reader's eye can follow one.
 
+import { onArrival } from "./arrival.js";
 import { make } from "./draw.js";
 import { createPainter } from "./paint.js";
 import { between, LANGS, placeAlong, placeRight, readLights } from "./places.js";
 import { createReader, tongue } from "./reader.js";
+import { tree } from "./where.js";
 
 export const SLOW = 8; // seconds: a model whose slowest 5% took longer didn't go on (docs/decisions.md)
 const HEAD = 46; // pixels over the first row, for the scale
@@ -133,7 +135,7 @@ export class Field {
 
   #show(name) {
     if (name === this.#view) return;
-    const at = [...this.#switcher.children].indexOf(document.activeElement);
+    const at = [...this.#switcher.children].indexOf(tree.activeElement);
     this.#view = name;
     this.#pick(null);
     this.#plot.classList.add("moving");
@@ -383,11 +385,9 @@ export class Field {
       this.#lay();
       if (this.#isSeen) this.#settle();
     }).observe(plot);
-    new IntersectionObserver((entries, watcher) => {
-      if (!entries.at(-1).isIntersecting) return;
-      watcher.disconnect();
+    onArrival(plot, this.#head, () => {
       this.#isSeen = true;
       this.#start(true);
-    }, { threshold: 0.2 }).observe(plot);
+    });
   }
 }

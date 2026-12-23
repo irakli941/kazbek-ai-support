@@ -49,7 +49,7 @@
     left: var(--edge);
   }
 
-  .has-card .places {
+  .has-card:not(.away) .places {
     display: none;
   }
 

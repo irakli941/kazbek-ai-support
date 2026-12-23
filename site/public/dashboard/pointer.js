@@ -1,6 +1,8 @@
 // The lamp the pointer carries: it lights the snow on the mountain and the map under the page, as it
 // does on the mountain page. A finger has no pointer to follow, and who asked for less motion gets none.
 
+import { page, tree } from "./where.js";
+
 const CARRIES = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 const SETTLES = 70; // milliseconds to cover two thirds of the way to the hand
 
@@ -10,12 +12,12 @@ const WALKS = matchMedia("(hover: none) and (prefers-reduced-motion: no-preferen
 // The height in the window, or null when the light isn't on its way.
 export function guideLamp(y) {
   const isOn = WALKS.matches && y !== null;
-  document.body.classList.toggle("walks", isOn);
-  if (isOn) hold(document.querySelector("body > .lamp"), innerWidth / 2, y);
+  page.classList.toggle("walks", isOn);
+  if (isOn) hold(page.querySelector(":scope > .lamp"), innerWidth / 2, y);
 }
 
 function hold(lamp, x, y) {
-  const isPage = lamp.parentElement === document.body;
+  const isPage = lamp.parentElement === page;
   const room = isPage ? { left: 0, top: 0, width: innerWidth, height: innerHeight } : lamp.parentElement.getBoundingClientRect();
   const [left, top] = [x - room.left - lamp.offsetWidth / 2, y - room.top - lamp.offsetHeight / 2];
   lamp.style.transform = `translate3d(${left}px, ${top}px, 0)`;
@@ -30,7 +32,7 @@ export function carryLamp() {
   let [toX, toY, x, y, last, lit] = [0, 0, 0, 0, 0, false];
 
   function place() {
-    for (const lamp of document.querySelectorAll(".lamp")) hold(lamp, x, y);
+    for (const lamp of tree.querySelectorAll(".lamp")) hold(lamp, x, y);
   }
   function step(now) {
     const share = 1 - Math.exp(-Math.min(50, now - last) / SETTLES);
@@ -45,7 +47,7 @@ export function carryLamp() {
   }
   function shine(on) {
     lit = on;
-    document.body.classList.toggle("lit", on);
+    page.classList.toggle("lit", on);
   }
 
   addEventListener("pointermove", (event) => {

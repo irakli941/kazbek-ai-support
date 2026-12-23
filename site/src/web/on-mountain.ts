@@ -10,6 +10,7 @@ import type { Relief } from "../core/relief";
 import type { Way } from "../core/route";
 import type { Sign } from "../core/signs";
 import type { StopId } from "../core/stops";
+import type { Descent } from "./descent";
 import type { Mountain } from "./mountain";
 import { createPointer } from "./pointer";
 import { onPress } from "./press";
@@ -17,7 +18,10 @@ import type { Showing } from "./showing";
 import { type Following, Signs } from "./signs";
 
 export interface MountainParts {
+  readonly descent: Descent;
   readonly stage: HTMLElement;
+  // The test results, which lie over the mountain. The pointer's lamp shines through them.
+  readonly results: HTMLElement;
   readonly mountain: Mountain;
   readonly relief: Relief;
   readonly showing: Showing;
@@ -50,7 +54,7 @@ export class OnMountain {
     this.places = { trail: trail.position, alpine: alpine.position, summit: summit.position };
     this.#signs = new Signs(parts.relief, pick, page);
     this.element = this.#signs.element;
-    this.#pointer = createPointer(parts.stage, parts.mountain, parts.relief);
+    this.#pointer = createPointer([parts.stage, parts.results], parts.mountain, parts.relief);
     parts.mountain.showRoute(way);
     this.#listen(pick);
   }
@@ -125,6 +129,10 @@ export class OnMountain {
   };
 
   readonly #signAt = ({ clientX: x, clientY: y }: MouseEvent): Sign | undefined => {
+    // On the way down the lights still shine, but their names and the card are gone.
+    if (this.#parts.descent.place !== "mountain") {
+      return;
+    }
     const { camera, pane } = this.#view();
     const places = this.#lit.map(({ position }) => position);
     const at = pressed(this.#parts.relief, camera, places, { x, y, pane });

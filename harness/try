@@ -36,6 +36,7 @@ SITE = "http://localhost:5183"
 ANSWER = 90_000  # ms: three models may be asked one after another
 GEORGIAN = re.compile("[\u10d0-\u10ff]")
 AT_ONCE = 3  # browsers: more would crowd a Mac of 16 GB
+DARK = 300_000  # bytes: a picture of an empty dark page is far smaller
 PHONE = {"width": 390, "height": 844}
 DESK = {"width": 1280, "height": 860}
 
@@ -49,6 +50,8 @@ class Look:
     site: str
     checks: list[dict[str, Any]] = field(default_factory=list)
     pictures: int = 0
+    # What the page reports when a journey takes its files away.
+    expected: tuple[str, ...] = ()
 
     def check(self, what: str, *, ok: bool, saw: object = "") -> None:
         self.checks.append({"what": what, "ok": ok, "saw": str(saw)[:600]})
@@ -678,17 +681,113 @@ def public_results(look: Look) -> None:
     open_site(look)
     press(look, ".sign.tier-summit")
     look.page.locator(".card h2", has_text="Summit").wait_for()
-    look.page.locator("#results").click()
+    look.page.locator("#to-results").click()
+    at_results(look)
+    look.check("the switch goes down to them", ok=stands(look, "to-results"))
+    look.shot("results")
+    look.page.locator("#field [role=application]").focus()
+    for key in ("ArrowRight", "ArrowDown", "Enter"):
+        look.page.keyboard.press(key)
+    reader = look.page.locator("dialog.reader[open]")
+    look.check("a light opens its answers", ok=reader.locator("li h3").count() >= 5)  # noqa: PLR2004
+    look.shot("reader")
+    look.page.keyboard.press("Escape")
+    look.page.locator("#languages button[lang=ka]").click()
+    title = look.page.locator("#results h2").first
+    look.check("Georgian there too", ok=bool(GEORGIAN.search(title.inner_text())))
+    look.page.locator("#mountain").click()
+    look.page.locator(".card h2").wait_for()
+    look.check("and back up", ok=stands(look, "mountain"))
+    look.check("the card is as it was left", ok=look.page.locator("body.has-card").count() == 1)
+
+
+# How many of the canvas's pixels in the window have a light on them, looking at every 40th.
+LIT = """() => {
+  const canvas = document.getElementById('results').shadowRoot.querySelector('#field canvas');
+  const { top, height } = canvas.getBoundingClientRect();
+  const shown = Math.floor(((innerHeight - top) / height) * canvas.height);
+  const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, shown);
+  let lit = 0;
+  for (let at = 3; at < data.length; at += 160) if (data[at] > 100) lit += 1;
+  return lit;
+}"""
+
+
+def at_results(look: Look) -> None:
     look.page.locator("#field canvas").wait_for(timeout=30_000)
     look.page.wait_for_timeout(2500)
-    look.check("the test results open", ok="/dashboard" in look.page.url, saw=look.page.url)
-    look.shot("results")
-    look.page.locator("#languages [data-lang=ka]").click()
-    look.page.locator("#places a").first.click()
-    look.page.locator(".sign.tier-trail").wait_for(timeout=30_000)
-    look.check("as it was left", ok=look.page.locator("body.has-card .card h2").count() == 1)
-    look.check("in the new language", ok=look.page.locator("html[lang=ka]").count() == 1)
-    look.check("and the way back works", ok="/dashboard" not in look.page.url, saw=look.page.url)
+
+
+def stands(look: Look, link: str) -> bool:
+    return look.page.locator(f"#{link}[aria-current=true]").count() == 1
+
+
+@journey("public-scroll")
+def public_scroll(look: Look) -> None:
+    """Only with --site, as public-results. At both sizes, down by the wheel and back."""
+    asked: list[str] = []
+    look.page.on("request", lambda request: asked.append(request.url))
+    for size, lang in ((DESK, "en"), (PHONE, "ka")):
+        look.page.set_viewport_size({"width": size["width"], "height": size["height"]})
+        asked.clear()
+        open_site(look, lang)
+        look.page.wait_for_timeout(2000)
+        early = [url for url in asked if "/dashboard/" in url]
+        look.check(f"{lang}: nothing of the results is asked for early", ok=not early, saw=early)
+        look.page.mouse.move(size["width"] / 2, size["height"] / 2)
+        for _ in range(8):
+            look.page.mouse.wheel(0, size["height"] / 5)
+            look.page.wait_for_timeout(120)
+        at_results(look)
+        look.check(f"{lang}: the scroll reaches the results", ok=stands(look, "to-results"))
+        look.shot(f"results-{lang}")
+        wide = look.page.evaluate("document.documentElement.scrollWidth - innerWidth")
+        look.check(f"{lang}: nothing sticks out sideways", ok=wide <= 0, saw=wide)
+        look.page.mouse.wheel(0, 2000)
+        look.page.wait_for_timeout(1000)
+        stood = look.page.evaluate("scrollY")
+        look.page.reload()
+        at_results(look)
+        back = look.page.evaluate("scrollY")
+        look.check(f"{lang}: a reload stays there", ok=abs(back - stood) <= 1, saw=(stood, back))
+        look.page.mouse.wheel(0, -back)
+        look.page.wait_for_timeout(1500)
+        look.check(f"{lang}: and back up", ok=stands(look, "mountain"))
+        look.shot(f"mountain-{lang}")
+
+
+@journey("public-odd-ways")
+def public_odd_ways(look: Look) -> None:
+    """Only with --site: a link to the results, lost files, a lost mountain."""
+    look.expected = ("A file of the test results didn't load.", "Failed to fetch")
+    look.page.goto(f"{look.site}/#results")
+    at_results(look)
+    look.check("a link opens at the results", ok=stands(look, "to-results"))
+    # A low phone, where the Georgian title leaves the lights little room.
+    look.page.set_viewport_size({"width": 390, "height": 664})
+    look.page.goto(f"{look.site}/?lang=ka#results")
+    at_results(look)
+    lit = look.page.evaluate(LIT)
+    look.check("on a phone the lights are up on arrival", ok=lit > 0, saw=lit)
+    look.shot("arrived-phone")
+    look.page.set_viewport_size({"width": DESK["width"], "height": DESK["height"]})
+    look.page.route("**/dashboard/lights.css", lambda route: route.abort())
+    look.page.goto(f"{look.site}/?lang=ka")
+    look.page.locator("#to-results").click()
+    look.page.locator("#missing").wait_for()
+    said = look.text("#missing")
+    look.check("lost results leave a link", ok=bool(GEORGIAN.search(said)), saw=said)
+    look.page.unroute("**/dashboard/lights.css")
+    look.page.route("**/terrain/**", lambda route: route.abort())
+    look.page.goto(f"{look.site}/?lang=en")
+    look.page.locator("body.still-picture").wait_for(state="attached")
+    look.page.wait_for_timeout(1500)
+    look.shot("still-picture")
+    size = len(look.page.screenshot())
+    look.check("the still picture is there", ok=size > DARK, saw=size)
+    look.page.locator("#below").click()
+    at_results(look)
+    look.check("and the results under it", ok=stands(look, "to-results"))
 
 
 @journey("public-numbers")
@@ -721,6 +820,7 @@ def play(browser: Browser, name: str, folder: Path, site: str) -> bool:
         look.check("the journey reached its end", ok=False, saw=repr(stopped))
         with contextlib.suppress(PlaywrightError):  # the page itself may be what broke
             look.shot("stopped")
+    errors = [one for one in errors if one not in look.expected]
     look.check("the page raised no error", ok=not errors, saw=errors)
     context.close()
     found = {"journey": name, "seconds": round(time.monotonic() - began, 1), "checks": look.checks}

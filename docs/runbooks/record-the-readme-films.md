@@ -12,7 +12,7 @@ The four films on the READMEs are the public page in use ([the spec](../specs/re
    harness/readme-film --ask demo chatbot agent
    ```
 3. Look at every film before it is committed. To see a take within a minute, add `--draft --keep <folder>`; then `--again <folder>` writes the final file from the kept frames without asking again. A final file takes about three minutes.
-4. The main page's film stays under 4 MB and the four together near 10 MB. A film that is too large is too long: shorten a `hold` in its part of `harness/readme-film`.
+4. The main page's film stays under 4.5 MB and the four together near 10 MB. A film that is too large is too long: shorten a `hold` in its part of `harness/readme-film`.
 
 ## When a film stops
 The tool prints why, and what the page shows at that moment.
