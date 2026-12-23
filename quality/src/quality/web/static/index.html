@@ -5,16 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Kazbek: quality and cost</title>
+<script src="whole.js"></script>
 <link rel="icon" href="brand/icon.svg" type="image/svg+xml">
 <link rel="preload" href="google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="brand/brand.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lights.css">
+<link rel="stylesheet" href="down.css">
+<link rel="modulepreload" href="arrive.js">
+<link rel="modulepreload" href="draw.js">
+<link rel="modulepreload" href="field.js">
+<link rel="modulepreload" href="paint.js">
+<link rel="modulepreload" href="places.js">
+<link rel="modulepreload" href="pointer.js">
+<link rel="modulepreload" href="reader.js">
+<link rel="modulepreload" href="route.js">
+<link rel="modulepreload" href="words.js">
 <script src="page.js" type="module"></script>
 </head>
 <body>
+<div class="lamp" aria-hidden="true"><div class="map"></div></div>
 <header class="top">
   <a class="home" href="#sky"><img src="brand/logo-white.svg" alt="Kazbek" width="126" height="28"></a>
   <nav class="jump" id="nav"></nav>
+  <nav class="choices places" id="places"><a href="../">Mountain</a><a href="#models" aria-current="true">Test results<i></i></a></nav>
   <nav class="choices" id="languages" aria-label="Language / ენა">
     <a href="?lang=en" lang="en" hreflang="en" data-lang="en">English</a>
     <a href="?lang=ka" lang="ka" hreflang="ka" data-lang="ka">ქართული</a>
@@ -34,8 +48,13 @@
       <div class="plot" id="plot"></div>
     </div>
   </section>
+  <section class="measured" id="models" tabindex="-1">
+    <div class="rock"></div>
+    <div class="lamp" aria-hidden="true"><div class="snow"></div></div>
+    <div id="field"></div>
+  </section>
   <div id="sections"></div>
 </main>
-<footer class="foot"><p class="wide small" id="foot"></p></footer>
+<footer class="foot"><div class="wide"><a class="button quiet" id="up" href="../" hidden></a><p class="small" id="foot"></p></div></footer>
 </body>
 </html>

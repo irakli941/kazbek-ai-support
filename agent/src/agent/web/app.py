@@ -94,13 +94,15 @@ def create_app(agent: Agent, visits: Visits, hosts: list[str]) -> FastAPI:  # no
         yield
         await turns.stop()
 
-    app = FastAPI(title="Kazbek order support", lifespan=lifespan)
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
     @app.middleware("http")
     async def headers(request: Request, go_on: RequestResponseEndpoint) -> Response:
         response = await go_on(request)
         response.headers.update(_HEADERS)
+        if request.url.path.startswith("/api/"):  # a chat may hold a name, an address or an account
+            response.headers["Cache-Control"] = "no-store"
         return response
 
     @app.exception_handler(BusyError)

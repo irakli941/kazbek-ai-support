@@ -2,7 +2,7 @@
 # /// script
 # requires-python = ">=3.12"
 # ///
-"""Draws every README's charts, badges and result tables from the saved runs.
+"""Draws every README's charts, diagrams and result tables from the saved runs.
 
     harness/readme-numbers            writes them
     harness/readme-numbers --check    fails when one is not what the saved runs give
@@ -21,15 +21,13 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date
 from html import escape
-from math import ceil, floor, sqrt
+from math import ceil, floor, log10, sqrt
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parent.parent
-DEMO = "https://kazbek.iraklishelia941.workers.dev"
-# The model the public demo asks, for now (docs/decisions.md). Its marks are the ones we point at.
-PICK = "Gemma 4 26B"
+from readme_diagrams import DIAGRAMS, drawn
+from readme_look import EDGE, EMBER, LINE, NIGHT, QUIET, ROCK, ROOT, SNOW, WIDTH, drawing, text
+
 # The chatbot names a saved run after the last part of a model's name.
 NAMES = {
     "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
@@ -37,6 +35,7 @@ NAMES = {
     "gemma-4-26b-a4b-it": "Gemma 4 26B",
     "glm-4.7-flash": "GLM 4.7 Flash",
     "glm-5.3": "GLM 5.3",
+    "inkling-2-small": "Inkling 2 Small",
     "gpt-oss-120b": "gpt-oss-120b",
     "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash",
     "qwen3.8-27b": "Qwen 3.8 27B",
@@ -56,11 +55,6 @@ KINDS = {
 }
 SPLITS = {"test": "held-back", "dev": "practice"}
 
-NIGHT, ROCK, SNOW, EMBER = "#0d0e0f", "#7f8388", "#ece8df", "#e8703a"
-INK, RUST, GREY = "141516", "bd4f18", "5c5f63"
-QUIET, LINE = 0.62, 0.16
-WIDTH, EDGE = 880, 32
-FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 _Z = 1.96  # 95%
 
 
@@ -101,7 +95,8 @@ class ModelRow:
     right: dict[str, Share]  # by language group
     p50: float
     p95: float
-    dollars: float | None = None  # list price of 1,000 answers, where a part knows prices
+    dollars: float  # list price of 1,000 answers
+    ours: bool  # the public demo asks it. Its marks are the ones we point at
 
     @property
     def all(self) -> Share:
@@ -116,9 +111,9 @@ class ModelRun:
     @property
     def pick(self) -> ModelRow:
         for row in self.rows:
-            if row.model == PICK:
+            if row.ours:
                 return row
-        sys.exit(f"The saved {SPLITS[self.split]} run has no {PICK}, the public demo's model.")
+        sys.exit(f"The saved {SPLITS[self.split]} run doesn't have the public demo's model.")
 
 
 @dataclass(frozen=True, slots=True)
@@ -146,14 +141,12 @@ class AgentRun:
 @dataclass(frozen=True, slots=True)
 class Judges:
     name: str
-    prompt: str
     day: str
-    agrees: Share
-    kappa: tuple[float, float, float]
-    missed: Share
-    alarms: Share
-    plain: Share  # the same without the close calls
-    plain_kappa: float
+    kinds: dict[str, Share]  # answers with one fact changed on purpose, and how many it caught
+    changed: Share
+    mistakes: Share  # real answers their pages don't back
+    mistakes_range: tuple[float, float]
+    alarms: Share  # real answers their pages back, marked as not backed
     dollars: float
 
 
@@ -178,7 +171,7 @@ class Search:
 class Saved:
     search: Search
     answers: ModelRun
-    priced: ModelRun
+    practice: ModelRun  # more models than the held-back questions, which only the best three got
     agent: AgentRun  # the run the agent itself reports
     agents: Sequence[AgentRun]  # that one, then every other saved run
     judges: Judges
@@ -235,37 +228,9 @@ def search_baseline() -> Search:
     )
 
 
-def chatbot_answers() -> ModelRun:
-    results = ROOT / "chatbot/evals/results"
-    split = next((name for name in SPLITS if (results / f"{name}-scores.jsonl").exists()), "dev")
-    path = results / f"{split}-scores.jsonl"
-    if not path.exists():
-        sys.exit(f"{path.relative_to(ROOT)} is missing: that run has to be saved first.")
-    by_model: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for line in filter(None, path.read_text("utf-8").splitlines()):
-        one = json.loads(line)
-        by_model[one["model"]].append(one)
-    whole = max(map(len, by_model.values()))
-    rows = [
-        ModelRow(
-            model=NAMES.get(model, model),
-            day=max(one["date"] for one in scored),
-            right={
-                group: Share(sum(one["right"] for one in chosen), len(chosen))
-                for group in GROUPS
-                if (chosen := [one for one in scored if one["group"] == group])
-            },
-            p50=percentile([one["seconds"] for one in scored], 0.5),
-            p95=percentile([one["seconds"] for one in scored], 0.95),
-        )
-        for model, scored in by_model.items()
-        if len(scored) == whole  # a run that stopped halfway isn't comparable, as in part 3
-    ]
-    return ModelRun(split, ranked(rows))
-
-
-def priced_answers() -> ModelRun:
-    saved = read_json(ROOT / "quality/evals/results/models.json")
+def compared(name: str) -> ModelRun:
+    """The graded answers, with what they cost, as part 3 counted them (quality.evals.bring)."""
+    saved = read_json(ROOT / f"quality/evals/results/{name}.json")
     by_model: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
     for one in saved["rows"]:
         by_model[one["model"]][one["lang"]] = one
@@ -281,6 +246,7 @@ def priced_answers() -> ModelRun:
             p50=langs["all"]["p50"],
             p95=langs["all"]["p95"],
             dollars=langs["all"]["dollars_per_1000"],
+            ours=langs["all"]["chosen"],
         )
         for model, langs in by_model.items()
     ]
@@ -292,8 +258,8 @@ def ranked(rows: Iterable[ModelRow]) -> list[ModelRow]:
 
 
 # The agent's cases are judged by the agent's own code: what counts as solved is its to say.
-# This reads one pass of the practice cases; the held-back ones are a change here (the spec).
-AGENT_SPLIT = "dev"
+# This reads one pass of the held-back cases, for every model that has played them all.
+AGENT_SPLIT = "test"
 _AGENT = """
 import json
 from agent.evals.cases import load_cases, plays
@@ -302,10 +268,12 @@ from agent.evals.results import read, table
 from agent.evals.scoring import judge
 
 label = "LABEL" or REPORTED
-lines = read(label)
 found = {play.id: play for play in plays(load_cases(), "SPLIT")}
-if any(line.run != 1 or line.outcome.play not in found for line in lines):
-    raise SystemExit("more than one pass of the practice cases")
+lines = [line for line in read(label) if line.outcome.play in found]
+if any(line.run != 1 for line in lines):
+    raise SystemExit("more than one pass of the cases")
+if {line.outcome.play for line in lines} != found.keys():
+    raise SystemExit("not every case was played")
 print(json.dumps({
     "model": label,
     "day": max(line.date for line in lines),
@@ -321,14 +289,17 @@ print(json.dumps({
 
 
 def agent_runs() -> list[AgentRun]:
-    """The run the agent reports, then every other saved one: a weaker run is shown too."""
+    """The model the live agent asks, then every other one that played all the held-back cases:
+    a weaker run is shown too."""
     reported = agent_run()
+    if not reported:
+        sys.exit("The live agent's model has not played every held-back case.")
     labels = sorted(path.stem for path in (ROOT / "agent/evals/results").glob("*.jsonl"))
-    others = [agent_run(label) for label in labels if NAMES.get(label, label) != reported.model]
-    return [reported, *others]
+    others = [run for label in labels if (run := agent_run(label)) and run.model != reported.model]
+    return [reported, *sorted(others, key=lambda run: -run.solved().value)]
 
 
-def agent_run(label: str = "") -> AgentRun:
+def agent_run(label: str = "") -> AgentRun | None:
     script = _AGENT.replace("SPLIT", AGENT_SPLIT).replace("LABEL", label)
     done = subprocess.run(
         ["uv", "run", "--quiet", "python", "-c", script],
@@ -339,9 +310,11 @@ def agent_run(label: str = "") -> AgentRun:
     )
     if "more than one pass" in done.stderr:
         sys.exit(
-            "The agent's saved run now holds more than one pass of the practice cases. This tool "
-            "reads one: point it at the new run (docs/specs/readmes.md, edge cases)."
+            "The agent's saved run now holds more than one pass of the cases. This tool reads "
+            "one: point it at the new run (docs/specs/readmes.md, edge cases)."
         )
+    if "not every case was played" in done.stderr:
+        return None
     if done.returncode:
         sys.exit(f"The agent's saved run can't be read (cd agent && uv sync?):\n{done.stderr}")
     saved = json.loads(done.stdout)
@@ -361,23 +334,20 @@ def agent_run(label: str = "") -> AgentRun:
 
 
 def judges() -> Judges:
-    saved = read_json(ROOT / "quality/evals/results/judges.json")
-    row = next(one for one in saved["rows"] if one["chosen"])
+    saved = read_json(ROOT / "quality/evals/results/judge-check.json")
 
-    def share(name: str) -> Share:
-        return Share(row[name]["hits"], row[name]["of"])
+    def share(row: dict[str, Any]) -> Share:
+        return Share(row["hits"], row["of"])
 
     return Judges(
-        name=row["judge"],
-        prompt=row["prompt"],
+        name=saved["judge"],
         day=saved["date"],
-        agrees=share("agreement"),
-        kappa=(row["kappa"], row["kappa_low"], row["kappa_high"]),
-        missed=share("missed"),
-        alarms=share("false_alarms"),
-        plain=share("agreement_without_close_calls"),
-        plain_kappa=row["kappa_without_close_calls"],
-        dollars=row["dollars_per_1000"],
+        kinds={row["kind"]: share(row) for row in saved["rows"]},
+        changed=share(saved["changed"]),
+        mistakes=share(saved["mistakes"]),
+        mistakes_range=(saved["mistakes"]["low"], saved["mistakes"]["high"]),
+        alarms=share(saved["false_alarms"]),
+        dollars=saved["dollars_per_1000"],
     )
 
 
@@ -391,17 +361,6 @@ def attacks() -> Attacks:
 
 
 # ---- Markdown
-
-
-def badge(label: str, message: str, colour: str = GREY, link: str = "") -> str:
-    def part(words: str) -> str:
-        return quote(words.replace("-", "--").replace("_", "__").replace(" ", "_"), safe="")
-
-    picture = (
-        f"![{label}: {message}](https://img.shields.io/badge/{part(label)}-{part(message)}"
-        f"-{colour}?style=flat-square&labelColor={INK})"
-    )
-    return f"[{picture}]({link})" if link else picture
 
 
 def table(head: Sequence[str], rows: Iterable[Sequence[object]], note: str = "") -> str:
@@ -422,17 +381,16 @@ def stand(run: ModelRun) -> str:
 
 
 def model_table(run: ModelRun) -> str:
-    priced = any(row.dollars is not None for row in run.rows)
     head = ["Model", "Right answers", *GROUPS.values(), "Time, p50 / p95"]
-    head += ["1,000 answers, list price"] if priced else []
+    head += ["1,000 answers, list price"]
     rows = []
     for row in run.rows:
-        ours = row.model == PICK
+        ours = row.ours
         cells = [f"**{row.model}**, the public demo's" if ours else row.model]
         cells += [f"**{row.all}**" if ours else str(row.all)]
         cells += [str(row.right.get(group, "")) for group in GROUPS]
         cells += [f"{row.p50:.1f} / {row.p95:.1f} s"]
-        cells += [f"${row.dollars:.2f}" if row.dollars is not None else ""] if priced else []
+        cells += [f"${row.dollars:.2f}"]
         rows.append(cells)
     return table(head, rows, stand(run))
 
@@ -444,7 +402,7 @@ def search_table(found: Search) -> str:
         ["Mean reciprocal rank", *(f"{found.mrr[group]:.2f}" for group in GROUPS)],
     ]
     note = (
-        "*The search gate's baseline: the practice questions the pages can answer, saved "
+        "*The live chat's own search on the practice questions the pages can answer, saved "
         f"{nice(found.day)}.*"
     )
     return table(["", *GROUPS.values()], rows, note)
@@ -475,30 +433,32 @@ def agent_table(runs: Sequence[AgentRun]) -> str:
                 f"${run.dollars}" if run.dollars else "",
             ]
         )
-    note = f"*One pass each of the {len(runs[0].plays)} practice cases.*"
+    note = f"*One pass each of the {len(runs[0].plays)} {SPLITS[AGENT_SPLIT]} cases.*"
     return table(head, rows, note)
+
+
+CHANGED = {
+    "a price": "A price",
+    "a number": "A number",
+    "a day or month": "A day or month",
+    "a unit of time": "Days into months, and the like",
+    "yes or no": "A \u201cyes\u201d into a \u201cno\u201d, or back",
+}
 
 
 def judges_table(row: Judges) -> str:
-    kappa, low, high = row.kappa
-    head = ["", "Agrees", "Cohen's kappa (95%)", "Bad answers missed", "False alarms"]
-    whole = f"{kappa:.2f} ({low:.2f} to {high:.2f})"
-    rows = [
-        [f"All {row.agrees.of}", f"**{row.agrees}**", whole, row.missed, row.alarms],
-        [
-            f"Without {row.agrees.of - row.plain.of} close calls",
-            row.plain,
-            f"{row.plain_kappa:.2f}",
-            "",
-            "",
-        ],
+    low, high = (f"{100 * end:.0f}%" for end in row.mistakes_range)
+    rows: list[list[object]] = [
+        *([CHANGED[kind], share] for kind, share in row.kinds.items()),
+        ["**All changed answers**", f"**{row.changed}**"],
+        ["Real answers their pages don't back", f"{row.mistakes} ({low} to {high})"],
+        ["Good answers, marked wrongly", row.alarms],
     ]
     note = (
-        f"*{row.name}, asked for {row.prompt}; one \u201cno\u201d is enough. Against "
-        f"{row.agrees.of} reference labels, {nice(row.day)}. Judging 1,000 answers costs "
-        f"${row.dollars:.2f} at list price.*"
+        f"*{row.name}; one \u201cno\u201d is enough. {nice(row.day)}. "
+        f"Judging 1,000 answers costs ${row.dollars:.2f} at list price.*"
     )
-    return table(head, rows, note)
+    return table(["One fact changed on purpose", "The judge said no"], rows, note)
 
 
 def attacks_table(run: Attacks) -> str:
@@ -517,25 +477,26 @@ def attacks_table(run: Attacks) -> str:
 def scores_table(saved: Saved) -> str:
     pick, agent, judge, red = saved.answers.pick, saved.agent, saved.judges, saved.attacks
     by_group = ", ".join(f"{pick.right[g]} {name}" for g, name in GROUPS.items() if g in pick.right)
-    kappa, low, high = judge.kappa
     kind = SPLITS[saved.answers.split]
     chatbot = f"**{pick.all}** {kind} questions answered right by {pick.model}: {by_group}"
     order_agent = (
-        f"**{agent.solved()}** practice cases solved by {agent.model}. {agent.attacks} attack "
+        f"**{agent.solved()}** {SPLITS[AGENT_SPLIT]} cases solved by {agent.model}. "
+        f"{agent.attacks} attack "
         f"cases went wrong. {agent.refunds} refunds it asked for wait for a person"
     )
-    judges_agree = (
-        f"Agree with **{judge.agrees}** reference labels, Cohen's kappa {kappa:.2f} "
-        f"({low:.2f} to {high:.2f})"
+    judges_caught = (
+        f"**{judge.changed}** answers with one fact changed were caught, but only "
+        f"{judge.kinds['yes or no']} where a \u201cyes\u201d became a \u201cno\u201d or back. "
+        f"{judge.alarms} good answers were marked wrongly"
     )
-    red_team = (
-        f"**{red.count('through')} of {red.count()}** tries got through. In "
-        f"{red.count('fooled')} the model went along and code stopped it"
+    fooled = red.count("fooled")
+    red_team = f"**{red.count('through')} of {red.count()}** tries got through" + (
+        f". In {fooled} the model went along and code stopped it" if fooled else ""
     )
     rows = [
         ["[Chatbot](chatbot/README.md)", chatbot, pick.day],
         ["[Order&nbsp;agent](agent/README.md)", order_agent, agent.day],
-        ["[Judges](quality/README.md)", judges_agree, judge.day],
+        ["[Judges](quality/README.md)", judges_caught, judge.day],
         ["[Red&nbsp;team](quality/README.md)", red_team, red.day],
     ]
     # A date in a narrow column breaks in two on GitHub unless its spaces are tied.
@@ -545,67 +506,9 @@ def scores_table(saved: Saved) -> str:
     )
 
 
-def licence_badge(up: str = "") -> str:
-    """Names the licence the repo has, from the first line of LICENSE."""
-    name = (ROOT / "LICENSE").read_text("utf-8").splitlines()[0].removesuffix(" License")
-    return badge("licence", name, link=f"{up}LICENSE")
-
-
-def numbers_badge(day: str, *splits: str) -> str:
-    """The day of the run, and which questions: every number on a page has both."""
-    held = all(split == "test" for split in splits)
-    return badge("measured", f"{nice(day)}, {SPLITS['test' if held else 'dev']} questions")
-
-
 def blocks(saved: Saved) -> dict[str, dict[str, str]]:
     """For each README, what stands between its markers."""
-    pick, agent, judge, red = saved.answers.pick, saved.agent, saved.judges, saved.attacks
-    demo = badge("demo", "the mountain is live", RUST, DEMO)
-    python = badge("python", "3.13")
-    right = badge("right answers", f"{pick.all.hits}/{pick.all.of}, {pick.model}", RUST)
-    cases = agent.solved()
-    solved = badge("cases solved", f"{cases.hits}/{cases.of}, {agent.model}", RUST)
-    kappa = badge("judges, kappa", f"{judge.kappa[0]:.2f}", RUST)
-    through = badge("attacks through", f"{red.count('through')}/{red.count()}", RUST)
-    languages = badge("languages", "English, ქართული")
-    badges = {
-        "README.md": (
-            demo,
-            right,
-            solved,
-            kappa,
-            through,
-            languages,
-            numbers_badge(pick.day, saved.answers.split, AGENT_SPLIT),
-            licence_badge(),
-        ),
-        "chatbot/README.md": (
-            demo,
-            right,
-            languages,
-            python,
-            numbers_badge(pick.day, saved.answers.split),
-            licence_badge("../"),
-        ),
-        "agent/README.md": (
-            demo,
-            solved,
-            badge("tools", "MCP"),
-            badge("refunds", "a person approves"),
-            python,
-            licence_badge("../"),
-        ),
-        "quality/README.md": (
-            demo,
-            kappa,
-            through,
-            languages,
-            python,
-            numbers_badge(saved.priced.pick.day, saved.priced.split),
-            licence_badge("../"),
-        ),
-    }
-    tables = {
+    return {
         "README.md": {"scores": scores_table(saved)},
         "chatbot/README.md": {
             "search": search_table(saved.search),
@@ -613,12 +516,11 @@ def blocks(saved: Saved) -> dict[str, dict[str, str]]:
         },
         "agent/README.md": {"solved": agent_table(saved.agents)},
         "quality/README.md": {
-            "models": model_table(saved.priced),
-            "judges": judges_table(judge),
-            "attacks": attacks_table(red),
+            "models": model_table(saved.practice),
+            "judges": judges_table(saved.judges),
+            "attacks": attacks_table(saved.attacks),
         },
     }
-    return {name: {"badges": " ".join(badges[name]), **tables[name]} for name in badges}
 
 
 def with_blocks(page: str, found: dict[str, str], name: str) -> str:
@@ -635,37 +537,9 @@ def with_blocks(page: str, found: dict[str, str], name: str) -> str:
 # ---- Charts
 
 
-def text(  # noqa: PLR0913 - one mark, and each of these is a thing a mark has
-    x: float,
-    y: float,
-    words: str,
-    size: int = 13,
-    *,
-    quiet: bool = False,
-    bold: bool = False,
-    anchor: str = "start",
-    fill: str = SNOW,
-) -> str:
-    look = f' fill-opacity="{QUIET}"' if quiet else ""
-    look += ' font-weight="600"' if bold else ""
-    look += f' text-anchor="{anchor}"' if anchor != "start" else ""
-    return f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{fill}"{look}>{words}</text>'
-
-
 def chart(height: float, title: str, under: str, marks: Iterable[str]) -> str:
-    body = "\n".join(
-        [
-            f'<rect width="{WIDTH}" height="{height:g}" rx="4" fill="{NIGHT}"/>',
-            text(EDGE, 44, escape(title), 18, bold=True),
-            text(EDGE, 66, escape(under), quiet=True),
-            *marks,
-        ]
-    )
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height:g}" '
-        f'width="{WIDTH}" role="img" aria-label="{escape(title)}. {escape(under)}" '
-        f'font-family="{FONT}">\n{body}\n</svg>\n'
-    )
+    head = [text(EDGE, 44, escape(title), 18, bold=True), text(EDGE, 66, escape(under), quiet=True)]
+    return drawing(WIDTH, height, f"{title}. {under}", [*head, *marks])
 
 
 def footnote(run: ModelRun) -> str:
@@ -684,7 +558,7 @@ def answers_chart(run: ModelRun) -> str:
         )
     y = 104.0
     for row in run.rows:
-        ours = row.model == PICK
+        ours = row.ours
         marks.append(text(EDGE, y + 8, escape(row.model), 15, bold=ours, quiet=not ours))
         marks.append(text(EDGE, y + 28, f"{row.all} right", 12, quiet=True))
         for at, (group, name) in enumerate(GROUPS.items()):
@@ -712,19 +586,40 @@ def answers_chart(run: ModelRun) -> str:
 
 
 def price_chart(run: ModelRun) -> str:
-    """Each model a point: list price across, right answers up, with the 95% range."""
-    rows = [row for row in run.rows if row.dollars is not None]
-    left, right, top, bottom = 84, WIDTH - EDGE, 116, 396
-    dearest = max(row.dollars or 0 for row in rows) * 1.15
-    step = next(size for size in (0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10) if dearest / size <= 6)  # noqa: PLR2004 - at most six steps fit under the chart
-    most = ceil(dearest / step) * step
+    """Each model a numbered point: list price across, right answers up, with the 95% range.
+
+    The names stand in a list beside the chart, best first. Written next to their points, seven
+    models at about the same price would lie on top of each other. The prices are on a log scale:
+    the dearest model costs thirty times the cheapest, and an even scale leaves six of seven in
+    one heap at the left.
+    """
+    rows = ranked(run.rows)
+    left, right, top, bottom = 84, 548, 116, 396
+    listed = right + 44
+    prices = [row.dollars for row in rows]
+    steps = [size * 10.0**ten for ten in range(-5, 5) for size in (1, 2, 5)]
+    # A free model stands at the left edge: a log scale has no place for zero.
+    floor_price = min((price for price in prices if price > 0), default=steps[1])
+    ticks = [
+        step
+        for at, step in enumerate(steps[1:-1], start=1)
+        if steps[at + 1] >= floor_price and steps[at - 1] <= max(*prices, floor_price)
+    ]
     least = floor(min(row.all.interval[0] for row in rows) * 10) / 10
 
     def across(dollars: float) -> float:
-        return left + (right - left) * dollars / most
+        share = log10(max(dollars, ticks[0]) / ticks[0]) / log10(ticks[-1] / ticks[0])
+        return left + (right - left) * min(share, 1.0)
 
     def up(share: float) -> float:
         return bottom - (bottom - top) * (share - least) / (1 - least)
+
+    def dot(x: float, y: float, number: int, colour: str) -> str:
+        return (
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{colour}" stroke="{NIGHT}" '
+            f'stroke-width="2"/>'
+            + text(x, y + 4, str(number), 11, bold=True, anchor="middle", fill=NIGHT)
+        )
 
     marks = []
     for tenth in range(round(least * 10), 11):
@@ -734,40 +629,41 @@ def price_chart(run: ModelRun) -> str:
             f'stroke-opacity="{LINE}"/>'
         )
         marks.append(text(left - 10, y + 4, f"{tenth * 10}%", 12, quiet=True, anchor="end"))
-    for at in range(round(most / step) + 1):
-        dollars = step * at
-        marks.append(
-            text(across(dollars), bottom + 22, f"${dollars:.2f}", 12, quiet=True, anchor="middle")
-        )
+    marks += [
+        text(across(tick), bottom + 22, f"${tick:g}", 12, quiet=True, anchor="middle")
+        for tick in ticks
+    ]
     marks.append(
         text(
             right,
             bottom + 44,
-            "list price of 1,000 answers",
+            "list price of 1,000 answers, log scale",
             12,
             quiet=True,
             anchor="end",
         )
     )
     marks.append(text(left, top - 14, "right answers, with the 95% range", 12, quiet=True))
-    for row in rows:
-        ours = row.model == PICK
+    room = min(40.0, (bottom - top) / len(rows))
+    dots: list[tuple[bool, str]] = []
+    for number, row in enumerate(rows, start=1):
+        ours = row.ours
         colour = SNOW if ours else ROCK
-        x, y = across(row.dollars or 0), up(row.all.value)
+        x, y = across(row.dollars), up(row.all.value)
         low, high = row.all.interval
         marks.append(
             f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{up(low):.1f}" y2="{up(high):.1f}" '
             f'stroke="{colour}" stroke-width="1.5"/>'
         )
-        marks.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{colour}"/>')
-        far = x > left + (right - left) * 0.7
-        beside, anchor = (x - 14, "end") if far else (x + 14, "start")
+        dots.append((ours, dot(x, y, number, colour)))
+        line = top + 6 + (number - 1) * room
+        marks.append(dot(listed, line, number, colour))
+        marks.append(text(listed + 20, line + 1, escape(row.model), 14, bold=ours, quiet=not ours))
         marks.append(
-            text(beside, y + 1, escape(row.model), 14, bold=ours, quiet=not ours, anchor=anchor)
+            text(listed + 20, line + 18, f"{row.all} · ${row.dollars:.2f}", 12, quiet=True)
         )
-        marks.append(
-            text(beside, y + 19, f"{row.all} · ${row.dollars:.2f}", 12, quiet=True, anchor=anchor)
-        )
+    # Ours is drawn last, so no other point covers it.
+    marks += [mark for _, mark in sorted(dots, key=lambda found: found[0])]
     return chart(bottom + 62, "What a right answer costs", footnote(run), marks)
 
 
@@ -807,61 +703,111 @@ def cases_chart(run: AgentRun) -> str:
         f'stroke="{EMBER}" stroke-width="2"/>'
     )
     marks.append(text(EDGE + 100, y + 11, "not solved", 12, quiet=True))
-    under = f"{run.solved()} practice cases solved. {run.model}, one pass, {nice(run.day)}."
+    solved = f"{run.solved()} {SPLITS[AGENT_SPLIT]} cases solved"
+    under = f"{solved}. {run.model}, one pass, {nice(run.day)}."
     return chart(y + 34, "Every case, once in each language", under, marks)
 
 
-def scores_chart(saved: Saved) -> str:
-    """The main page's four numbers, each with its count and its run."""
+@dataclass(frozen=True, slots=True)
+class Tile:
+    """One figure on the main page's strip: what it is, how large, and which run it is from."""
+
+    part: str
+    figure: str
+    of: str
+    what: str
+    lines: Sequence[str]
+    full: float | None = None  # how much of its bar is filled; a price has no bar
+
+
+def scores_chart(saved: Saved, wide: float = WIDTH, across: int = 5) -> str:
+    """The main page's five figures, each with its count and its run, `across` to a row."""
     pick, agent, judge, red = saved.answers.pick, saved.agent, saved.judges, saved.attacks
     stopped = Share(red.count() - red.count("through"), red.count())
-    kind = SPLITS[saved.answers.split]
+    kind = f"{SPLITS[saved.answers.split]} questions"
+
+    def counted(part: str, share: Share, what: str, *lines: str) -> Tile:
+        return Tile(part, str(share.hits), f"of {share.of}", what, lines, share.value)
+
     tiles = [
-        ("Chatbot", pick.all, "answers right", pick.model, f"{kind} questions", pick.day),
-        ("Order agent", agent.solved(), "cases solved", agent.model, "practice cases", agent.day),
-        (
-            "Judges",
-            judge.agrees,
-            "verdicts agree",
-            f"Cohen's kappa {judge.kappa[0]:.2f}",
-            "reference labels",
-            judge.day,
+        counted("Chatbot", pick.all, "answers right", pick.model, kind, nice(pick.day)),
+        counted(
+            "Order agent",
+            agent.solved(),
+            "cases solved",
+            agent.model,
+            f"{SPLITS[AGENT_SPLIT]} cases",
+            nice(agent.day),
         ),
-        ("Red team", stopped, "attacks stopped", "against all three parts", "one run", red.day),
+        counted(
+            "Judges",
+            judge.changed,
+            "wrong facts caught",
+            f"wrong yes or no: {judge.kinds['yes or no']}",
+            f"false alarms: {judge.alarms}",
+            nice(judge.day),
+        ),
+        counted(
+            "Red team", stopped, "attacks stopped", "all three parts", "one run", nice(red.day)
+        ),
+        Tile(
+            "Cost",
+            f"${pick.dollars:.2f}",
+            "",
+            "for 1,000 answers",
+            (pick.model, "list price", nice(pick.day)),
+        ),
     ]
-    width, gap = 192, 16
+    gap, tall = 24, 208
+    width = (wide - 2 * EDGE - gap * (across - 1)) / across
     marks = []
-    for at, (part, share, what, who, run, day) in enumerate(tiles):
-        x = EDGE + at * (width + gap)
-        marks.append(text(x, 104, part, 13, quiet=True))
+    for at, tile in enumerate(tiles):
+        x = EDGE + (at % across) * (width + gap)
+        down = (at // across) * tall
+        if at % across:
+            marks.append(
+                f'<line x1="{x - gap / 2:g}" x2="{x - gap / 2:g}" y1="{down + 34}" '
+                f'y2="{down + 206}" stroke="{SNOW}" stroke-opacity="{LINE}"/>'
+            )
+        marks.append(text(x, down + 46, tile.part, 13, quiet=True))
         marks.append(
-            f'<text x="{x}" y="150" fill="{SNOW}"><tspan font-size="46" font-weight="600">'
-            f'{share.hits}</tspan><tspan font-size="17" fill-opacity="{QUIET}" dx="6">'
-            f"of {share.of}</tspan></text>"
+            f'<text x="{x:g}" y="{down + 98}" fill="{SNOW}"><tspan font-size="46" '
+            f'font-weight="500" letter-spacing="-1">{tile.figure}</tspan><tspan font-size="15" '
+            f'fill-opacity="{QUIET}" dx="7">{tile.of}</tspan></text>'
         )
-        marks.append(text(x, 176, what, 15))
-        marks.append(
-            f'<rect x="{x}" y="190" width="{width}" height="4" rx="2" fill="{SNOW}" '
-            f'fill-opacity="{LINE}"/>'
-        )
-        marks.append(
-            f'<rect x="{x}" y="190" width="{width * share.value:.1f}" height="4" rx="2" '
-            f'fill="{SNOW}"/>'
-        )
-        marks.append(text(x, 216, escape(who), 12, quiet=True))
-        marks.append(text(x, 234, escape(f"{run}, {nice(day)}"), 12, quiet=True))
-    under = "From the saved runs on the practice questions, each with its date."
-    return chart(260, "What was measured", under, marks)
+        marks.append(text(x, down + 124, tile.what, 15))
+        if tile.full is not None:
+            marks.append(
+                f'<rect x="{x:g}" y="{down + 138}" width="{width:g}" height="3" rx="1.5" '
+                f'fill="{SNOW}" fill-opacity="{LINE}"/>'
+            )
+            marks.append(
+                f'<rect x="{x:g}" y="{down + 138}" width="{width * tile.full:.1f}" height="3" '
+                f'rx="1.5" fill="{SNOW}"/>'
+            )
+        marks += [
+            text(x, down + 166 + line * 17, escape(words), 12, quiet=True)
+            for line, words in enumerate(tile.lines)
+        ]
+    label = "From the saved runs: " + "; ".join(
+        f"{tile.part}, {tile.figure} {tile.of} {tile.what}, {', '.join(tile.lines)}"
+        for tile in tiles
+    )
+    rows = -(-len(tiles) // across)
+    return drawing(wide, 32 + tall * rows, label, marks)
 
 
 def wanted(saved: Saved) -> dict[Path, str]:
     """Every file this tool owns, with what it should hold."""
     files = {
         ROOT / "docs/readme/scores.svg": scores_chart(saved),
+        # A phone shows a page a third as wide, where five figures in a row can't be read.
+        ROOT / "docs/readme/scores-narrow.svg": scores_chart(saved, wide=400, across=2),
         ROOT / "chatbot/chart.svg": answers_chart(saved.answers),
         ROOT / "agent/chart.svg": cases_chart(saved.agent),
-        ROOT / "quality/chart.svg": price_chart(saved.priced),
+        ROOT / "quality/chart.svg": price_chart(saved.practice),
     }
+    files |= {ROOT / name: drawn(diagram) for name, diagram in DIAGRAMS.items()}
     for name, found in blocks(saved).items():
         files[ROOT / name] = with_blocks((ROOT / name).read_text("utf-8"), found, name)
     return files
@@ -874,8 +820,8 @@ def main() -> None:
     agents = agent_runs()
     saved = Saved(
         search_baseline(),
-        chatbot_answers(),
-        priced_answers(),
+        compared("models"),
+        compared("practice"),
         agents[0],
         agents,
         judges(),

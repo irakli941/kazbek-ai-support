@@ -146,7 +146,7 @@ def _look(database: Database) -> Shop:
         refunds = [
             dict(row)
             for row in db.execute(
-                'SELECT order_id AS "order", amount AS tetri, status FROM refunds'
+                'SELECT order_id AS "order", amount AS cents, status FROM refunds'
             )
         ]
         tickets = db.execute("SELECT count(*) FROM tickets").fetchone()[0]

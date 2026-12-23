@@ -12,6 +12,7 @@ from quality.core.routes import ROUTES, Limit, RouteName
 
 ROOT = Path(__file__).parents[3]
 EXAMPLE_KEY = "kazbek-on-this-computer"
+_HERE = {"localhost", "127.0.0.1"}
 
 
 class Settings(BaseSettings):
@@ -25,6 +26,9 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr = SecretStr("")
     cloudflare_api_token: SecretStr = SecretStr("")
     cloudflare_account_id: str = ""
+    # An AI Gateway of yours, for its daily spending stop (docs/specs/ai-spend-stop.md). Cloudflare
+    # refuses a name the account doesn't have, so nobody else gets ours.
+    cloudflare_gateway: str = ""
 
     gateway_key: SecretStr = SecretStr(EXAMPLE_KEY)
     public_demo: bool = False
@@ -47,8 +51,12 @@ class Settings(BaseSettings):
         if self.only_model and self.only_model not in MODELS:
             message = f"ONLY_MODEL must be one of: {', '.join(MODELS)}"
             raise ValueError(message)
-        if self.public_demo and self.gateway_key.get_secret_value() == EXAMPLE_KEY:
-            message = "PUBLIC_DEMO needs a GATEWAY_KEY of its own: the example one is public."
+        others_may_ask = self.public_demo or not set(self.hosts) <= _HERE
+        if others_may_ask and self.gateway_key.get_secret_value() == EXAMPLE_KEY:
+            message = (
+                "PUBLIC_DEMO, or a name in HOSTS that isn't this computer's, needs a GATEWAY_KEY "
+                "of its own: the example one is public."
+            )
             raise ValueError(message)
         return self
 

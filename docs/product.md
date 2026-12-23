@@ -7,7 +7,7 @@ An AI customer-support stack for Kazbek, a fictional online shop for outdoor gea
 
 1. **Store knowledge chatbot** answers shoppers from the shop's help pages, in English and Georgian, shows which page each answer came from, and says "I don't know" when the pages don't cover it.
 2. **Order support agent** looks up orders, starts returns and applies discounts through tools. A person approves every refund.
-3. **Quality and cost layer**, started once the other two are tested live, measures how good and how expensive the answers are, checks its own judges against 40 reference labels, attacks the system on purpose, and saves money with caching and model routing.
+3. **Quality and cost layer**, started once the other two are tested live, measures how good and how expensive the answers are, checks its own judges on answers made wrong on purpose, attacks the system on purpose, and saves money with caching and model routing.
 
 Models are free: a hosted one (Gemini's free tier) for running it on your own computer and for the measurements, because small local models are weaker at Georgian, and open models on Cloudflare for the public demo. No model runs on the Mac (the owner, 22 Dec 2026; a local one was the fallback before). Every README shows the numbers of each, and says which one the public demo runs.
 
@@ -35,7 +35,7 @@ A feature past "planned" links to its spec: `[Name](specs/name.md)`. "Tested liv
 | Feature | Status | Tested live |
 |---|---|---|
 | [The shop: help pages in English and Georgian, and products](specs/shop.md) | on | 21 Dec 2026, chat page in a real browser |
-| [Part 1: search that combines keywords and meaning, then reranks](specs/chatbot-search.md) | on | 21 Dec 2026, chat page in a real browser |
+| [Part 1: search that combines keywords and meaning, merged by rank](specs/chatbot-search.md) | on | 21 Dec 2026, chat page in a real browser |
 | [Part 1: answers with citations, in the shopper's language, or "I don't know"](specs/chatbot-answers.md) | on | 21 Dec 2026, chat page in a real browser |
 | [Part 1: hosted models behind one switch, each measured. The local fallback is out of the code (the owner, 22 Dec 2026)](specs/chatbot-answers.md) | on | 21 Dec 2026, with Gemma 4 26B on Cloudflare. The other host as the fallback is built, not tried live |
 | [Part 1: chat page](specs/chatbot-page.md) | on | 21 Dec 2026, chat page in a real browser |
@@ -52,26 +52,29 @@ A feature past "planned" links to its spec: `[Name](specs/name.md)`. "Tested liv
 | [Part 2: safety: step limits, failing tools, prompt injection, hidden personal data, audit log](specs/agent-safety.md) | built | no |
 | [Part 2: research sub-agent](specs/agent-safety.md) | built | no |
 | [Part 2: agent test set in the checks](specs/agent-evals.md) | planned | no |
-| [Part 3: judges checked against a second model's labels of 40 answers (agreement, Cohen's kappa)](specs/quality-judges.md) | built | 21 Dec 2026, dashboard and both chat pages in a real browser |
-| [Part 3: red-team suite](specs/quality-redteam.md) | built | 21 Dec 2026, dashboard and both chat pages in a real browser |
+| [Part 3: judges, checked on 150 answers with one fact changed and 859 real ones](specs/quality-judges.md) | built | 21 Dec 2026, dashboard and both chat pages in a real browser |
+| [Part 3: red-team suite](specs/quality-redteam.md) | built | 22 Dec 2026, all 70 attacks on the programs with the live site's models |
 | [Part 3: model gateway with tracing, prompt and semantic caching, and routing](specs/quality-gateway.md) | built | 21 Dec 2026, dashboard and both chat pages in a real browser |
 | [Part 3: the gateway caps requests and tokens, and falls back to a second model, measured on the same questions, when the main one fails or is over its free limit](specs/quality-gateway.md) | built | 21 Dec 2026, dashboard and both chat pages in a real browser |
 | [Part 3: dashboard of quality and cost per conversation; per route: time (p50 and p95), tokens and cost per 1,000 requests at list price; and every fallback](specs/quality-dashboard.md) | built | 21 Dec 2026, dashboard and both chat pages in a real browser |
 | [Publishing: one hosted demo site for all three parts, living on a real 3D Mount Kazbek](specs/demo-site.md) ([its speed](specs/demo-site-speed.md), see below) | planned | no |
-| [The demo site: a question lands on the mountain as a light, and the light opens "Why this answer"](specs/demo-site-asking.md) | built | no |
-| [The demo site: a link in the corner opens the test results, in the page's language](specs/demo-site-lights.md) | built | no |
-| [The demo site: today's numbers under the page's words, and other visitors' questions as small lights with no words, on the public page](specs/demo-site-live.md) | on | no |
-| [The demo site: Replay, saved questions that play when nobody is asking](specs/demo-site-replay.md) | built | 22 Dec 2026, public page in Chrome |
-| [The demo site: three stops on the real route to the summit, each with customers' questions, and one card, where the answer, the order agent and the refund receipt open](specs/demo-site-lights.md) (in place of [the gear sets](specs/demo-site-journey.md), dropped) | built | no |
-| [Publishing: the live chat, the chatbot on a free host with a limit per visitor and a daily cap](specs/live-chat.md) | planned | no |
-| [Publishing: the live order agent, its own copy of the shop for each visitor for a day, with the same safety rules and limits](specs/live-agent.md) | planned | no |
-| [The live numbers and other visitors' lights: today's answers, refunds, checks that stopped something and cost, and a light for each question with no words](specs/live-numbers.md) | built | no |
-| [The measurement run: one command makes every README's numbers, one model for each result, and carries on after a limit or a stop. It compares five models (Gemma 4 26B, Qwen 3.8 27B, DeepSeek V4.1 Flash, gpt-oss-120b and Gemini 3.5 Flash-Lite; GLM 5.3, the dearest, is put off): all on the practice questions, the best three on the held-back ones, for the dashboard and the README; one stays on for visitors](specs/overnight-run.md) | built | no |
-| [Part 1: every answer of that comparison graded blind by Claude Fable 5.2, beside the exact checks](runbooks/grade-the-answers.md) | built | no |
-| [A daily stop on what Cloudflare's AI costs: $0.50 for the demo, $3 for our own runs](specs/ai-spend-stop.md) (owner's ask, 22 Dec 2026) | planned | no |
-| [Publishing: the dashboard on the demo site, saved measurements only, in both languages](specs/public-dashboard.md) | built | no |
-| [Publishing: a README of the same standard for the repo and each part, its numbers, badges and charts drawn from the saved runs, each with its date](specs/readmes.md) (see below) | built | 22 Dec 2026, github.com in Chrome |
-| [Publishing: the public repo, a copy of `main` without history, checked for private details, dead links and keys before each push](specs/public-copy.md) (owner's ask, 22 Dec 2026) | built | no |
+| [The demo site: a question lands on the mountain as a light, and the light opens "Why this answer"](specs/demo-site-asking.md) | on | 22 Dec 2026, a typed question in each language on the public page in Chrome |
+| [The demo site: a switch in the corner between the mountain and the test results, back to the page as it was left](specs/public-dashboard.md) | on | 23 Dec 2026, public page in Chrome, computer and phone size, both languages |
+| [The demo site: today's numbers under the page's words, and other visitors' questions as small lights with no words, on the public page](specs/demo-site-live.md) | on | 22 Dec 2026, public page in Chrome, desktop and phone |
+| [The demo site: Replay, saved questions that play when nobody is asking](specs/demo-site-replay.md) | on | 22 Dec 2026, public page in Chrome |
+| [The demo site: three stops on the real route to the summit, each with customers' questions, and one card, where the answer, the order agent and the refund receipt open](specs/demo-site-lights.md) (in place of [the gear sets](specs/demo-site-journey.md), dropped) | on | 22 Dec 2026, public page: the stops, typing and the refund, in English and Georgian |
+| [Publishing: the live chat, the chatbot on a free host with a limit per visitor and a daily cap](specs/live-chat.md) | on | 22 Dec 2026, the published site, in English, Georgian and Latin letters |
+| [Publishing: the live order agent, its own copy of the shop for each visitor for a day, with the same safety rules and limits](specs/live-agent.md) | on | 22 Dec 2026, the published agent: a refund from the question to paid, in English and Georgian |
+| [The live numbers and other visitors' lights: today's answers, refunds, checks that stopped something and cost, and a light for each question with no words](specs/live-numbers.md) | on | 22 Dec 2026, the published site: answers, a refund and the real cost counted |
+| [The model comparison: seven models on the practice questions, the best three on the held-back ones, for the dashboard and the README; one model stays on for the chat and one for the order agent](specs/overnight-run.md) | built | no |
+| [The rest of the measurement run: the search, prompt, judge and red-team steps, one command, which carries on after a limit or a stop](specs/overnight-run.md) | built | no |
+| [Part 1: every answer of that comparison graded blind, beside the exact checks](runbooks/grade-the-answers.md) | on | 22 Dec 2026, all 1,299 answers |
+| [A daily stop on what Cloudflare's AI costs: $0.50 for the demo, $3 for our own runs](specs/ai-spend-stop.md) (owner's ask, 22 Dec 2026) | on | 22 Dec 2026, the gateway refused the 23rd call at a test cap of $0.01 |
+| [A limit on requests to the live addresses that ask no model: 240 a minute for each visitor](specs/request-limit.md) | on | 23 Dec 2026, the published site, by script: refused after 243 requests, open again a minute later |
+| [No hourly limit for the owner's browser and our own live tests; every other visitor keeps theirs](specs/owner-pass.md) (owner's ask, 22 Dec 2026) | on | 22 Dec 2026, the published site, in Chrome and by script |
+| [Publishing: the dashboard on the demo site, saved measurements only, in both languages: all seven models, every answer a light that opens](specs/public-dashboard.md) | on | 23 Dec 2026, public page in Chrome, computer and phone size, both languages |
+| [Publishing: a README of the same standard for the repo and each part, its numbers and charts drawn from the saved runs, each with its date, and films of the live page](specs/readmes.md) (see below) | built | 22 Dec 2026, github.com in Chrome |
+| [Publishing: the public repo, a copy of `main` without history, checked for private details, dead links and keys before each push](specs/public-copy.md) (owner's ask, 22 Dec 2026) | on | 22 Dec 2026, github.com signed out |
 
 Every part also has a README with its numbers and the date they were measured, a short demo and an architecture diagram.
 
@@ -90,13 +93,14 @@ Asked for by the owner on 21 Dec 2026. Built in phase 4, when all three parts ar
 - A free host that asks for no card. A limit per visitor and a daily cap protect the free model quota, with a friendly "demo limit reached" message.
 
 **A README for each repo that looks top-tier and is built on proof,** at the level of [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian), in the same look as the demo. In this order:
-1. A header with a one-line pitch, and badges: licence, language, the main scores.
-2. A "Try the live demo" button, then a moving picture of the demo.
-3. The results, in a table with dates.
-4. The architecture, as a Mermaid diagram.
-5. A quick start of three commands.
-6. Trade-offs: what we tried, what won, and why.
-7. "What's next": the plans and the limits, in one short section and nowhere else.
+1. A header with one line and one paragraph that say what it is. No badges ([why](decisions.md#the-readmes-second-version-filmed-drawn-and-rewritten-22-dec-2026)).
+2. A link to the live demo, then a film of it in use, then the main figures as one drawn strip.
+3. What each part does, with its own film.
+4. The architecture, as a diagram drawn in the brand's look.
+5. What was found: what we tried, what won, and why.
+6. The results, in a table with dates.
+7. A quick start of three commands.
+8. "What's next": the plans and the limits, in one short section and nowhere else.
 
 It reads like a project worth trying, not like a disclaimer (the owner, 22 Dec 2026): the exciting things first, every number with its date, no hedging words spread through the text, and nothing about who labelled what. Every claim stays true.
 

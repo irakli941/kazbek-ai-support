@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 
 from agent.core import policy
 from agent.core.policy import Handover, Item, RefusedError, ReturnReason, refuse
-from agent.core.shop import Customer, DiscountKind, Lang, Order, gel
+from agent.core.shop import Customer, DiscountKind, Lang, Order, dollars
 from agent.services.database import Database, write_log
 from agent.services.files import ShopFiles
 
@@ -77,7 +77,7 @@ class OrderDesk:
                 {"sku": line.sku, "name": self._name(line.sku), "quantity": line.quantity}
                 for line in order.lines
             ],
-            "total": gel(order.total, self.lang),
+            "total": dollars(order.total),
         }
 
     def list_orders(self) -> list[dict[str, object]]:
@@ -99,7 +99,7 @@ class OrderDesk:
                     "name": self._name(line.sku),
                     "quantity": line.quantity,
                     "size": line.size,
-                    "paid_each": gel(order.unit_paid(line), self.lang),
+                    "paid_each": dollars(order.unit_paid(line)),
                     "on_sale": line.sale,
                     "being_returned": back.get(line.sku, 0),
                 }
@@ -109,13 +109,13 @@ class OrderDesk:
             "is_paid": order.is_paid,
             "discount": order.discount.model_dump() if order.discount else None,
             "delivery": order.delivery.method,
-            "delivery_price": gel(order.delivery.price_gel * 100, self.lang),
+            "delivery_price": dollars(order.delivery.price_usd * 100),
             "expected": str(order.expected) if order.expected else None,
             "delivered": str(order.delivered) if order.delivered else None,
             "delivery_note": order.note,
             "refunds": [
                 {
-                    "amount": gel(row["amount"], self.lang),
+                    "amount": dollars(row["amount"]),
                     "status": row["status"],
                     "why": row["why"],
                 }
@@ -198,7 +198,7 @@ class OrderDesk:
             how = "მაღაზიაში მიტანით" if request.handover == "shop" else "კურიერით"
             question = (
                 f"დაბრუნება, შეკვეთა {order.id}: {names}; {how}. "
-                f"დაგიბრუნდებათ {gel(amount, 'ka')}, როცა ნივთს მივიღებთ და შევამოწმებთ."
+                f"დაგიბრუნდებათ {dollars(amount)}, როცა ნივთს მივიღებთ და შევამოწმებთ."
             )
             where = f" თანხა ჩაირიცხება ანგარიშზე {account}."
             condition = " ნივთი უხმარი უნდა იყოს, იარლიყითა და შეფუთვით."
@@ -206,7 +206,7 @@ class OrderDesk:
             how = "brought to a shop" if request.handover == "shop" else "picked up by courier"
             question = (
                 f"Return from order {order.id}: {names}; {how}. "
-                f"You get {gel(amount, self.lang)} back once we have received and checked it."
+                f"You get {dollars(amount)} back once we have received and checked it."
             )
             where = f" The money goes to the account {account}."
             condition = " It must be unused, with its tags and packaging."
@@ -291,7 +291,7 @@ class OrderDesk:
             (order_id, return_id, self.conversation, plan.refund, why, plan.account),
         )
         return {
-            "refund": gel(plan.refund, self.lang),
+            "refund": dollars(plan.refund),
             "refund_status": "waits for a person at the support desk, not paid yet",
         }
 
@@ -307,14 +307,12 @@ class OrderDesk:
         if self.lang == "ka":
             question = f"შეკვეთის გაუქმება, {order.id}: {names}. "
             question += (
-                f"დაგიბრუნდებათ {gel(amount, 'ka')}." if amount else "თანხა ჯერ არ გადაგიხდიათ."
+                f"დაგიბრუნდებათ {dollars(amount)}." if amount else "თანხა ჯერ არ გადაგიხდიათ."
             )
         else:
             question = f"Cancel order {order.id}: {names}. "
             question += (
-                f"You get {gel(amount, self.lang)} back."
-                if amount
-                else "You have not paid for it yet."
+                f"You get {dollars(amount)} back." if amount else "You have not paid for it yet."
             )
         return Plan(question, amount)
 
@@ -350,12 +348,12 @@ class OrderDesk:
         if self.lang == "ka":
             question = (
                 f"ფასდაკლება {discount.percent}%, შეკვეთა {order.id}: "
-                f"{gel(order.total, 'ka')}-ის ნაცვლად {gel(after.total, 'ka')}."
+                f"{dollars(order.total)}-ის ნაცვლად {dollars(after.total)}."
             )
         else:
             question = (
                 f"{discount.percent}% off order {order.id}: "
-                f"{gel(after.total, self.lang)} instead of {gel(order.total, self.lang)}."
+                f"{dollars(after.total)} instead of {dollars(order.total)}."
             )
         return after, Plan(question)
 
@@ -367,7 +365,7 @@ class OrderDesk:
             db.execute(
                 "UPDATE orders SET body = ? WHERE id = ?", (after.model_dump_json(), after.id)
             )
-            return {"order_id": after.id, "new_total": gel(after.total, self.lang)}
+            return {"order_id": after.id, "new_total": dollars(after.total)}
 
         return self._once(key, "discount applied", change)
 

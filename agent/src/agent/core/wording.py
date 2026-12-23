@@ -2,7 +2,7 @@
 
 import re
 
-from agent.core.shop import Lang, gel
+from agent.core.shop import Lang, dollars
 
 _CODE = re.compile(r"\S*[\d@]\S*")  # NO-1004, FOG10, an email: the same in every language
 
@@ -40,7 +40,7 @@ def no_person(lang: Lang) -> str:
 
 
 def refund_decided(amount: int, note: str, lang: Lang, *, paid: bool) -> str:
-    money = gel(amount, lang)
+    money = dollars(amount)
     if lang == "ka":
         yes = f"ჩვენმა თანამშრომელმა თქვენი თანხის, {money}, დაბრუნება დაადასტურა."
         no = f"ჩვენმა თანამშრომელმა თანხის, {money}, დაბრუნება არ დაადასტურა."

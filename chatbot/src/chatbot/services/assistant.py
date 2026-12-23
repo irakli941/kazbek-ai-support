@@ -21,8 +21,6 @@ from chatbot.services.chat_models import ChatModel, ModelError, Reply, first_rep
 
 LOG = logging.getLogger("chatbot")
 
-REFUSE_BELOW = 0.003  # reranker score under which no model is called, tuned on dev
-
 type Search = Callable[[str, Lang], Sequence[Hit]]
 type AskWith = Callable[[str, Sequence[Passage], Lang], Prompt]
 
@@ -87,7 +85,7 @@ class Assistant:
         hits = [hit for hit in found.hits if hit.passage.id != without]
         if without is not None and len(hits) == len(found.hits):
             raise NotFoundHereError
-        if not hits or hits[0].score < REFUSE_BELOW:
+        if not hits:
             return Answer(dont_know(lang), lang, found, hits, None)
         passages = [hit.passage for hit in hits]
         prompt = self._prompt(question, passages, lang)

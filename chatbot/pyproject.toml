@@ -4,13 +4,10 @@ version = "0.1.0"
 description = "Answers shoppers from a shop's help pages, in English and Georgian, with citations."
 requires-python = ">=3.13"
 dependencies = [
-    "sentencepiece>=0.2.0",  # the search models' tokenizers; it used to come with mlx-lm
     "fastapi>=0.168.3",
     "httpx>=0.29.0",
-    "numpy>=2.5.5",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
-    "sentence-transformers>=6.3.0",
     "uvicorn>=0.58.0",
 ]
 
@@ -24,6 +21,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.18.1",
     "hypothesis>=6.177.1",
     "import-linter>=2.18",
     "mypy>=2.5.0",
@@ -63,7 +61,8 @@ ignore = [
 "httpx".msg = "Outside services are called only from chatbot.services, which checks each answer. Add a function there and call that."
 "requests".msg = "Outside services are called only from chatbot.services, which checks each answer. Add a function there, with httpx."
 "urllib.request".msg = "Outside services are called only from chatbot.services, which checks each answer. Add a function there, with httpx."
-"sentence_transformers".msg = "Models load only in chatbot.services, once. Use the embedder or reranker from there."
+"sentence_transformers".msg = "No model runs on this computer (ADR 0006). Ask Cloudflare's, with chatbot.services.pack_live.embed."
+"torch".msg = "No model runs on this computer (ADR 0006). Ask Cloudflare's, with chatbot.services.pack_live.embed."
 
 [tool.mypy]
 strict = true

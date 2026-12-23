@@ -14,7 +14,7 @@ import type { Mountain } from "./mountain";
 import { createPointer } from "./pointer";
 import { onPress } from "./press";
 import type { Showing } from "./showing";
-import { Signs } from "./signs";
+import { type Following, Signs } from "./signs";
 
 export interface MountainParts {
   readonly stage: HTMLElement;
@@ -43,12 +43,12 @@ export class OnMountain {
   // How much of the route is drawn as walked.
   #walked = 0;
 
-  constructor(parts: MountainParts, way: Way, pick: (sign: Sign) => void) {
+  constructor(parts: MountainParts, way: Way, pick: (sign: Sign) => void, page: HTMLElement) {
     const { trail, alpine, summit } = way.stops;
     this.#parts = parts;
     this.#way = way;
     this.places = { trail: trail.position, alpine: alpine.position, summit: summit.position };
-    this.#signs = new Signs(parts.relief, pick);
+    this.#signs = new Signs(parts.relief, pick, page);
     this.element = this.#signs.element;
     this.#pointer = createPointer(parts.stage, parts.mountain, parts.relief);
     parts.mountain.showRoute(way);
@@ -93,9 +93,10 @@ export class OnMountain {
   };
 
   // Once a frame, after the view has moved. The route is walked up to the highest stop reached.
-  readonly frame = (reached: StopId | undefined, step: number, calm: boolean): void => {
+  readonly frame = (reached: StopId | undefined, following: Following): void => {
+    const { step, calm } = following;
     const { camera, pane } = this.#view();
-    this.#signs.follow(camera, pane);
+    this.#signs.follow(camera, pane, following);
     this.#pointer.frame(camera, pane, this.#parts.showing.seconds);
     const goal = reached ? this.#way.stops[reached].along : 0;
     this.#walked += (goal - this.#walked) * (calm ? 1 : 1 - Math.exp(-step / WALK_SETTLES));

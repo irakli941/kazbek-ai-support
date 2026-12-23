@@ -22,7 +22,7 @@ import {
   type Visit,
   visitAfter,
 } from "../core/visit";
-import { startingLang, WORDS, type Words } from "../core/words";
+import { WORDS, type Words } from "../core/words";
 import { answerFromSaved, ask, savedTold } from "../services/chatbot";
 import { Desk } from "../services/desk";
 import { loadRoute } from "../services/route-file";
@@ -30,15 +30,15 @@ import { AskBar } from "./ask-bar";
 import { Card, type Open } from "./card";
 import { el } from "./elements";
 import { OrderErrand } from "./errand";
-import { createLinks } from "./links";
+import type { Links } from "./links";
 import { LiveRow } from "./live";
 import { type Lit, type MountainParts, OnMountain } from "./on-mountain";
-import { remember, remembered } from "./remembered";
 import { Room } from "./room";
 import type { StopShown } from "./stop-card";
 
 export interface AskingParts extends MountainParts {
   readonly credit: HTMLElement;
+  readonly links: Links;
   readonly switches: Switches;
 }
 
@@ -58,7 +58,6 @@ export class Asking {
   readonly #bar: AskBar;
   readonly #errand: OrderErrand;
   readonly #desk = new Desk();
-  readonly #links = createLinks((lang) => this.#speak(lang));
   readonly #card: Card;
   readonly #room: Room;
   #lang: Lang;
@@ -70,9 +69,10 @@ export class Asking {
   constructor(parts: AskingParts, way: Way) {
     this.#parts = parts;
     this.#replay = startReplay(parts.showing.seconds);
-    this.#lang = startingLang(new URLSearchParams(location.search).get("lang"), remembered(), navigator.languages);
-    this.#on = new OnMountain(parts, way, this.#pick);
+    this.#lang = parts.links.lang();
+    parts.links.onSpeak(this.#speak);
     this.#bar = new AskBar(parts.credit, this.#typed);
+    this.#on = new OnMountain(parts, way, this.#pick, this.#bar.element);
     this.#bar.element.querySelector(".under")?.after(this.#live.element);
     this.#errand = new OrderErrand({
       desk: this.#desk,
@@ -92,15 +92,13 @@ export class Asking {
     });
     const { element, news } = this.#card;
     this.#room = new Room(parts.stage, parts.mountain, element);
-    document.body.append(this.#links.element, this.#on.element, this.#bar.element, element, this.#errand.receipt, news);
+    document.body.append(this.#on.element, this.#bar.element, element, this.#errand.receipt, news);
     document.body.classList.add("asking");
     this.#listen();
     this.#write();
     // Nothing can be typed: the field and "Ask again without it" are hidden.
     document.body.classList.toggle("saved", !parts.switches.chat);
-    if (parts.switches.agent) {
-      this.#findAgent().catch(reportError);
-    }
+    this.#findAgent().catch(reportError);
     if (parts.switches.live) {
       this.#live.start();
     }
@@ -109,8 +107,8 @@ export class Asking {
   // Once a frame, after the view has moved.
   readonly frame = (step: number, calm: boolean): void => {
     this.#playIfDue();
-    this.#room.frame(this.#visit.open !== undefined, step, calm);
-    this.#on.frame(this.#visit.reached, step, calm);
+    const edge = this.#room.frame(this.#visit.open !== undefined, step, calm);
+    this.#on.frame(this.#visit.reached, { step, calm, edge });
   };
 
   readonly #playIfDue = (): void => {
@@ -147,9 +145,10 @@ export class Asking {
     });
   };
 
-  // The refund shows only where there is an agent to ask.
+  // The refund shows only where there is an agent to ask. One that didn't answer yet is looked for
+  // again at each stop.
   readonly #findAgent = async (): Promise<void> => {
-    this.#hasAgent = await this.#desk.isThere();
+    this.#hasAgent ||= this.#parts.switches.agent && (await this.#desk.isThere());
     this.#write();
   };
 
@@ -184,6 +183,7 @@ export class Asking {
 
   readonly #goToStop = (stop: StopId): void => {
     this.#happen({ kind: "stop", stop });
+    this.#findAgent().catch(reportError);
     this.#card.focus();
   };
 
@@ -271,16 +271,13 @@ export class Asking {
 
   readonly #speak = (lang: Lang): void => {
     this.#lang = lang;
-    remember(lang);
     this.#errand.write();
     this.#write();
   };
 
   readonly #write = (): void => {
     const words = this.#words();
-    document.documentElement.lang = this.#lang;
     this.#parts.stage.setAttribute("aria-label", words.stage);
-    this.#links.write(this.#lang, words);
     this.#bar.write(words, underFor(this.#parts.switches, words));
     this.#live.write(words.live);
     this.#on.write(this.#lit(), this.#lang, words.stops, words.replay);

@@ -49,7 +49,8 @@ export class LiveRow {
       return;
     }
     this.#askedAt = performance.now();
-    this.#today = await askToday();
+    const heard = await askToday();
+    this.#today = heard === "later" ? this.#today : heard;
     this.#before ??= this.#today && new Set(this.#today.lights.map(keyOf));
     this.#draw();
   };

@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, StringConstraints
 
 from chatbot.core.passages import Lang
-from chatbot.services.assistant import REFUSE_BELOW, Answer, NotFoundHereError
+from chatbot.services.assistant import Answer, NotFoundHereError
 from chatbot.services.chat_models import ModelError, Reply
 
 _NOT_NOW = 300  # seconds: a busy model asks for a minute at most. Longer is a used-up day
@@ -82,7 +82,7 @@ def _model_use(calls: list[Reply]) -> ModelUse | None:
     )
 
 
-def told(answer: Answer, seconds: float, refuse_below: float = REFUSE_BELOW) -> Told:
+def told(answer: Answer, seconds: float, refuse_below: float) -> Told:
     return Told(
         kind=answer.checked.kind,
         text=answer.checked.text,

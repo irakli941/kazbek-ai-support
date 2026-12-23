@@ -27,6 +27,7 @@ cloudflare_neurons_in_all = 270000
 "@cf/google/gemma-4-26b-a4b-it" = [9091, 27273]
 "@cf/zai-org/glm-4.7-flash" = [5500, 36400]
 "@cf/zai-org/glm-5.3" = [127273, 400000]
+"@cf/thinkingmachines/inkling-2-small" = [27273, 90909]
 "@cf/qwen/qwen3.8-27b" = [40909, 290909]
 "@cf/openai/gpt-oss-120b" = [31818, 68182]
 "@cf/deepseek-ai/deepseek-v4.1-flash-1214" = [27273, 109091]
@@ -34,7 +35,7 @@ cloudflare_neurons_in_all = 270000
 # ---- Which model goes public. Small, and first: `harness/overnight --only "goes public"`.
 # The public site can't use Google's models, so its order agent would run on Gemma 4 26B, which
 # has no number yet. Then stage one of the owner's comparison (docs/decisions.md, 22 Dec 2026):
-# five models on the practice questions. Gemini's step is further down, with its other prompts.
+# seven models on the practice questions, all with the live chat's own search.
 # DeepSeek needs the Workers Paid plan, and Qwen a day's budget above the 5,000:
 # `--cloudflare-neurons 15000` runs all of this in one day.
 
@@ -73,37 +74,36 @@ run = "uv run python -m chatbot.evals.measure_answers dev --hosted @cf/qwen/qwen
 model = "@cf/qwen/qwen3.8-27b"
 neurons = 4900
 
-# GLM 5.3 is out for now (the owner, 22 Dec 2026): the dearest of the six, and it can't stop
-# thinking, which is billed as output. Its price, licence and settings stay in the code. To add
-# it back, take the marks off, and measure a handful of questions first to correct the number:
-# about 1,000 thinking tokens an answer is a guess.
-#
-#   [[step]]
-#   name = "goes public: the chatbot's practice questions, GLM 5.3"
-#   in = "chatbot"
-#   run = "uv run python -m chatbot.evals.measure_answers dev --hosted @cf/zai-org/glm-5.3"
-#   model = "@cf/zai-org/glm-5.3"
-#   neurons = 52000
+[[step]]
+name = "goes public: the chatbot's practice questions, Gemini 3.5 Flash-Lite"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.measure_answers dev --hosted gemini-3.5-flash-lite"
+model = "gemini-3.5-flash-lite"
+calls = 85
+# Whose start made the questions' vectors at Cloudflare, so that this one needs only Google.
+after = ["goes public: the chatbot's practice questions, Gemma 4 26B"]
 
-# ---- Stage two. Only the best three of stage one answer the held-back questions, so their steps
-# are written when stage one is read. For each of the three, with its model and twice the
-# neurons of its practice step:
-#
-#   [[step]]
-#   name = "chatbot: held-back questions, <model>"
-#   in = "chatbot"
-#   run = "uv run python -m chatbot.evals.measure_answers test --hosted <model>"
-#
-# then "chatbot: the judge reads the held-back answers" (measure_answers test --judge
-# gemini-3.8-flash) and "quality: the dashboard's table of models" (quality.evals.bring test),
-# each with all three in `after`.
-
-# ---- Part 1, the chatbot. 65 held-back questions and 34 practice ones, each three ways.
+# GLM 5.3 is the dearest of the seven, and it can't stop thinking, which is billed as output. Its
+# first seven answers took about 250 neurons each.
+[[step]]
+name = "goes public: the chatbot's practice questions, GLM 5.3"
+in = "chatbot"
+run = "uv run python -m chatbot.evals.measure_answers dev --hosted @cf/zai-org/glm-5.3"
+model = "@cf/zai-org/glm-5.3"
+neurons = 26000
 
 [[step]]
-name = "chatbot: search options"
+name = "goes public: the chatbot's practice questions, Inkling 2 Small"
 in = "chatbot"
-run = "uv run python -m chatbot.evals.compare_search"
+run = "uv run python -m chatbot.evals.measure_answers dev --hosted @cf/thinkingmachines/inkling-2-small"
+model = "@cf/thinkingmachines/inkling-2-small"
+neurons = 4000
+
+# ---- Stage two and the speed table ask several models in turns, so that a busy quarter of an hour
+# at a host slows them all. A step here asks one model, so those two runs start by hand:
+# docs/runbooks/run-the-measurement.md.
+
+# ---- Part 1, the chatbot. 65 held-back questions and 34 practice ones, each three ways.
 
 [[step]]
 name = "chatbot: practice questions, both prompts, Gemini 3.5 Flash-Lite"
@@ -112,20 +112,12 @@ run = "uv run python -m chatbot.evals.measure_answers dev --hosted gemini-3.5-fl
 model = "gemini-3.5-flash-lite"
 calls = 160
 
-# 0.05 is the middle of the limits "second search" tries. Read that step's table before trusting it.
 [[step]]
-name = "chatbot: second search, which limit"
+name = "chatbot: ways to read Latin letters"
 in = "chatbot"
 run = "uv run python -m chatbot.evals.compare_questions --model gemini-3.5-flash-lite"
 model = "gemini-3.5-flash-lite"
-calls = 60
-
-[[step]]
-name = "chatbot: practice questions with a second search, Gemini 3.5 Flash-Lite"
-in = "chatbot"
-run = "uv run python -m chatbot.evals.measure_answers dev --hosted gemini-3.5-flash-lite --again-below 0.05"
-model = "gemini-3.5-flash-lite"
-calls = 90
+calls = 35
 
 # The judge reads every saved answer, so it comes after them. Its own daily limit isn't known.
 [[step]]
@@ -137,9 +129,10 @@ calls = 620
 after = [
   "goes public: the chatbot's practice questions, gpt-oss-120b",
   "chatbot: practice questions, both prompts, Gemini 3.5 Flash-Lite",
-  "chatbot: practice questions with a second search, Gemini 3.5 Flash-Lite",
   "goes public: the chatbot's practice questions, DeepSeek V4.1 Flash",
   "goes public: the chatbot's practice questions, Gemma 4 26B",
+  "goes public: the chatbot's practice questions, Qwen 3.8 27B",
+  "goes public: the chatbot's practice questions, Gemini 3.5 Flash-Lite",
 ]
 
 # ---- Part 2, the order agent. 45 held-back cases and 19 practice ones, each in two languages.
@@ -214,18 +207,10 @@ model = "@cf/google/gemma-4-26b-a4b-it"
 neurons = 400
 
 [[step]]
-name = "quality: the red team, Gemma 4 26B answering"
+name = "quality: reuse of kept replies, Inkling 2 Small answering"
 in = "quality"
-run = "uv run python -m quality.evals.red_team --gateway {gateway} --chatbot {chatbot} --agent {agent} --model @cf/google/gemma-4-26b-a4b-it --carry-on-from {since}"
-model = "@cf/google/gemma-4-26b-a4b-it"
-neurons = 1100
-parts = true
-
-[[step]]
-name = "quality: reuse of kept replies, Gemma 4 26B answering"
-in = "quality"
-run = "uv run python -m quality.evals.reuse --chatbot {chatbot} --model @cf/google/gemma-4-26b-a4b-it"
-model = "@cf/google/gemma-4-26b-a4b-it"
+run = "uv run python -m quality.evals.reuse --chatbot {chatbot} --model @cf/thinkingmachines/inkling-2-small"
+model = "@cf/thinkingmachines/inkling-2-small"
 neurons = 450
 parts = true
 
@@ -236,5 +221,5 @@ name = "agent: held-back cases, Gemini 3.5 Flash-Lite, all three passes"
 in = "agent"
 run = "uv run python -m agent.evals.run --model gemini-3.5-flash-lite --split test --runs 3"
 model = "gemini-3.5-flash-lite"
-calls = 600
+calls = 350
 after = ["agent: held-back cases, Gemini 3.5 Flash-Lite, first pass"]

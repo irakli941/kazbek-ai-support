@@ -13,8 +13,8 @@ export interface Switches {
   readonly testing: boolean;
 }
 
-// Typing and the live numbers were tested live on 22 Dec 2026; the refund waits for its own test.
-export const PUBLIC: Omit<Switches, "testing"> = { chat: true, agent: false, live: true };
+// All three were tested live on 22 Dec 2026, the refund in English and Georgian.
+export const PUBLIC: Omit<Switches, "testing"> = { chat: true, agent: true, live: true };
 
 export function switchesFor(search: string): Switches {
   const testing = new URLSearchParams(search).has("ask");
@@ -22,9 +22,15 @@ export function switchesFor(search: string): Switches {
 }
 
 // The intro says which answers are saved and which are live.
-export function underFor(switches: Switches, words: Pick<Words, "under" | "underSaved" | "underTyping">): string {
+export function underFor(
+  switches: Switches,
+  words: Pick<Words, "under" | "underSaved" | "underTyping" | "underRefund">,
+): string {
   if (switches.testing) {
     return words.under;
   }
-  return switches.chat ? words.underTyping : words.underSaved;
+  if (switches.chat) {
+    return switches.agent ? words.underRefund : words.underTyping;
+  }
+  return words.underSaved;
 }

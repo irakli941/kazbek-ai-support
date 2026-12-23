@@ -34,25 +34,21 @@ from workers import (
     asgi,
 )
 
-from agent.live import SHOP_FILES, happened, visit_page
+from agent.live import SHOP_FILES, happened, open_shop, visit_page
 from agent.live import Gate as Limits
 from agent.services.database import Database
 from agent.services.files import load_shop
 from agent.services.host import GATEWAY_ID, HostError, cost
 
 LOG = logging.getLogger("agent")
-STORE = Path("/tmp/store")
+STORES = Path("/tmp/store")
 VISITS = Path("/tmp/visits")
 assert {f"{name}.json" for name in SHOP_FILES} <= set(FILES)
 
 
-def _unpack_shop():
+def _shop(began):
     """Written when the program runs: what it writes while loading isn't kept."""
-    if not (STORE / "brand").exists():
-        (STORE / "brand").mkdir(parents=True)
-        for name, text in FILES.items():
-            (STORE / name).parent.mkdir(parents=True, exist_ok=True)
-            (STORE / name).write_text(text)
+    return open_shop(FILES, STORES, began)
 
 
 # Made for each call: the host refuses to start with a JS object made while loading.
@@ -77,8 +73,8 @@ class Gate(DurableObject):
         super().__init__(ctx, env)
         self.limits = Limits(self._sql)
 
-    async def take(self, method, path, address):
-        refused = self.limits.take(method, path, address, time.time())
+    async def take(self, method, path, address, owner):
+        refused = self.limits.take(method, path, address, time.time(), owner=owner)
         return "" if refused is None else json.dumps([refused.retry_after])
 
     async def spend(self, dollars):
@@ -99,13 +95,14 @@ class Visit(DurableObject):
 
     def __init__(self, ctx, env):
         super().__init__(ctx, env)
-        _unpack_shop()
         self.page = None
         self.saved = b""
 
     async def start(self, visit):
         self._file(visit).parent.mkdir(parents=True, exist_ok=True)
-        Database(self._file(visit)).fill(load_shop(STORE))
+        began = time.time()
+        Database(self._file(visit)).fill(load_shop(_shop(began)))
+        await self.ctx.storage.put("began", began)
         await self.ctx.storage.put("visit", visit)
         await self._save(visit)
         await self.ctx.storage.setAlarm(time.time() * 1000 + A_DAY_MS)
@@ -117,8 +114,11 @@ class Visit(DurableObject):
             self._file(visit).parent.mkdir(parents=True, exist_ok=True)
         elif not self._file(visit).exists() and not await self._restore(visit):
             return _json(410, {"detail": "this visit has ended"})
+        # A visit woken after midnight goes on in the day its orders were dated for. Asked before
+        # looking at the page: nothing may wait in between, or two requests would make two pages.
+        began = await self.ctx.storage.get("began") or time.time()
         if self.page is None:
-            self.page = visit_page(STORE, self._file(visit).parent, self._run)
+            self.page = visit_page(_shop(began), self._file(visit).parent, self._run)
         answer = await asgi.fetch(self.page, request, self.env)
         if visit != "people":
             await self._save(visit)
@@ -218,7 +218,10 @@ class Default(WorkerEntrypoint):
         # Only the site's own `live()` names this host. A visitor's request keeps the site's.
         if request.method == "GET" and plain == "/api/live" and url.hostname == "kazbek-agent":
             return _json(200, json.loads(await gate.today()))
-        refused = await gate.take(request.method, path, sent.get("cf-connecting-ip") or "")
+        # Only the site's Worker uses this name, for whoever has the owner's pass.
+        owner = url.hostname == "kazbek-owner"
+        address = sent.get("cf-connecting-ip") or ""
+        refused = await gate.take(request.method, path, address, owner)
         if refused:
             wait = json.loads(refused)[0]
             return _json(429, {"detail": "demo limit reached"}, {"Retry-After": str(wait)})
@@ -229,6 +232,7 @@ class Default(WorkerEntrypoint):
         visit = sent.get("x-visit") or ""
         if plain == "/api/people":
             visit = "people"  # one object answers the list of customers for everybody
+            path = plain  # that object reads the address as it is written
         elif not _VISIT.fullmatch(visit):
             return _json(410, {"detail": "this visit has ended"})
         url.pathname = path

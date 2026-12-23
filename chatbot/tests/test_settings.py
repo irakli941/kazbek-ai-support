@@ -27,9 +27,17 @@ def test_only_hosted_models_with_a_key_answer_and_the_other_host_is_the_fallback
 
 
 def test_cloudflares_models_go_through_the_spending_stop_and_geminis_do_not() -> None:
-    [cloudflare] = Settings.model_validate(CLOUDFLARE).answering()
-    assert cloudflare.headers == {"cf-aig-gateway-id": "kazbek-dev"}
+    ours = Settings.model_validate(CLOUDFLARE | {"cloudflare_gateway": "ours"})
+    assert ours.answering()[0].headers == {"cf-aig-gateway-id": "ours"}
+    assert ours.cloudflare_headers["cf-aig-gateway-id"] == "ours"
     assert Settings.model_validate(GEMINI).answering()[0].headers == {}
+
+
+def test_an_account_without_a_gateway_is_not_asked_for_one() -> None:
+    """Cloudflare refuses the call when the account has no gateway of that name."""
+    settings = Settings.model_validate(CLOUDFLARE)
+    assert settings.answering()[0].headers == {}
+    assert settings.cloudflare_headers == {"Authorization": "Bearer c"}
 
 
 @pytest.mark.parametrize("only", CLOUDFLARE)
@@ -76,7 +84,8 @@ def test_each_open_model_is_told_not_to_think_aloud_in_its_own_words() -> None:
         "reasoning_effort": "none"
     }
     assert settings.hosted("@cf/openai/gpt-oss-120b").options == {"reasoning_effort": "low"}
-    assert settings.hosted("@cf/qwen/qwen3.8-27b").options == {"reasoning_effort": "low"}
+    off = {"chat_template_kwargs": {"enable_thinking": False}}
+    assert settings.hosted("@cf/qwen/qwen3.8-27b").options == off
     glm = settings.hosted("@cf/zai-org/glm-5.3")
     assert (glm.options, glm.thinks, glm.timeout) == ({}, 4000, 90)
     assert settings.hosted("@cf/qwen/qwen3.8-27b").thinks == 0

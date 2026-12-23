@@ -1,5 +1,5 @@
 # The live chat: the chatbot on a free host
-Status: building (the program is on `main` and was tried on the free host with a stand-in for the models, 21 Dec 2026. The site's link to it is built and was tried on 22 Dec 2026 with throwaway copies of both Workers. Left: the vectors and a try with the real models once Cloudflare lifts its block, the comparison)
+Status: tested live (22 Dec 2026: published, and typed questions are on the main page. Asked live in English, Georgian and Latin letters, with sources; "I don't know" for a question the pages don't cover; the visitor's limit refused more questions. Left: the answers on the practice questions, from the comparison)
 
 Part of [the demo site](demo-site.md). It answers behind [demo-site-asking.md](demo-site-asking.md), with the rules of [chatbot-answers.md](chatbot-answers.md).
 
@@ -20,7 +20,7 @@ Anyone who opens the live mountain can ask the shop's chatbot a question, in Eng
 - **Take first, then ask.** A question is counted before any model is called, so a failing model can't be used to go round the limit.
 - **No Gemini.** Google's terms allow only its paid tier for visitors from Europe ([gemini.md](../platforms/gemini.md)).
 - **Questions are not stored or logged.** Logs hold the model, the time and the reason of a failure.
-- **Off until tested live** ([ADR 0005](../adr/0005-unproven-features-ship-off.md)): the page shows the field only at `?ask`.
+- **Off until tested live** ([ADR 0005](../adr/0005-unproven-features-ship-off.md)): the page showed the field only at `?ask` until 22 Dec 2026.
 
 ## Edge cases
 - The day's neurons used up by our own measuring: Cloudflare answers 429, and the page says the demo limit is reached and when it opens again, 04:00 in Georgia. Going over the 10,000 kept the block on past 04:00 on 22 Dec 2026 ([decisions.md](../decisions.md)), so the page's time can then be too early.

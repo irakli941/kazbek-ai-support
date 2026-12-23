@@ -15,6 +15,7 @@ from agent.services.toolbox import Question, Tools
 
 type Note = Callable[[str, str, JsonValue], None]  # who, what, detail: one line in the log
 
+MADE_UP = "made-up facts"  # a limit too: the second such reply in one message
 _ARGUMENTS = TypeAdapter(dict[str, JsonValue])
 
 

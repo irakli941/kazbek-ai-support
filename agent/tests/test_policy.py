@@ -63,13 +63,13 @@ def test_last_day_to_return(shop: ShopFiles, order_id: str, last: date | None) -
 @pytest.mark.parametrize(
     ("facts", "amount"),
     [
-        ({"order_id": "NO-1011", "sku": "TENT-MTA2"}, 690_00),
-        ({"order_id": "NO-1011", "sku": "TENT-MTA2", "handover": "courier"}, 682_00),
-        ({"order_id": "NO-1041", "sku": "JKT-NISLI"}, 531_00),  # paid with 10% off
-        ({"order_id": "NO-1051", "sku": "FLT-TSKARO"}, 160_00),  # only a part, delivery stays
+        ({"order_id": "NO-1011", "sku": "TENT-MTA2"}, 249_00),
+        ({"order_id": "NO-1011", "sku": "TENT-MTA2", "handover": "courier"}, 246_00),
+        ({"order_id": "NO-1041", "sku": "JKT-NISLI"}, 251_10),  # paid with 10% off
+        ({"order_id": "NO-1051", "sku": "FLT-TSKARO"}, 45_00),  # only a part, delivery stays
         (
             {"order_id": "NO-1051", "sku": "FLT-TSKARO", "reason": "faulty", "handover": "courier"},
-            172_00,  # our fault: delivery comes back and the courier is free
+            50_00,  # our fault: delivery comes back and the courier is free
         ),
     ],
 )
@@ -81,15 +81,15 @@ def test_what_comes_back(shop: ShopFiles, facts: dict[str, str], amount: int) ->
 
 def test_a_whole_order_back_within_two_weeks_returns_the_delivery_price(shop: ShopFiles) -> None:
     everything = ("CRM-TOROLA", "POL-JOKHIC")
-    assert refund(shop, "NO-1031", *everything) == 289_00 + 229_50 + 20_00
+    assert refund(shop, "NO-1031", *everything) == 126_65 + 109_65 + 8_00
     later = date(2026, 12, 29)
-    assert refund(shop, "NO-1031", *everything, today=later) == 289_00 + 229_50
+    assert refund(shop, "NO-1031", *everything, today=later) == 126_65 + 109_65
 
 
 def test_the_delivery_price_comes_back_once(shop: ShopFiles) -> None:
-    assert refund(shop, "NO-1031", "CRM-TOROLA", reason="faulty") == 289_00 + 20_00
+    assert refund(shop, "NO-1031", "CRM-TOROLA", reason="faulty") == 126_65 + 8_00
     again = refund(shop, "NO-1031", "POL-JOKHIC", reason="faulty", delivery_given=True)
-    assert again == 229_50
+    assert again == 109_65
 
 
 @pytest.mark.parametrize(

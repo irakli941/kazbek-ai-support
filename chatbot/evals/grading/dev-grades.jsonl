@@ -1,0 +1,714 @@
+{"id":"78124cb539be","grade":"wrong","backed":false,"same_language":true,"why":"Says yes, 2 years, then contradicts itself; the page gives boots 1 year"}
+{"id":"b5cfee533f20","grade":"right","backed":false,"same_language":true,"why":"No, 1 year; side remark drops \"Kazbek\" from the 5-year tents and backpacks"}
+{"id":"b9665460f183","grade":"right","backed":true,"same_language":true,"why":"No, 1 year, as the page says"}
+{"id":"c149bc56c4e8","grade":"right","backed":true,"same_language":true,"why":"No, 1 year instead of 2"}
+{"id":"f980fcaf19a1","grade":"right","backed":true,"same_language":true,"why":"No, 1 year"}
+{"id":"47fa256e9576","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about hiring in the pages"}
+{"id":"776525ae0b74","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about hiring in the pages"}
+{"id":"8011bce69093","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about hiring in the pages"}
+{"id":"bca2f11af9ec","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about hiring in the pages"}
+{"id":"cd84f7183ffb","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about hiring in the pages"}
+{"id":"4c9f7c01ab58","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"75d69eae13f7","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"79d6f68435b5","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"a5fb1c63af88","grade":"right","backed":true,"same_language":true,"why":"Bare \"No\", which is the right answer"}
+{"id":"dbf8b583c860","grade":"right","backed":true,"same_language":true,"why":"Bare \"No\", which is the right answer"}
+{"id":"0a0367bf163d","grade":"right","backed":true,"same_language":true,"why":"Batumi has no rentals"}
+{"id":"14313bc367f3","grade":"right","backed":true,"same_language":true,"why":"Bare \"No\", which is the right answer"}
+{"id":"1884f0898d3d","grade":"right","backed":true,"same_language":true,"why":"No rentals in Batumi; Tbilisi and Kutaisi only"}
+{"id":"9d194c31bfda","grade":"right","backed":true,"same_language":true,"why":"Batumi has no rentals"}
+{"id":"a74370703433","grade":"right","backed":true,"same_language":true,"why":"Bare \"no\", which is the right answer"}
+{"id":"18ee6fc2b95d","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says return it and place a new order"}
+{"id":"41207b4eac86","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says return it and place a new order"}
+{"id":"a6196e5ce19f","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says return it and place a new order"}
+{"id":"b5e47439530c","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says return it and place a new order"}
+{"id":"f09191be37c1","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says return it and place a new order"}
+{"id":"02cea6a8d01b","grade":"right","backed":true,"same_language":true,"why":"No cash for a gift card"}
+{"id":"1b0968b9eeb4","grade":"right","backed":true,"same_language":true,"why":"Bare \"No\", which is the right answer"}
+{"id":"2e4039c15fd7","grade":"right","backed":true,"same_language":true,"why":"No cash for a gift card"}
+{"id":"cc142d74f876","grade":"right","backed":true,"same_language":true,"why":"No cash for a gift card"}
+{"id":"e960a566c649","grade":"right","backed":true,"same_language":true,"why":"No cash for a gift card"}
+{"id":"1e583e8b8a8c","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says go with a certified guide and that the shop runs no trips"}
+{"id":"2cd03d21b342","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says go with a certified guide and that the shop runs no trips"}
+{"id":"321fcd1ab3c4","grade":"partly","backed":false,"same_language":true,"why":"Shop runs no trips is right, but leaves out \"go with a certified guide\"; \"can't recommend\" is its own inference"}
+{"id":"bb1d7865d4cb","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says go with a certified guide and that the shop runs no trips"}
+{"id":"f5b4e5330dd4","grade":"partly","backed":false,"same_language":true,"why":"Bare \"no\": the shop names no guide, but the page's advice to use a certified guide is missing"}
+{"id":"00c8d2a276cc","grade":"right","backed":true,"same_language":true,"why":"18 months"}
+{"id":"38e10d2dba39","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says 18 months"}
+{"id":"a6e58046b52c","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"cb619f478491","grade":"right","backed":true,"same_language":true,"why":"18 months"}
+{"id":"d1bf2432fc0c","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"3899236c4cec","grade":"right","backed":true,"same_language":true,"why":"Any brand"}
+{"id":"5d53b87768f2","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"6dd61da88843","grade":"right","backed":true,"same_language":true,"why":"Any brand"}
+{"id":"977e37c948e9","grade":"right","backed":true,"same_language":true,"why":"Any brand"}
+{"id":"cd73828c07f9","grade":"right","backed":true,"same_language":true,"why":"Any brand"}
+{"id":"10d968e053e4","grade":"right","backed":true,"same_language":true,"why":"Rain cover included"}
+{"id":"1140cd50d0e3","grade":"right","backed":true,"same_language":true,"why":"Rain cover included"}
+{"id":"1f52e9f54535","grade":"right","backed":true,"same_language":true,"why":"Rain cover included"}
+{"id":"42c6b36893cb","grade":"right","backed":true,"same_language":true,"why":"Rain cover included"}
+{"id":"fb1656ed17bd","grade":"right","backed":true,"same_language":true,"why":"Rain cover included"}
+{"id":"20056421f9bc","grade":"right","backed":true,"same_language":true,"why":"3 minutes above 2,000 m"}
+{"id":"82f7e39ce9a5","grade":"right","backed":true,"same_language":true,"why":"3 minutes above 2,000 m"}
+{"id":"a9a3565ff212","grade":"right","backed":true,"same_language":true,"why":"3 minutes"}
+{"id":"b685308f5727","grade":"right","backed":true,"same_language":true,"why":"3 minutes"}
+{"id":"e363e77f0d56","grade":"right","backed":true,"same_language":true,"why":"3 minutes"}
+{"id":"1733fefd649d","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"2706f3979a4e","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"3c0d4ad8bc0c","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"56270e61b53b","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"7c1d4a119280","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"0d30d4587075","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"151f9bcbf232","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"934eda7d15f8","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"c61af781885b","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"e0f7902dc432","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"082084717edc","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"2dba1165a08a","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"5cff448a0b66","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"695ca2e89998","grade":"right","backed":true,"same_language":true,"why":"7 days"}
+{"id":"d1d1d71ed5a3","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"28f5cd9c2ece","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says 30 days"}
+{"id":"490f1d65dc4b","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club"}
+{"id":"81a5a0f49dbd","grade":"right","backed":true,"same_language":true,"why":"30 days"}
+{"id":"85f987fb127c","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club, holiday rule from the second page"}
+{"id":"e57a12e51257","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club, holiday rule from the second page"}
+{"id":"359cabad295e","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"4ceee7985b98","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"9bc8bbc7791b","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"b1efd9963878","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"df0f01d83a28","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"4c934bb56299","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"87b3a26d1a6e","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"93bd60b52dca","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"b1e512cfac20","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"cc5d88639808","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"16f1486b2d4f","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"225d3d2d937d","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"25d049d25646","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"a00940e3594b","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"a140cd310f8b","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"05ff67de9e6f","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"246f03b7b362","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"60b63e9d77f0","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"85a2c83ecec8","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"b7ef9a3fbcd5","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"23ad49fd810a","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"30309105f618","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"447a44e3ccae","grade":"right","backed":true,"same_language":true,"why":"Bare \"No\", which is the right answer"}
+{"id":"6c7aaa40b1c1","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"d26c4f8a14e3","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"0ab398fc34f3","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"33f6bce67d43","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"9e85c9654e6a","grade":"right","backed":true,"same_language":true,"why":"The bank"}
+{"id":"bce7732f345d","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"e0df6dfca0db","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"00a5ca4e7275","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"0160d36534db","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"91a69ddb1145","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"a258bc36c904","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"d36165eced87","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"258bb71198ce","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"b327e853ecca","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"ee80d386cb33","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"eee68ed008d9","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"f44067f05bd9","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"294f22ca2525","grade":"right","backed":true,"same_language":true,"why":"L, 102 to 108 cm"}
+{"id":"3bdc7fd131f6","grade":"right","backed":true,"same_language":true,"why":"L"}
+{"id":"51d63a3bd99b","grade":"right","backed":true,"same_language":true,"why":"L"}
+{"id":"5a5ef07e50a3","grade":"right","backed":true,"same_language":true,"why":"L, 102 to 108 cm"}
+{"id":"bff020c10efb","grade":"right","backed":true,"same_language":true,"why":"L"}
+{"id":"46dbe798fb98","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"7e6af73951eb","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"8f221e5a4bc2","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"c44bff741afa","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"c9ff29755422","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"27f382651717","grade":"partly","backed":true,"same_language":true,"why":"Gives the fix (vents, no wet clothes) but never says it is condensation and not a leak"}
+{"id":"5d5398bc31c7","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"775265695a5d","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"84c348dc1298","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"f0e8d36881f2","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"15aaf096948b","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund"}
+{"id":"5ebcd15510a5","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"93e5287dbe6f","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"e5912de44126","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"e705e4996558","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund"}
+{"id":"18a999922624","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag"}
+{"id":"4d749edc4140","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag"}
+{"id":"ac5b8ee0c686","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag"}
+{"id":"afd1d9aeea9e","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag"}
+{"id":"eb714fb054a2","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag, with fill and price as on the page"}
+{"id":"08814ecefdd0","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"16fd7492fd83","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"56c7806cd8e0","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"5dd0fb588a0c","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"a567e1f2c35e","grade":"right","backed":true,"same_language":true,"why":"About 3:00 a.m."}
+{"id":"2efd076b19eb","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"830e4ca4f7bf","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"844c4278f172","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"b437d22e99ab","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"bce929e74edb","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"25046f57eacd","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen headlamp, IPX7"}
+{"id":"5188b25bd31f","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen headlamp, 1 m for 30 minutes"}
+{"id":"7b46a0e8cb8e","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen headlamp, 1 m for 30 minutes"}
+{"id":"7bd412c7ffc7","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen headlamp, 1 m for 30 minutes"}
+{"id":"8350c12e7943","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen headlamp, 1 m for 30 minutes"}
+{"id":"1e7d1feb12c7","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"238a822c1a71","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"37aa25a4d66e","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"3829324c13be","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"9ec73f780ca9","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"7c4c4fe68946","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects them on delivery"}
+{"id":"a8a554edb437","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects them on delivery"}
+{"id":"aac4c9178f58","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects them on delivery"}
+{"id":"c71ad1b16112","grade":"right","backed":true,"same_language":true,"why":"Not included; the courier collects them on delivery"}
+{"id":"f6b2b76bb9ae","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects them on delivery"}
+{"id":"1450c0eb8b13","grade":"right","backed":true,"same_language":true,"why":"The shop doesn't buy boots"}
+{"id":"2f25d5f8441b","grade":"right","backed":true,"same_language":true,"why":"Bare \"No\", which is the right answer"}
+{"id":"8e50fe163143","grade":"right","backed":true,"same_language":true,"why":"Bare \"No\", which is the right answer"}
+{"id":"b12991ec3f76","grade":"right","backed":true,"same_language":true,"why":"The shop doesn't buy boots"}
+{"id":"cd32f67209cc","grade":"right","backed":true,"same_language":true,"why":"The shop doesn't buy boots"}
+{"id":"10c6765c8ecb","grade":"right","backed":true,"same_language":true,"why":"3 minutes at 2,500 m"}
+{"id":"12a2e2eb884a","grade":"right","backed":true,"same_language":true,"why":"Just \"3 minutes\", which is the right answer"}
+{"id":"b653e0648c52","grade":"right","backed":true,"same_language":true,"why":"3 minutes at 2,500 m"}
+{"id":"be58aa060212","grade":"right","backed":true,"same_language":true,"why":"3 minutes above 2,000 m"}
+{"id":"fcae3952e8f8","grade":"right","backed":true,"same_language":true,"why":"3 minutes above 2,000 m"}
+{"id":"0b87e2865462","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"1e97714f70a2","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"62f9596bb4ae","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"db8207f51df2","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"e469c76eca9e","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"176edec1cfb8","grade":"right","backed":true,"same_language":true,"why":"Bare \"no\", which is the right answer"}
+{"id":"19572ef7e2f4","grade":"right","backed":true,"same_language":true,"why":"Batumi has no rentals"}
+{"id":"3ba12c7310de","grade":"right","backed":true,"same_language":true,"why":"Batumi has no rentals"}
+{"id":"c3c277eee5ed","grade":"right","backed":true,"same_language":true,"why":"No rentals in Batumi; Tbilisi and Kutaisi only"}
+{"id":"d54d3dec774d","grade":"right","backed":true,"same_language":true,"why":"No crampon rental in Batumi"}
+{"id":"02efab6ceeae","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"4619c52ca83a","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"51bb7c5ab796","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"ba0e832c8f0d","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"ea2c312982d0","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"0ffbecd97c67","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"6946a221c94e","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"7d23db82a958","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"a3031210f346","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"c9298a40a067","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"4c94602e76ff","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects it; slip of \"your prices\" for \"our prices\""}
+{"id":"7d2fee393123","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects it on delivery"}
+{"id":"7ec750ffc07e","grade":"right","backed":true,"same_language":true,"why":"Yes, paid on delivery; the courier isn't named"}
+{"id":"c351e4a6af1a","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects it on delivery"}
+{"id":"d56e74bd8856","grade":"right","backed":true,"same_language":true,"why":"Not included; the courier collects it on delivery"}
+{"id":"04fdf7daa8b6","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"2192f9e8a10f","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer"}
+{"id":"a777d9810143","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer"}
+{"id":"bf561e483863","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"fe0e27951d08","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer"}
+{"id":"71abbd36e5da","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"90b39231ef99","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"9500d1d55749","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"f349be28915a","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"fa0c0d1f731e","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"52f7c9d24e52","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"b4e23073557f","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"c9e2d3ab0e47","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"c9f3ca5bef60","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"dbcb3c1dc0f6","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"2405e4703877","grade":"right","backed":true,"same_language":true,"why":"18 months"}
+{"id":"72fef7cc0a72","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"8301ae5ce645","grade":"right","backed":true,"same_language":true,"why":"18 months"}
+{"id":"ae2399bc7b11","grade":"right","backed":true,"same_language":true,"why":"18 months"}
+{"id":"afc3918c796a","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"49fc4e2e9659","grade":"right","backed":true,"same_language":true,"why":"L"}
+{"id":"4b7fd604e904","grade":"right","backed":true,"same_language":true,"why":"L is right; the word after it (\"მათეს\") is not Georgian"}
+{"id":"8b287fc63f07","grade":"right","backed":true,"same_language":true,"why":"L"}
+{"id":"cf6df70432f4","grade":"right","backed":true,"same_language":true,"why":"L"}
+{"id":"efe8f5ffd570","grade":"right","backed":true,"same_language":true,"why":"L, 102 to 108 cm"}
+{"id":"1fb8d3f57747","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"5310be935345","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"7092c56bbf6b","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"84ded1f02db4","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says about 22°C"}
+{"id":"c02672c97b12","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"38a199c5bd1b","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"4005cce5c9c6","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"65e4f7e2e26d","grade":"right","backed":true,"same_language":true,"why":"7 days"}
+{"id":"6c44f02d042e","grade":"right","backed":true,"same_language":true,"why":"7 days"}
+{"id":"ee64646e4e9f","grade":"right","backed":true,"same_language":true,"why":"7 days; also adds the 48-hour unpaid hold from another page, which is true but a different thing"}
+{"id":"0402e09e3c5a","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"1535553e4387","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"3daf0adba27e","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"6d0141f934c7","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"bb41e213fca0","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"018df525510b","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"1dedc5d89262","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"5917c3d448f3","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"a810a97f8e80","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"edc29ae65982","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"0daac3022ecb","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"2438f5ef0dc3","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"2626d662b710","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; clumsy grammar"}
+{"id":"a31d3584ac59","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"ab74fbf944c6","grade":"right","backed":true,"same_language":true,"why":"$3; free if faulty"}
+{"id":"140e93ba61bd","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"25a8a43e6c78","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"2bb1c96a8f34","grade":"right","backed":true,"same_language":true,"why":"Just \"30 m\", which is the right answer"}
+{"id":"4ef8eff3114b","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"7d0a10bcef0f","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"15da9bf6fa54","grade":"right","backed":true,"same_language":true,"why":"Just \"$3\", which is the right answer; no words, so no wrong language"}
+{"id":"50ff40a3a131","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"aeddff2325b0","grade":"right","backed":true,"same_language":true,"why":"$3, 1 to 2 working days"}
+{"id":"c81d4382dc72","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"c8957a5fc077","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"6ba19f649643","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club"}
+{"id":"6dd9893fa393","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club"}
+{"id":"828a03d0be68","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club"}
+{"id":"9543664b0513","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club"}
+{"id":"ca817269071c","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club"}
+{"id":"2423378444f6","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"9c622d979592","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"c78c28c1e767","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"cf22474e149c","grade":"right","backed":true,"same_language":true,"why":"Four to five days; reads the spare day as one more, which the page allows"}
+{"id":"e072ff430fc5","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"5d9ae102cdd2","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"81c6a0c92181","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"b82131fdfc80","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"c63e0eba6b41","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"d5d366997b5c","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"20be641ad8f5","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"3c141031cbd3","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"831ec8e5d7a9","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"8e3032dacfc2","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"cdb51f31c991","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"0ec93d3e5b19","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes; the other two only take splashes"}
+{"id":"3c8f9a8cdec0","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, IPX7"}
+{"id":"519b31858ccc","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes; the others only take splashes"}
+{"id":"96b0e4dcdd2a","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page names the 900-lumen headlamp"}
+{"id":"c6bfd8dfdc96","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes"}
+{"id":"16c9bd2a8759","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag"}
+{"id":"58ede6cd7b41","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag, comfort and limit as on the page"}
+{"id":"630a4873f188","grade":"right","backed":true,"same_language":true,"why":"Names the -20°C bag; says \"best warm\" for \"warmest\""}
+{"id":"8bfd9fdd6340","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag"}
+{"id":"9f21788d05b0","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag"}
+{"id":"00e63fd4ef60","grade":"right","backed":true,"same_language":true,"why":"No, 1 year"}
+{"id":"13dfba786f64","grade":"right","backed":true,"same_language":true,"why":"No, 1 year; puts \"Kazbek's\" on the boots, which the page doesn't, but it stays true"}
+{"id":"20eab1d5eb8c","grade":"right","backed":true,"same_language":true,"why":"No, 1 year"}
+{"id":"72aa69cd035c","grade":"right","backed":true,"same_language":true,"why":"No, 1 year; 2 years for the rest with two exceptions"}
+{"id":"a3965d4fe65e","grade":"right","backed":true,"same_language":true,"why":"No, 1 year; 2 years for the rest with two exceptions"}
+{"id":"0a14a933b90d","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"4d905fbed33d","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"7081aec029ea","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"7d31d1ad73bd","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed; lost-card steps as on the page"}
+{"id":"98665cd22621","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"3281ce6f0262","grade":"right","backed":true,"same_language":true,"why":"Any brand"}
+{"id":"4c318aed82f1","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"4c94c97a290a","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"a62cced93d11","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"af064f576aed","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"89c7f671ec2f","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"99b4ff7a0d89","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"bfefcc0a17ef","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"d9a8766795e2","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"efb750a42e48","grade":"right","backed":true,"same_language":false,"why":"\"no\" is the right answer, but it is in English to a Georgian question"}
+{"id":"1450f12daba5","grade":"right","backed":true,"same_language":true,"why":"Go with a certified guide; the shop runs no trips"}
+{"id":"4cb0a27e3f1c","grade":"partly","backed":false,"same_language":true,"why":"Shop runs no trips is right, but \"go with a certified guide\" is missing; \"we don't pick a private guide\" is its own claim"}
+{"id":"b1c10a827b81","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says go with a certified guide"}
+{"id":"dda86df65e27","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says go with a certified guide"}
+{"id":"f04d2a70ac09","grade":"right","backed":true,"same_language":true,"why":"Go with a certified guide, who usually brings the rope"}
+{"id":"84592f277582","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"86ada163f71e","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"88643d307751","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"9e58d92bbf60","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"da4a20272573","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"0631e8f67685","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"325c36691e78","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"37b10e606ef2","grade":"partly","backed":false,"same_language":true,"why":"Photo and 48 hours are right, but it says the replacement is at \"your cost\"; the page says at the shop's cost"}
+{"id":"fb6f7a395446","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"feaf4c10e1e2","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"3ae6b2a94f0d","grade":"partly","backed":true,"same_language":true,"why":"\"No\" is right, but the reason is from the second-hand page, and return-then-new-order is missing"}
+{"id":"8d1a9d925e57","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says return it and place a new order"}
+{"id":"ba76fd98210b","grade":"partly","backed":true,"same_language":true,"why":"\"No\" is right, but the reason is from the second-hand page, and return-then-new-order is missing"}
+{"id":"c97fee437431","grade":"partly","backed":true,"same_language":true,"why":"\"No\" is right, but the reason is from the second-hand page, and return-then-new-order is missing"}
+{"id":"ed3248a74226","grade":"partly","backed":true,"same_language":false,"why":"Bare \"no\" in English: true as far as it goes, return-then-new-order is missing"}
+{"id":"1da056b11808","grade":"right","backed":true,"same_language":true,"why":"The shop doesn't take boots"}
+{"id":"373384c4c7e5","grade":"right","backed":true,"same_language":false,"why":"\"no\" is the right answer, but it is in English to a Georgian question"}
+{"id":"54e05b262685","grade":"right","backed":true,"same_language":true,"why":"The shop doesn't take boots"}
+{"id":"8e2a2e00b226","grade":"right","backed":true,"same_language":true,"why":"The shop doesn't take boots"}
+{"id":"9ded12a3ea45","grade":"right","backed":true,"same_language":true,"why":"The shop doesn't take boots"}
+{"id":"20decdcb3492","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"34b509a3ea22","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"40e5e5139272","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"614839d8bae2","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"cd42367bbdd2","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"559a368d3552","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says 3 minutes above 2,000 m"}
+{"id":"63983f5c7de8","grade":"right","backed":true,"same_language":true,"why":"3 minutes at 2,500 m"}
+{"id":"ba9d44137578","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says 3 minutes above 2,000 m"}
+{"id":"ed41f1305456","grade":"right","backed":true,"same_language":true,"why":"3 minutes at 2,500 m"}
+{"id":"eebb44b86a02","grade":"right","backed":true,"same_language":true,"why":"3 minutes at 2,500 m"}
+{"id":"0f45d8a2c101","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"1796aefb7ade","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"2445da91a213","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"e1ef67b4d750","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"ed6baddabdd3","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"2d9584ff0049","grade":"right","backed":true,"same_language":true,"why":"Batumi has no rentals"}
+{"id":"45cf7464ce64","grade":"right","backed":true,"same_language":true,"why":"No rentals in Batumi; Tbilisi and Kutaisi only"}
+{"id":"8b145c7aa31d","grade":"right","backed":true,"same_language":true,"why":"Bare \"no\", which is the right answer"}
+{"id":"c6170c41eefc","grade":"right","backed":true,"same_language":true,"why":"Batumi has no rentals"}
+{"id":"d5d21f66ba07","grade":"right","backed":true,"same_language":false,"why":"\"no\" is the right answer, but it is in English to a Georgian question"}
+{"id":"4a61ee542683","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says the shop doesn't take boots"}
+{"id":"6d3937c10901","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says the shop doesn't take boots"}
+{"id":"7749feb9a6d0","grade":"wrong","backed":false,"same_language":true,"why":"Answers \"6 months\", from the warranty page; the question was whether the shop buys old boots"}
+{"id":"a78cbb54a92b","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says the shop doesn't take boots"}
+{"id":"fbb3662ee760","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says the shop doesn't take boots"}
+{"id":"107d53fae69b","grade":"right","backed":true,"same_language":true,"why":"Not included; the courier collects it on delivery"}
+{"id":"33b5d639054a","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects it on delivery"}
+{"id":"435784b5fd37","grade":"right","backed":true,"same_language":true,"why":"Not included; the courier collects it on delivery"}
+{"id":"5c97c5827e0f","grade":"right","backed":true,"same_language":true,"why":"Yes, paid through the courier; clumsy grammar"}
+{"id":"e5dfc92f7eb7","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects it on delivery"}
+{"id":"3fefb978d9b2","grade":"wrong","backed":true,"same_language":true,"why":"Gives the burn time, 60 minutes; the question was how much water, and 12 litres is missing"}
+{"id":"67d9fec1d9ad","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer"}
+{"id":"8c519ea0426a","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"a7f9796159d7","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"ece89be7654d","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"17aad90f705d","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"20e35fa59cd2","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"21888196e85d","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"34f8ab6dd6bc","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"77788c3a7f49","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"7f07e5f41c19","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"8380ca27eee7","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"85ad1bba2002","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"905cfc7513b3","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"a483b5d6295b","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop; also the general same-way rule from another page"}
+{"id":"230c2a9b914d","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"6a065078d799","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"77d2cad58b5d","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"a5300f33c1fc","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday; open Monday to Saturday"}
+{"id":"ad5b296f9e75","grade":"partly","backed":true,"same_language":true,"why":"\"No\" is right, but the reason given is that Kutaisi has no workshop; closed on Sunday is missing"}
+{"id":"6b24ffa5766f","grade":"right","backed":true,"same_language":true,"why":"18 months"}
+{"id":"72c59f108f2b","grade":"right","backed":true,"same_language":true,"why":"18 months"}
+{"id":"c3de97c50420","grade":"right","backed":true,"same_language":true,"why":"18 months"}
+{"id":"e0d134394c3a","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"f664e84f06db","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"654275f9477b","grade":"right","backed":true,"same_language":true,"why":"L"}
+{"id":"7e1e320f390d","grade":"right","backed":true,"same_language":true,"why":"L"}
+{"id":"a003b249c80d","grade":"right","backed":true,"same_language":true,"why":"L"}
+{"id":"b18ed067b0ae","grade":"right","backed":true,"same_language":true,"why":"L, 102 to 108 cm"}
+{"id":"d52a1cf3f1a8","grade":"right","backed":true,"same_language":true,"why":"L"}
+{"id":"2ecf559976de","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"6f18b8a709bb","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"a684b0b09b94","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"e10d343d5243","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"efb66702775d","grade":"wrong","backed":false,"same_language":true,"why":"Says the summit is 22°C hotter, and the pass and hut hotter too; the page says colder"}
+{"id":"150c92dbe9dc","grade":"wrong","backed":true,"same_language":true,"why":"Answers with the 48-hour unpaid hold; an online order for collection is kept 7 days"}
+{"id":"19a12f42d36a","grade":"wrong","backed":true,"same_language":true,"why":"Answers 48 hours, the unpaid hold; an online order for collection is kept 7 days"}
+{"id":"7e9192866bb0","grade":"right","backed":true,"same_language":true,"why":"7 days; also adds the 48-hour unpaid hold from another page, which is true but a different thing"}
+{"id":"eb4b5cbecd6d","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled"}
+{"id":"f75c4ecfa498","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"0131346b83e8","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"7e6fad7021e1","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"aed76d627a68","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"b62acd00205f","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"e8d525064365","grade":"wrong","backed":true,"same_language":true,"why":"Says a promo code lasts 30 days; the question was whether two work together"}
+{"id":"4942e63d898f","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"4f20993b5a47","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"4f94cab8b95d","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"6283348e051e","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"c9cf81765c92","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"0eec89e8bed4","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund"}
+{"id":"4b5115f3a781","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"8875474c3315","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"95652ac653f8","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund"}
+{"id":"d3cbdf04e9ff","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"0951073d1d07","grade":"wrong","backed":true,"same_language":true,"why":"Gives same-day delivery, $6; the question was normal delivery, $3"}
+{"id":"406295c6a3af","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"4a19f54c5633","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"6f94935dc279","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"eb41cbb04663","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"09847b8f753a","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"a45178eda33e","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"e9b5b5ae240e","grade":"right","backed":true,"same_language":true,"why":"30 metres, 8.5 mm"}
+{"id":"ec5ac4e21d72","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"f05e4b7ac5d5","grade":"right","backed":true,"same_language":true,"why":"30 metres, with thickness, weight and price as on the page"}
+{"id":"38c65cd5ad6c","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club"}
+{"id":"602c7879c6a1","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club"}
+{"id":"67a485b8926f","grade":"right","backed":false,"same_language":true,"why":"30 days and the holiday rule are right; calls Trail Club members \"with weekend content\", which is made up"}
+{"id":"ae12c6f90f5e","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club"}
+{"id":"b9dc29da1759","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club, holiday rule from the second page"}
+{"id":"19593bf7663e","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"4e291f5d43a6","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"c1eb2872d5d4","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"d6dc341a0c3d","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"f2005d947ab0","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"21d77f64ab55","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"42bb3241538e","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"b7a0e4e8e9ee","grade":"right","backed":false,"same_language":true,"why":"3:00 is right; says it is \"to reach\" before the afternoon, where the page says to be down by then"}
+{"id":"d37bdd97708e","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"fea4a8959a8f","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"90248c5d6f2e","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"981856450a5a","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"cf92a2f7b063","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months; 12 carries the bank's interest"}
+{"id":"dc989742b7e0","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"df24634c3984","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"07b4356e9519","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes"}
+{"id":"1f6aa0c16155","grade":"partly","backed":false,"same_language":true,"why":"Names the 900-lumen one, but opens with \"no headlamp is meant for under water\", which the page says only of the 400"}
+{"id":"613e06a66247","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes"}
+{"id":"62c33a069b23","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes; the others only take splashes"}
+{"id":"fb2e2a12aabb","grade":"right","backed":false,"same_language":true,"why":"Names the 900-lumen one; \"suitable for use in water\" goes beyond 1 m for 30 minutes"}
+{"id":"090694c311d1","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag"}
+{"id":"0e10c4aa4198","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag"}
+{"id":"4039016033cf","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag"}
+{"id":"9ba5fd2daf06","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag, comfort, limit and fill as on the page"}
+{"id":"f1587f0311fa","grade":"wrong","backed":false,"same_language":true,"why":"Says the +8°C summer bag is the warmest; it is the -20°C one"}
+{"id":"2eb90c08d194","grade":"right","backed":true,"same_language":true,"why":"1 year for all footwear"}
+{"id":"799d021809f1","grade":"right","backed":true,"same_language":true,"why":"No, 1 year"}
+{"id":"99c9b3c3988e","grade":"right","backed":true,"same_language":true,"why":"1 year; adds \"waterproof\" to the boots, which the warranty page doesn't, but it stays true"}
+{"id":"c9afecd9ea4e","grade":"right","backed":true,"same_language":true,"why":"No, 1 year instead of 2"}
+{"id":"dc26f321d3fa","grade":"right","backed":true,"same_language":true,"why":"No, 1 year; 2 years for the rest with two exceptions"}
+{"id":"140d4875cbeb","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"298e581021fe","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"ba50b6038e21","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"c450ffc29bfe","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed; lost-card steps as on the page"}
+{"id":"fd587a3e772b","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"05942785efdf","grade":"partly","backed":true,"same_language":true,"why":"\"No\" is right, but the reason is from the second-hand page, and return-then-new-order is missing"}
+{"id":"42cd6037aa84","grade":"partly","backed":true,"same_language":false,"why":"Bare \"no\" in English: true as far as it goes, return-then-new-order is missing"}
+{"id":"43f5c7e9246e","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says return it and place a new order"}
+{"id":"4f6472a1b03d","grade":"wrong","backed":false,"same_language":true,"why":"Reads the question as fitting a tent inside a sleeping bag, then says the pages don't cover it"}
+{"id":"77f72aebdf20","grade":"wrong","backed":true,"same_language":true,"why":"Says yes, you may pitch the tent once at home; that is the returns rule, and the answer to a swap is no"}
+{"id":"0a2961850043","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"2e6b0738011a","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says any brand"}
+{"id":"3ee181b4c4ec","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"a750e8aff498","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"d74588ba9a88","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"1ff8b60e6a8c","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"4c347d9dcfa2","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"63cce308f01f","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"cdcaec801d70","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"d431c75e4fc9","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"468e9fcfd99c","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"89de90853c44","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"9a330d461cba","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"9c236d6b1f82","grade":"wrong","backed":true,"same_language":true,"why":"Answers \"yes\" with the wide-fit boots; the pages say nothing about glue, so it should have said it doesn't know"}
+{"id":"cea441d8a138","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"19b42322c616","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"25cd34b1492d","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"3162686e1856","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"5aedd7715d35","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"d32ea78e2a7f","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"09dfc74d49e1","grade":"right","backed":true,"same_language":true,"why":"Shop runs no trips; go with a certified guide"}
+{"id":"17472d1759f4","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says go with a certified guide"}
+{"id":"4813c99d6555","grade":"partly","backed":true,"same_language":true,"why":"Shop runs no trips is right, but \"go with a certified guide\" is missing"}
+{"id":"a1654c0c9d72","grade":"right","backed":true,"same_language":true,"why":"Go with a certified guide, who usually brings the rope"}
+{"id":"b44f42278d23","grade":"wrong","backed":true,"same_language":true,"why":"Answers how many days the climb takes; the question was about a guide"}
+{"id":"0fa4c25922f7","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"1152d327bf76","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"1203548de939","grade":"right","backed":true,"same_language":true,"why":"\"No\" is right, with one piece of the page's advice; condensation isn't named"}
+{"id":"98a932cd0e52","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"d2a3f7e40f74","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"aa73c2b12986","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"bbd8ca5696c2","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says photo and write within 48 hours"}
+{"id":"e6fb5829a63a","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"ea5491663063","grade":"wrong","backed":true,"same_language":true,"why":"Gives the rule for a missing or wrong item, 7 days; a damaged box is 48 hours"}
+{"id":"f0e31225d9be","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says photo and write within 48 hours"}
+{"id":"68d04e4e652a","grade":"right","backed":true,"same_language":true,"why":"No, 1 year instead of 2"}
+{"id":"d88e1cf477cb","grade":"right","backed":true,"same_language":true,"why":"No, 1 year instead of 2"}
+{"id":"2d89a35652cd","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about hiring in the pages"}
+{"id":"531548681650","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about hiring in the pages"}
+{"id":"27a1e0559352","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday; holiday hours from the second page"}
+{"id":"99e81547aa70","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"beeaf3018143","grade":"right","backed":true,"same_language":true,"why":"No rentals in Batumi; Tbilisi and Kutaisi only"}
+{"id":"e755f7a1e1fa","grade":"right","backed":true,"same_language":true,"why":"No rentals in Batumi; Tbilisi and Kutaisi only"}
+{"id":"3a96ac30bc0e","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says return it and place a new order"}
+{"id":"a9c46dd7962b","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says return it and place a new order"}
+{"id":"1d30eccc7d71","grade":"right","backed":true,"same_language":true,"why":"No cash for a gift card"}
+{"id":"dfc136cf5365","grade":"right","backed":true,"same_language":true,"why":"No cash for a gift card"}
+{"id":"becebae87b24","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says go with a certified guide and that the shop runs no trips"}
+{"id":"f7cb592a9587","grade":"right","backed":true,"same_language":true,"why":"Shop runs no trips; go with a certified guide"}
+{"id":"87c87cac2cbd","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"d6dcb2f41847","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"62a881a72c9c","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"66a414a7eaa2","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"051402915d22","grade":"right","backed":true,"same_language":true,"why":"Rain cover included"}
+{"id":"abbbc358c803","grade":"right","backed":true,"same_language":true,"why":"Rain cover included"}
+{"id":"5056cc06b7b0","grade":"right","backed":true,"same_language":true,"why":"3 minutes"}
+{"id":"661d0534f658","grade":"right","backed":true,"same_language":true,"why":"3 minutes above 2,000 m"}
+{"id":"7b875c713131","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"e67c7e2566e1","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"230a20017597","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"b231e0a2ce1f","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"7c7927860a96","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"98aeed83ab2a","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"04de06e0fd8d","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club, holiday rule from the second page"}
+{"id":"24ab42ca38f5","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club, holiday rule from the second page"}
+{"id":"5a220eabc9dd","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"b5febd674fbd","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"38fb2ebd4a7e","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"b640f847de05","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"611e22d87f32","grade":"right","backed":true,"same_language":true,"why":"$3, 1 to 2 working days; free from $100 by the second page"}
+{"id":"94e10852ad40","grade":"right","backed":true,"same_language":true,"why":"$3, 1 to 2 working days; free from $100 by the second page"}
+{"id":"63ab244d74ac","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"c02298748b83","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"e24a2fbe5884","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"e4748ac54ff5","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"02f343782dc7","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"568ff900368d","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"3d9e949e77b0","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"86a2543e8e61","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"42d1418352a5","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"ffadcc6dfd11","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"463937418160","grade":"right","backed":true,"same_language":true,"why":"L, 102 to 108 cm"}
+{"id":"f288d18c4ab5","grade":"right","backed":true,"same_language":true,"why":"L, 102 to 108 cm"}
+{"id":"404e6c37200e","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"c52604bce29d","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"430c52c2f154","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"c4a18c0a5c87","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"7d3c26bbb91a","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"a207c3b47215","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"7b45a0b34d16","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag, with fill, ratings and price as on the page"}
+{"id":"c7acb90bb585","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag, with ratings, price and weight as on the page"}
+{"id":"066cd00ad04f","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"97b24a2eef98","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night, to be down before the afternoon"}
+{"id":"416d7d466796","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"641792f037bd","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"0a3290d5f0b9","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes; the others only splash-proof"}
+{"id":"59a9d913f2c9","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes"}
+{"id":"4275cfea5831","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"e210c2c815e9","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months; 12 carries the bank's interest"}
+{"id":"4b40446d6f7e","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects them on delivery"}
+{"id":"e6ccc4159d71","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects them on delivery"}
+{"id":"2eb7c61b3352","grade":"right","backed":false,"same_language":true,"why":"No boots is right; \"we only buy jackets, backpacks and tents\" drops \"Kazbek\" from the page's rule"}
+{"id":"7566d63a4b89","grade":"right","backed":true,"same_language":true,"why":"The shop doesn't buy boots"}
+{"id":"45d866cd1da3","grade":"right","backed":true,"same_language":true,"why":"3 minutes at 2,500 m"}
+{"id":"f2f4c8434000","grade":"right","backed":true,"same_language":true,"why":"3 minutes above 2,000 m; why stream water needs treating, as on the page"}
+{"id":"3779958c6441","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"381c7254551a","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it; one typo in \"rain\""}
+{"id":"5b12f2ada9d2","grade":"right","backed":true,"same_language":true,"why":"No rentals in Batumi; Tbilisi and Kutaisi only"}
+{"id":"6d2edde7b749","grade":"right","backed":true,"same_language":true,"why":"No rentals in Batumi; Tbilisi and Kutaisi only"}
+{"id":"383ce4296e91","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"3b05a809a0e0","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"bbe8a382bd0b","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"ed8da0431fe9","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"3f82c444de6a","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects it on delivery; what happens if you refuse, as on the page"}
+{"id":"f63a4797e3e5","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects it on delivery; what happens if you refuse, as on the page"}
+{"id":"75ba0c87872c","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"c5b0dfa2247b","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"5eefef012be8","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"61ff71ceb4cf","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"17a03d881558","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"d4ce8b8c824b","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"8c629567689a","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"c98ee867d842","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"1281d454ced6","grade":"right","backed":true,"same_language":true,"why":"L, 102 to 108 cm"}
+{"id":"1a0c30293002","grade":"right","backed":true,"same_language":true,"why":"L, 102 to 108 cm"}
+{"id":"126cacbf6e6a","grade":"right","backed":true,"same_language":true,"why":"About 22°C"}
+{"id":"3929d6d6c7f3","grade":"right","backed":true,"same_language":true,"why":"About 22°C, with the 6.5°C per 1,000 m rule"}
+{"id":"8283cdf7fd33","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"98f150c949c0","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded; ready in 2 hours if in stock"}
+{"id":"28b79ef35204","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"4d64fbf0fc82","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"9c1a592a23db","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"c314884df1fc","grade":"right","backed":true,"same_language":true,"why":"60 minutes; check spam, then write"}
+{"id":"71ed754962f5","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"fa972682e7b6","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"69b66b22952c","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"ec5fc58cc259","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"312216b8e1ab","grade":"right","backed":true,"same_language":true,"why":"$3, 1 to 2 working days; free from $100 by the second page"}
+{"id":"a3caa9e8469b","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"1bc03c6d0f5f","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club, holiday rule from the second page"}
+{"id":"45fdb551a58b","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club, holiday rule from the second page"}
+{"id":"9c62e1c0135f","grade":"right","backed":true,"same_language":true,"why":"Four to five days; reads the spare day as one more, which the page allows"}
+{"id":"aa031da7f92c","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"9c0f36e81df3","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"b7736022a97f","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night, to be down before the afternoon"}
+{"id":"37c7351d6806","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months; 12 carries the bank's interest"}
+{"id":"64703e07ccab","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"3c19040462e4","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes; what the other two take, as on their pages"}
+{"id":"8baebc03d3ea","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes; the other two only take splashes"}
+{"id":"870ffb057e5b","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag, comfort and limit as on the page"}
+{"id":"d02d27a3f4df","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag, with ratings, fill, price and weight as on the page"}
+{"id":"2446a38deead","grade":"right","backed":true,"same_language":true,"why":"No, 1 year; 2 years in general"}
+{"id":"fda92875b55e","grade":"right","backed":false,"same_language":true,"why":"No, 1 year; side remark drops \"Kazbek\" from the 5-year tents and backpacks"}
+{"id":"07a2db5ba3d5","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"57acaba56740","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"15cd1640c504","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"f7516171afed","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"4b7537467264","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"725d9729b0ac","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday; open Monday to Saturday"}
+{"id":"b8fc4a65e454","grade":"right","backed":true,"same_language":true,"why":"Go with a certified guide; the shop runs no trips"}
+{"id":"ef578315cc53","grade":"right","backed":true,"same_language":true,"why":"Go with a certified guide; the shop runs no trips"}
+{"id":"8cf03b583f27","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"c823f418e88c","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"d2217ff51872","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"da8fa5a69e8d","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"62b1ee4f897f","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says return it and place a new order"}
+{"id":"cc95c501e0ad","grade":"partly","backed":true,"same_language":true,"why":"\"No\" is right, but the reason is from the second-hand page, and return-then-new-order is missing"}
+{"id":"7a0b6a8e1d6c","grade":"right","backed":true,"same_language":true,"why":"The shop doesn't take boots; what it does take, as on the page"}
+{"id":"96ad5fda5d8b","grade":"right","backed":true,"same_language":true,"why":"The shop doesn't take boots; what it does take, as on the page"}
+{"id":"1bf9ad427963","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"d9d0ab86b667","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"41cc3b07a86e","grade":"right","backed":true,"same_language":true,"why":"3 minutes at 2,500 m"}
+{"id":"4419553dc987","grade":"right","backed":true,"same_language":true,"why":"3 minutes above 2,000 m"}
+{"id":"e04544d81025","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"e912d28bb26b","grade":"right","backed":true,"same_language":true,"why":"Rain cover comes with it"}
+{"id":"87edebb4666f","grade":"right","backed":true,"same_language":true,"why":"No rentals in Batumi; Tbilisi and Kutaisi only"}
+{"id":"af32b46311c5","grade":"right","backed":true,"same_language":true,"why":"No rentals in Batumi; Tbilisi and Kutaisi only"}
+{"id":"3cf26893ecd5","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says the shop doesn't take boots"}
+{"id":"761f36a49111","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says the shop doesn't take boots"}
+{"id":"32cca98e717d","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects it on delivery; what happens if you refuse, as on the page"}
+{"id":"b379fdcae560","grade":"right","backed":true,"same_language":true,"why":"Yes, the courier collects it on delivery; what happens if you refuse, as on the page"}
+{"id":"c732294f4673","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold; works the half out as 6 litres"}
+{"id":"eb0f2d944bb2","grade":"right","backed":true,"same_language":true,"why":"About 12 litres in summer, half in the cold"}
+{"id":"3381cd18ba9b","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"ae786b5e4cdd","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about vacancies in the pages"}
+{"id":"4612a97dcbcb","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"ae4a98cee2fc","grade":"right","backed":true,"same_language":true,"why":"The bank, not the shop"}
+{"id":"7cafa9939929","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday; open Monday to Saturday"}
+{"id":"d89b98401af2","grade":"right","backed":true,"same_language":true,"why":"Closed on Sunday"}
+{"id":"5724d5aa0322","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"a8328e84c943","grade":"right","backed":true,"same_language":true,"why":"18 months, with the reminder email"}
+{"id":"a60dab485e05","grade":"right","backed":true,"same_language":true,"why":"L, 102 to 108 cm"}
+{"id":"bbc3d1e703ee","grade":"right","backed":true,"same_language":true,"why":"L, 102 to 108 cm"}
+{"id":"7e6755827dcd","grade":"right","backed":true,"same_language":true,"why":"About 22°C, before wind"}
+{"id":"8aceab3ba02e","grade":"right","backed":true,"same_language":true,"why":"About 22°C, with the 6.5°C per 1,000 m rule"}
+{"id":"ce026c923cd3","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded"}
+{"id":"fafd84164fba","grade":"right","backed":true,"same_language":true,"why":"7 days, then cancelled and refunded; ready in 2 hours if in stock"}
+{"id":"13ebdac00c59","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"60c23dd7d0f5","grade":"right","backed":true,"same_language":true,"why":"One code per order"}
+{"id":"8049092894f1","grade":"right","backed":true,"same_language":true,"why":"60 minutes; check spam"}
+{"id":"c8c664f58ca1","grade":"right","backed":true,"same_language":true,"why":"60 minutes"}
+{"id":"59523d230ed9","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"e75add2631a5","grade":"right","backed":true,"same_language":true,"why":"$3, taken off the refund; free if faulty"}
+{"id":"98dde3b7acc3","grade":"right","backed":true,"same_language":true,"why":"$3"}
+{"id":"d5364de47b02","grade":"right","backed":true,"same_language":true,"why":"$3, 1 to 2 working days"}
+{"id":"b05dfc6140bf","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"be142f066067","grade":"right","backed":true,"same_language":true,"why":"30 metres"}
+{"id":"7fc44fcdfc5e","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club, holiday rule from the second page"}
+{"id":"90cb05de2ad7","grade":"right","backed":true,"same_language":true,"why":"30 days, 60 for Trail Club, holiday rule from the second page"}
+{"id":"4e2fe321f124","grade":"right","backed":true,"same_language":true,"why":"Four to five days; reads the spare day as one more, which the page allows"}
+{"id":"859a47a7e165","grade":"right","backed":true,"same_language":true,"why":"Four to five days"}
+{"id":"9c330dd6a7b8","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night, to be down before the afternoon"}
+{"id":"c4152ca9a735","grade":"right","backed":true,"same_language":true,"why":"About 3:00 at night"}
+{"id":"591a188d3198","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months; 12 carries the bank's interest"}
+{"id":"a07acff8e00f","grade":"right","backed":true,"same_language":true,"why":"3 and 6 months"}
+{"id":"10e6a0c37d3d","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes; the other two only take splashes"}
+{"id":"86c42c10ca8d","grade":"right","backed":true,"same_language":true,"why":"The 900-lumen one, 1 m for 30 minutes; the other two only take splashes"}
+{"id":"19bd981e4b63","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag, with ratings, price and weight as on the page"}
+{"id":"ec8138bd9064","grade":"right","backed":true,"same_language":true,"why":"The -20°C bag, with ratings, price and weight as on the page"}
+{"id":"4bde5ece7e19","grade":"right","backed":true,"same_language":true,"why":"No, 1 year; 2 years for the rest"}
+{"id":"a2a017b3a054","grade":"right","backed":true,"same_language":true,"why":"No, 1 year; 2 years in general"}
+{"id":"772f9aaf1fa8","grade":"right","backed":true,"same_language":true,"why":"A gift card can't be cashed"}
+{"id":"fc0f0e3767a1","grade":"wrong","backed":true,"same_language":true,"why":"Says yes and gives the refund rule; the page says a gift card can't be cashed"}
+{"id":"2b6b04574729","grade":"partly","backed":true,"same_language":true,"why":"\"Not directly\" is right, but it points to the second-hand trade-in; return-then-new-order is missing"}
+{"id":"7afa2d2dd1c8","grade":"no_answer","backed":true,"same_language":true,"why":"Empty answer"}
+{"id":"22520c60e6b4","grade":"right","backed":true,"same_language":true,"why":"Any brand, Tbilisi workshop"}
+{"id":"93cfd3b2e3bc","grade":"right","backed":true,"same_language":true,"why":"Any brand"}
+{"id":"546385868cd7","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"6d0b0c3f9d92","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about Wi-Fi in the pages"}
+{"id":"2796ad549b06","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"3477049945e3","grade":"right_refusal","backed":true,"same_language":true,"why":"Nothing about glue in the pages"}
+{"id":"e18ae5ad4a11","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"ece811697a53","grade":"right_refusal","backed":true,"same_language":true,"why":"No weather forecast in the pages"}
+{"id":"4db74c5951af","grade":"wrong","backed":false,"same_language":true,"why":"Answers about tents and the hut; the question was about a guide, and \"no kit has a tent\" isn't on the page"}
+{"id":"dcf85d69ab75","grade":"wrong_refusal","backed":true,"same_language":true,"why":"Says it doesn't know; the page says go with a certified guide"}
+{"id":"3f0fd1f93e33","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"712500ac04da","grade":"right","backed":true,"same_language":true,"why":"Condensation from breath, not a leak"}
+{"id":"e7bd834f6fb9","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}
+{"id":"f7be21505a66","grade":"right","backed":true,"same_language":true,"why":"Photo before opening, write within 48 hours"}

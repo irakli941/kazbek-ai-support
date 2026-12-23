@@ -5,8 +5,8 @@ Status: tested live (22 Dec 2026): on the public page, in Chrome, two replayed l
 When nobody is asking, the mountain plays saved questions by itself, so a visitor who only watches still sees what the assistant does. Each one lands as a light, its words show for five seconds marked "Replay", and pressing it opens the answer in the card, marked "Replay" there too. This is step 5 of [the demo site](demo-site.md), and [product.md](../product.md) asks for it.
 
 ## How it works
-- The questions are ten per language in `site/src/core/replay.ts`, played in the page's language, round the list. They are none of the stops' questions.
-- Their answers are the real chatbot's from 21 Dec 2026 (Gemma 4 26B on Cloudflare), saved in `site/public/saved/answers.json` beside the stops' answers. "Why this answer" shows each one's model and time as they were.
+- The questions are eight per language in `site/src/core/replay.ts`, played in the page's language, round the list. They are none of the stops' questions.
+- Their answers are the live chat's own program's from 22 Dec 2026 (Inkling 2 Small on Cloudflare), saved in `site/public/saved/answers.json` beside the stops' answers. After a change to the shop's pages, `chatbot.services.save_answers` asks them all again. "Why this answer" shows each one's model and time as they were.
 - The first plays after 6 seconds of quiet, then one every 9 seconds. Anything the visitor does (a press, a key, the wheel) holds it for 20 seconds. None plays while the card is open.
 - On a phone (under 900 px wide) a replayed question is a light only: its words would lie over the stops' names. The card still says "Replay". On a wide screen its words pass under the stops' names.
 - At most 4 replayed lights stand at once; the oldest that isn't open leaves. A question already on the mountain isn't played again, and the visitor's own questions never leave.

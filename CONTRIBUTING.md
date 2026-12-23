@@ -7,7 +7,7 @@ The owner applies each correction where the work is done, and it arrives here wi
 A way round a safety rule goes to [SECURITY.md](SECURITY.md), not to a public issue.
 
 ## Before a pull request
-- **Run it.** Each part's README starts it in three commands: [chatbot](chatbot/README.md#try-it), [order agent](agent/README.md#try-it), [quality and cost](quality/README.md#try-it).
+- **Run it.** Each part's README starts it in three commands: [chatbot](chatbot/README.md#run-it), [order agent](agent/README.md#run-it), [quality and cost](quality/README.md#run-it).
 - **Run the checks.** [`harness/checks`](harness/checks) lists them, one command a line: the strictest lint, types, tests, the search gate and the agent's saved cases. `istack check` runs them all; each line also runs alone, such as `cd chatbot && uv run pytest -q`.
 - **A bug fix starts with a failing test.**
 - **A model, a prompt or a way to search is chosen by measuring,** on the practice questions, in English and in Georgian. The table goes in [docs/decisions.md](docs/decisions.md).

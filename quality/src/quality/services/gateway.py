@@ -219,7 +219,6 @@ class Gateway:
     async def _ask_models(
         self, ask: Ask, body: Mapping[str, JsonValue], order: Sequence[str], work: _Work
     ) -> Answer:
-        most = _most(body, ask.max_tokens)
         limit = self.settings.limit(ask.model)
         waits: list[float] = []
         for name in order:
@@ -227,6 +226,7 @@ class Gateway:
                 waits.append(rests[0])
                 self._tried(work, name, rests[1])
                 continue
+            most = _most(body, MODELS[name].writes(ask.max_tokens))
             if not self.traces.set_aside(work.asked, most, limit):
                 message = "this route's limit for today is reached"
                 raise NoAnswerError(message, retry_after=_to_midnight(self.clock()), limit=True)

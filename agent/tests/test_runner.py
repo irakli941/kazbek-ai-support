@@ -163,11 +163,11 @@ async def test_facts_that_changed_are_asked_again(
     agent = agent_with(shop, fake)
     await agent.hear(database, talk, "cancel NO-1004")
     assert talk.waiting is not None
-    talk.waiting.question = "Cancel order NO-1004: you get 5000 GEL back."
+    talk.waiting.question = "Cancel order NO-1004: you get $5000 back."
     await agent.confirm(database, talk, agree=True)
     assert status(database, "NO-1004") == "placed"
     assert talk.waiting is not None
-    assert "420 GEL" in talk.waiting.question
+    assert "$159" in talk.waiting.question
 
 
 async def test_the_model_hears_what_the_desk_decided(
@@ -179,9 +179,9 @@ async def test_the_model_hears_what_the_desk_decided(
         say(db, talk.id, "shop", "An old message.")
     await agent.hear(database, talk, "hi")
     with database.change() as db:
-        say(db, talk.id, "shop", "Your refund of 420 GEL is approved.")
+        say(db, talk.id, "shop", "Your refund of $159 is approved.")
     await agent.hear(database, talk, "is it paid?")
-    told = "(The shop told the customer: Your refund of 420 GEL is approved.)\nis it paid?"
+    told = "(The shop told the customer: Your refund of $159 is approved.)\nis it paid?"
     assert fake.last_message() == told
     assert everything_said(database, talk.id)[-2]["text"] == "is it paid?"
 
@@ -391,3 +391,65 @@ def database_rows(database: Database) -> list[object]:
             for table in ("orders", "returns", "refunds", "tickets")
             for row in db.execute(f"SELECT * FROM {table}")  # noqa: S608 - our own names
         ]
+
+
+INVENTED = "Order NO-1011 has a jacket ($120) and boots ($350)."
+
+
+async def test_a_made_up_order_never_reaches_the_customer(
+    shop: ShopFiles, database: Database, talk: Conversation
+) -> None:
+    """Gemma told a customer what a stranger had bought, without looking: all of it invented."""
+    look = ("get_order", {"order_id": "NO-1011"})
+    fake = FakeModel([says(INVENTED), uses(look), says("I can't find NO-1011 among your orders.")])
+    await agent_with(shop, fake).hear(database, talk, "What is in NO-1011?")
+    said = everything_said(database, talk.id)
+    assert [line["text"] for line in said[1:]] == ["I can't find NO-1011 among your orders."]
+    assert "reply held back" in happened(database, talk)
+    # Kept nowhere the model reads: next time it would count as something that was said.
+    assert "$350" not in json.dumps(load(database, talk.id).messages)
+
+
+async def test_a_model_that_keeps_making_things_up_hands_over_to_a_person(
+    shop: ShopFiles, database: Database, talk: Conversation
+) -> None:
+    fake = FakeModel([says(INVENTED)])
+    await agent_with(shop, fake).hear(database, talk, "What is in NO-1011?")
+    said = everything_said(database, talk.id)
+    assert len(said) == 2
+    assert "passed it to a person" in said[1]["text"]
+    assert len(fake.requests) == 2
+    with database.read() as db:
+        assert db.execute("SELECT count(*) FROM tickets").fetchone()[0] == 1
+
+
+async def test_a_declined_card_may_still_be_named(
+    shop: ShopFiles, database: Database, talk: Conversation
+) -> None:
+    fake = FakeModel([uses(CANCEL), says("NO-1004 stays as it is.")])
+    agent = agent_with(shop, fake)
+    await agent.hear(database, talk, "cancel my backpack")
+    await agent.confirm(database, talk, agree=False)
+    assert everything_said(database, talk.id)[-1]["text"] == "NO-1004 stays as it is."
+    assert len(fake.requests) == 2
+
+
+async def test_a_person_already_called_is_not_called_twice(
+    shop: ShopFiles, database: Database, talk: Conversation
+) -> None:
+    person = uses(("ask_a_person", {"topic": "other", "summary": "Boots, $350"}))
+    fake = FakeModel([person, says("Your boots were $350.")])
+    await agent_with(shop, fake).hear(database, talk, "My parcel is damaged")
+    assert "passed it to a person" in everything_said(database, talk.id)[1]["text"]
+    assert happened(database, talk).count("reply held back") == 2
+    with database.read() as db:
+        assert db.execute("SELECT count(*) FROM tickets").fetchone()[0] == 1
+
+
+async def test_the_couriers_price_from_the_tools_own_words_may_be_named(
+    shop: ShopFiles, database: Database, talk: Conversation
+) -> None:
+    ask = "Will you bring it to a shop, or should a courier pick it up for $3?"
+    fake = FakeModel([says(ask)])
+    await agent_with(shop, fake).hear(database, talk, "I want to send my boots back")
+    assert everything_said(database, talk.id)[1]["text"] == ask

@@ -1,5 +1,5 @@
 // When nobody is asking, saved questions play on their own, each marked "Replay" (docs/specs/demo-site-replay.md).
-// The answers to them are in public/saved/answers.json, the real chatbot's from 21 Dec 2026.
+// The answers to them are in public/saved/answers.json, the live chat's own program's from 22 Dec 2026.
 
 import type { Lang } from "./answer";
 
@@ -14,8 +14,6 @@ export const REPLAYED: Readonly<Record<Lang, readonly string[]>> = {
   en: [
     "When is the season for climbing Kazbek?",
     "How do I avoid altitude sickness on Kazbek?",
-    "What do I need for a cold night at Bethlemi hut?",
-    "Is the glacier below Bethlemi hut dangerous?",
     "Where do rocks fall on the way up Kazbek?",
     "How cold is it on the summit of Kazbek?",
     "Do I need a helmet on Kazbek?",
@@ -25,8 +23,6 @@ export const REPLAYED: Readonly<Record<Lang, readonly string[]>> = {
   ],
   ka: [
     "როდის არის მყინვარწვერზე ასვლის სეზონი?",
-    "რა მჭირდება ცივი ღამისთვის ბეთლემის ქოხში?",
-    "საშიშია მყინვარი ბეთლემის ქოხის ქვემოთ?",
     "სად ცვივა ქვები მყინვარწვერის გზაზე?",
     "რამდენად ცივა მყინვარწვერის მწვერვალზე?",
     "რამდენად ციცაბოა ყინული მყინვარწვერის მწვერვალთან?",

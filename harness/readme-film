@@ -1,0 +1,441 @@
+#!/usr/bin/env -S uv run --no-project --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["playwright==1.60.0", "pillow>=11"]
+# ///
+"""Records the READMEs' moving pictures from the public page, in the Chrome on this Mac.
+
+    harness/readme-film quality                 the dashboard: no question is asked
+    harness/readme-film --ask demo chatbot      films that type a real question
+
+A film shows what a visitor gets that day and nothing else (docs/specs/readmes.md). A typed
+question is a real one: it counts against the demo's limit of 10 an hour and its cap for the day,
+so a film that asks says how many it will ask and runs only with --ask.
+"""
+
+import argparse
+import asyncio
+import base64
+import io
+import sys
+from collections.abc import Awaitable, Callable, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from PIL import Image, ImageChops, ImageDraw
+from playwright.async_api import CDPSession, Locator, Page, async_playwright
+from playwright.async_api import Error as PlaywrightError
+
+ROOT = Path(__file__).resolve().parent.parent
+DEMO = "https://kazbek.iraklishelia941.workers.dev"
+# The page is drawn at 1,280 by 800 and filmed at twice that, then saved at 1,600 wide: sharp on a
+# screen that doubles its pixels, where GitHub shows a README about 900 wide.
+VIEW = (1280, 864)
+# What a headless Chrome's window keeps for itself. A screencast films the window, so a viewport
+# that Playwright only pretends to have comes out with its foot cut off.
+WINDOW_TOP = 87
+WIDE = 1440
+FPS = 12
+QUALITY = 50  # WebP's; the main page's film gets a little more, because it is seen first
+CORNER = 13  # in saved pixels: the 4 px of a panel, seen at about half size
+FIRST_LIGHT = 9.5  # seconds the page takes to bring the snow from grey to white
+
+# A pointer drawn into the page, because a headless Chrome has none to film.
+POINTER = """
+(() => {
+  const dot = document.createElement('div');
+  dot.id = 'film-pointer';
+  dot.innerHTML = `<svg width="30" height="30" viewBox="0 0 22 22">
+    <path d="M3 2l14 7.2-6.1 1.7L9.2 17z"
+    fill="#ece8df" stroke="#0d0e0f" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+  Object.assign(dot.style, {position: 'fixed', left: '0', top: '0', zIndex: '2147483647',
+    pointerEvents: 'none', transform: 'translate(-100px,-100px)', willChange: 'transform'});
+  const add = () => document.body.appendChild(dot);
+  document.body ? add() : addEventListener('DOMContentLoaded', add);
+  addEventListener('mousemove', (e) => {
+    dot.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 3}px)`;
+  }, true);
+})();
+"""
+
+
+@dataclass(slots=True)
+class Take:
+    """One recording: the page, every frame Chrome drew, and the stretches to leave out."""
+
+    page: Page
+    chrome: CDPSession
+    frames: list[tuple[float, bytes]] = field(default_factory=list)
+    cuts: list[tuple[float, float]] = field(default_factory=list)
+    at: tuple[float, float] = (VIEW[0] * 0.62, VIEW[1] * 0.9)
+    rolling: bool = False
+
+    def last(self) -> float:
+        return self.frames[-1][0] if self.frames else 0.0
+
+    async def roll(self) -> None:
+        async def keep(event: dict[str, Any]) -> None:
+            if self.rolling:
+                self.frames.append(
+                    (event["metadata"]["timestamp"], base64.b64decode(event["data"]))
+                )
+                await self.chrome.send("Page.screencastFrameAck", {"sessionId": event["sessionId"]})
+
+        self.chrome.on("Page.screencastFrame", lambda event: asyncio.ensure_future(keep(event)))
+        await self.chrome.send(
+            "Page.startScreencast",
+            {"format": "jpeg", "quality": 94, "maxWidth": VIEW[0] * 2, "maxHeight": VIEW[1] * 2},
+        )
+        self.rolling = True
+
+    async def hold(self, seconds: float) -> None:
+        await self.page.wait_for_timeout(seconds * 1000)
+
+    async def skip(self, wait: Awaitable[object], keep: float = 0.6) -> None:
+        """Waits for something slow, such as a model, and keeps only the last `keep` seconds."""
+        start = self.last()
+        await wait
+        end = self.last() - keep
+        if end > start:
+            self.cuts.append((start, end))
+
+    async def move(self, x: float, y: float, seconds: float = 0.7) -> None:
+        """Moves the pointer there along an eased line, as a hand does."""
+        from_x, from_y = self.at
+        steps = max(2, round(seconds * 60))
+        for step in range(1, steps + 1):
+            t = step / steps
+            eased = 1 - (1 - t) ** 3
+            await self.page.mouse.move(from_x + (x - from_x) * eased, from_y + (y - from_y) * eased)
+            await self.page.wait_for_timeout(1000 / 60)
+        self.at = (x, y)
+
+    async def press(self, target: Locator, seconds: float = 0.7, rest: float = 0.25) -> None:
+        box = await target.bounding_box()
+        if box is None:
+            sys.exit(f"Nothing to press: {target}")
+        await self.move(box["x"] + box["width"] * 0.5, box["y"] + box["height"] * 0.55, seconds)
+        await self.hold(rest)
+        await self.page.mouse.down()
+        await self.hold(0.07)
+        await self.page.mouse.up()
+
+    async def write(self, words: str, each: float = 0.05) -> None:
+        await self.page.keyboard.type(words, delay=each * 1000)
+
+    async def scroll(self, to: str, seconds: float) -> None:
+        """Scrolls until that part of the page is near the top, easing in and out."""
+        await self.page.evaluate(
+            """([to, ms]) => new Promise((done) => {
+              const from = scrollY;
+              const goal = document.querySelector(to).getBoundingClientRect().top + from - 56;
+              const start = performance.now();
+              const step = (now) => {
+                const t = Math.min(1, (now - start) / ms);
+                const eased = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+                scrollTo(0, from + (goal - from) * eased);
+                t < 1 ? requestAnimationFrame(step) : done();
+              };
+              requestAnimationFrame(step);
+            })""",
+            [to, seconds * 1000],
+        )
+
+
+Play = Callable[[Take], Awaitable[None]]
+
+
+@dataclass(frozen=True, slots=True)
+class Film:
+    out: str
+    address: str
+    play: Play
+    asks: int = 0  # real questions it types
+    wait: float = FIRST_LIGHT  # seconds before filming starts
+    still: float = 2.2  # seconds the last frame stays before the film starts again
+    quality: int = QUALITY
+    # Seconds before its end at which the loop starts. A page that shows a film's first frame
+    # still, as GitHub does while it loads, then shows the result and not the mountain again.
+    opens: float = 0.0
+
+
+async def opened(take: Take, address: str, wait: float) -> None:
+    """Loads the page, waits out its first light, then starts filming."""
+    await take.page.goto(address, wait_until="load")
+    await take.page.mouse.move(*take.at)
+    await take.hold(wait)
+    await take.roll()
+
+
+async def answered(take: Take, question: str) -> None:
+    """Types a question into the page's field and waits for the answer, however long it takes."""
+    page = take.page
+    await take.hold(1.4)
+    await take.press(page.locator(".field input"), 0.9)
+    await take.hold(0.3)
+    await take.write(question)
+    await take.hold(0.5)
+    await page.keyboard.press("Enter")
+    why = page.locator("[data-key=why]")
+    await take.skip(why.wait_for(timeout=60_000), keep=1.0)
+    await take.hold(3.0)
+    await take.press(why, 0.7)
+    await take.hold(4.0)
+
+
+async def a_question(take: Take) -> None:
+    await answered(take, "Can I return boots I have already worn?")
+
+
+async def a_question_in_latin_letters(take: Take) -> None:
+    """Georgian the way people type it: "What does delivery cost in Tbilisi?" in Latin letters."""
+    await answered(take, "ra girs mitana tbilisshi?")
+
+
+async def a_refund(take: Take) -> None:
+    """The Alpine stop's refund: the agent's card, the customer's yes, the receipt signed."""
+    page = take.page
+    await take.hold(1.2)
+    await take.press(page.locator(".sign.tier-alpine"), 0.9)
+    questions = page.locator(".card .question")
+    await questions.first.wait_for()
+    await take.hold(0.9)
+    await take.press(questions.nth(2), 0.8)
+    confirm = page.locator("[data-key=confirm]")
+    await take.skip(confirm.wait_for(timeout=90_000), keep=1.0)
+    await take.hold(2.4)
+    await take.press(confirm, 0.7)
+    handle = page.locator(".receipt .swipe i")
+    await take.skip(handle.wait_for(timeout=90_000), keep=1.0)
+    await take.hold(2.4)
+    box = await handle.bounding_box()
+    track = await page.locator(".receipt .swipe").bounding_box()
+    if box is None or track is None:
+        sys.exit("The receipt has nothing to swipe.")
+    y = box["y"] + box["height"] / 2
+    await take.move(box["x"] + box["width"] / 2, y, 0.8)
+    await take.hold(0.2)
+    await page.mouse.down()
+    await take.move(track["x"] + track["width"] - 6, y, 1.2)
+    await take.hold(0.1)
+    await page.mouse.up()
+    await take.hold(4.2)
+
+
+# Where each wrong answer's ring is on the page: the lights are one canvas, so nothing in the
+# page's tree says where they are. A ring is the only orange thing drawn there.
+WRONG_LIGHTS = """() => {
+  const canvas = document.querySelector('#field canvas');
+  const box = canvas.getBoundingClientRect();
+  const scale = canvas.width / box.width;
+  const dots = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+  const rings = [];
+  for (let y = 0; y < canvas.height; y += 2) for (let x = 0; x < canvas.width; x += 2) {
+    const [r, g, b, a] = dots.subarray((y * canvas.width + x) * 4);
+    if (a < 180 || r < 190 || g < 70 || g > 160 || b > 110) continue;
+    const near = (one) => Math.hypot(one.x / one.n - x, one.y / one.n - y) < 9 * scale;
+    const ring = rings.find(near);
+    if (ring) { ring.x += x; ring.y += y; ring.n += 1; } else rings.push({ x, y, n: 1 });
+  }
+  const onPage = (one) => [box.x + one.x / one.n / scale, box.y + one.y / one.n / scale];
+  return rings.filter((one) => one.n > 6).map(onPage);
+}"""
+
+
+def still(before: list[list[float]], now: list[list[float]]) -> bool:
+    """Whether every ring is where it was, to a pixel: a light may flicker, a rising one moves."""
+    return len(before) == len(now) and all(
+        abs(was[0] - at[0]) < 1 and abs(was[1] - at[1]) < 1
+        for was, at in zip(before, now, strict=True)
+    )
+
+
+async def the_dashboard(take: Take) -> None:
+    """One wrong answer in every model's words, the prices, then down the page to one attack."""
+    page = take.page
+    await take.hold(1.4)
+    # The lights rise into place once the page has its numbers: wait until they stand still.
+    rings: list[list[float]] = []
+    for _ in range(20):
+        before, rings = rings, await page.evaluate(WRONG_LIGHTS)
+        if rings and still(before, rings):
+            break
+        await take.hold(0.3)
+    else:
+        sys.exit("No wrong answer's light stands still on the dashboard: has its drawing changed?")
+    # The first model's row, and in it the ring furthest right: Georgian in Latin letters.
+    x, y = min(rings, key=lambda ring: (ring[1] // 20, -ring[0]))
+    await take.move(x, y, 0.9)
+    await take.hold(1.3)
+    await page.mouse.down()
+    await take.hold(0.07)
+    await page.mouse.up()
+    await page.locator("dialog.reader[open] li.bad").first.wait_for(timeout=5000)
+    await take.hold(2.8)
+    await take.press(page.get_by_role("button", name="Close", exact=True), 0.6)
+    await take.hold(0.5)
+    await take.press(page.get_by_role("button", name="Price", exact=True), 0.7)
+    await take.hold(1.8)
+    await take.scroll("#final", 1.3)
+    await take.hold(1.3)
+    # Both finals in one window.
+    await take.scroll("#final .job", 0.9)
+    await take.hold(2.0)
+    await take.scroll("#judge h2", 1.2)
+    await take.hold(2.4)
+    await take.scroll("#attacks h2", 1.2)
+    await take.hold(1.2)
+    await take.press(page.locator("#attacks button.cell").first, 0.9)
+    await take.hold(3.0)
+
+
+FILMS: dict[str, Film] = {
+    "demo": Film("docs/readme/demo.webp", DEMO, a_question, asks=1, quality=58),
+    "chatbot": Film("chatbot/demo.webp", DEMO, a_question_in_latin_letters, asks=1, opens=3.0),
+    "agent": Film("agent/demo.webp", DEMO, a_refund, asks=2, opens=2.6),
+    "quality": Film("quality/demo.webp", f"{DEMO}/dashboard/", the_dashboard, wait=2.0, opens=2.6),
+}
+
+
+def cornered(size: tuple[int, int]) -> Image.Image:
+    mask = Image.new("L", size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), CORNER, fill=255)
+    return mask
+
+
+def chosen(take: Take, fps: int) -> list[bytes]:
+    """The frame on screen at each tick of the film's clock, with the cut stretches left out."""
+    if not take.frames:
+        sys.exit("Chrome drew no frame.")
+    picked: list[bytes] = []
+    at, tick, clock = 0, 1 / fps, take.frames[0][0]
+    end = take.frames[-1][0]
+    while clock <= end:
+        cut = next((stop for start, stop in take.cuts if start <= clock < stop), None)
+        if cut is not None:
+            clock = cut
+            continue
+        while at + 1 < len(take.frames) and take.frames[at + 1][0] <= clock:
+            at += 1
+        picked.append(take.frames[at][1])
+        clock += tick
+    return picked
+
+
+def written(frames: Sequence[bytes], film: Film, fps: int, quality: int, *, draft: bool) -> Path:
+    first = Image.open(io.BytesIO(frames[0]))
+    size = (WIDE, round(WIDE * first.height / first.width))
+    mask = cornered(size)
+
+    def drawn(data: bytes) -> Image.Image:
+        return Image.open(io.BytesIO(data)).convert("RGB").resize(size, Image.Resampling.LANCZOS)
+
+    # A frame that is the same as the one before it only makes the one before it last longer.
+    kept: list[Image.Image] = []
+    lasts: list[int] = []
+    for data in frames:
+        picture = drawn(data)
+        if kept and ImageChops.difference(picture, kept[-1]).getbbox() is None:
+            lasts[-1] += 1000 // fps
+        else:
+            kept.append(picture)
+            lasts.append(1000 // fps)
+    for picture in kept:
+        picture.putalpha(mask)
+    lasts[-1] += round(film.still * 1000)
+    start, left = len(kept), film.opens * 1000
+    while film.opens and start > 1 and left > 0:
+        start -= 1
+        left -= lasts[start] if start < len(kept) - 1 else 1000 // fps
+    kept, lasts = kept[start:] + kept[:start], lasts[start:] + lasts[:start]
+    out = ROOT / film.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    kept[0].save(
+        out,
+        save_all=True,
+        append_images=kept[1:],
+        duration=lasts,
+        loop=0,
+        quality=quality,
+        # The slow settings halve the file. A draft skips them to see a take within a minute.
+        method=2 if draft else 6,
+        minimize_size=not draft,
+    )
+    return out
+
+
+async def filmed(film: Film, base: str) -> Take:
+    async with async_playwright() as playwright:
+        chrome = await playwright.chromium.launch(
+            channel="chrome",
+            headless=True,
+            args=[
+                "--use-angle=metal",
+                "--enable-gpu",
+                "--ignore-gpu-blocklist",
+                f"--window-size={VIEW[0]},{VIEW[1] + WINDOW_TOP}",
+                "--force-device-scale-factor=2",
+            ],
+        )
+        context = await chrome.new_context(no_viewport=True, locale="en-US")
+        await context.add_init_script(POINTER)
+        page = await context.new_page()
+        take = Take(page, await context.new_cdp_session(page))
+        seen = await page.evaluate("[innerWidth, innerHeight, devicePixelRatio]")
+        if seen != [*VIEW, 2]:
+            sys.exit(f"Chrome's window is {seen}, not {[*VIEW, 2]}: WINDOW_TOP no longer fits.")
+        await opened(take, film.address.replace(DEMO, base), film.wait)
+        try:
+            await film.play(take)
+        except PlaywrightError as stopped:
+            # What the page says is the reason, such as the demo's limit for the hour.
+            said = " / ".join((await page.inner_text("body")).split("\n"))
+            sys.exit(f"The film stopped: {str(stopped).splitlines()[0]}\nThe page says: {said}")
+        take.rolling = False
+        await take.chrome.send("Page.stopScreencast")
+        await chrome.close()
+        return take
+
+
+def main() -> None:
+    arguments = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    arguments.add_argument("films", nargs="+", choices=sorted(FILMS))
+    arguments.add_argument("--ask", action="store_true", help="allow films that type a question")
+    arguments.add_argument("--base", default=DEMO, help="the page's address, to film a copy of it")
+    arguments.add_argument("--fps", type=int, default=FPS)
+    arguments.add_argument("--quality", type=int, help="instead of each film's own")
+    arguments.add_argument("--draft", action="store_true", help="a quick, larger file to look at")
+    arguments.add_argument("--keep", type=Path, help="also save the chosen frames in this folder")
+    arguments.add_argument(
+        "--again",
+        type=Path,
+        help="film nothing: write the films from the frames kept in this folder",
+    )
+    asked = arguments.parse_args()
+    costly = sum(FILMS[name].asks for name in asked.films)
+    if costly and not asked.ask and not asked.again:
+        sys.exit(f"These films type {costly} real questions, of the demo's 10 an hour. Add --ask.")
+    for name in asked.films:
+        film = FILMS[name]
+        if asked.again:
+            frames = [path.read_bytes() for path in sorted((asked.again / name).glob("*.jpg"))]
+        else:
+            frames = chosen(asyncio.run(filmed(film, asked.base.rstrip("/"))), asked.fps)
+        if asked.keep:
+            (asked.keep / name).mkdir(parents=True, exist_ok=True)
+            # A shorter take must not end with an older take's last frames.
+            for old in (asked.keep / name).glob("*.jpg"):
+                old.unlink()
+            for at, data in enumerate(frames):
+                (asked.keep / name / f"{at:04}.jpg").write_bytes(data)
+        out = written(frames, film, asked.fps, asked.quality or film.quality, draft=asked.draft)
+        seconds = len(frames) / asked.fps + film.still
+        print(
+            f"wrote {out.relative_to(ROOT)}: {seconds:.1f} s, {len(frames)} frames, "
+            f"{out.stat().st_size / 1e6:.1f} MB"
+        )
+
+
+if __name__ == "__main__":
+    main()

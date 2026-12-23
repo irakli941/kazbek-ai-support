@@ -27,12 +27,15 @@ from chatbot.services.live import (
     Spending,
     StoredLimits,
     fingerprint,
+    host_models,
     live_chat,
+    live_search,
     pack_vectors,
     unpack_vectors,
     until_the_next_day,
     unwanted,
 )
+from chatbot.services.settings import Settings
 
 SHOP = [
     Passage("ship#price", "en", "Delivery", "Price", "Delivery costs 8 GEL.", ("ship#price",)),
@@ -71,7 +74,7 @@ def costs(read: int, written: int, text: str = "8 GEL [1].") -> RunModel:
 
 
 def test_the_demo_stops_for_the_day_at_its_dollar_cap() -> None:
-    # Gemma 4 26B: 100,000 tokens read and 10,000 written cost about 1.3 cents.
+    # Inkling 2 Small: 100,000 tokens read and 10,000 written cost 4 cents.
     live = live_chat(
         SHOP, VECTORS, lambda _: [0.9, 0.1], costs(100_000, 10_000), Storage(), clock=lambda: 0
     )
@@ -80,7 +83,7 @@ def test_the_demo_stops_for_the_day_at_its_dollar_cap() -> None:
         if live.ask('{"question": "How much is delivery?"}', f"10.0.{visitor}.1", 0).status != 200:
             break
         answered += 1
-    assert 18 < answered < 28
+    assert answered == 8  # the cap is 30 cents, and the answer that passes it is still given
     stopped = live.ask('{"question": "How much is delivery?"}', "10.9.9.1", 0)
     assert (stopped.status, json.loads(stopped.body)["detail"]) == (429, "demo limit reached")
     assert int(stopped.headers["Retry-After"]) == 86_401
@@ -128,6 +131,21 @@ def test_georgian_in_latin_letters_finds_the_georgian_page() -> None:
     body = json.dumps({"question": "ra ghirs mitsodeba?"})
     told = json.loads(chat(says("8 ლარი [1].")).ask(body, "10.0.0.1", 0).body)
     assert (told["lang"], told["how"], told["passages"][0]["lang"]) == ("ka", "georgian", "ka")
+
+
+@pytest.mark.parametrize(
+    ("question", "asked", "first"),
+    [
+        ("Return in how many days?", [0.71, 0.70], "returns#window"),  # the words decide
+        ("What if they do not fit?", [0.1, 0.9], "returns#window"),  # only the meaning can
+    ],
+)
+def test_the_words_and_the_meaning_both_find_pages(
+    question: str, asked: list[float], first: str
+) -> None:
+    """The search gate didn't notice when the words were switched off."""
+    hits = live_search(SHOP, VECTORS, lambda _: asked)(question, "en")
+    assert hits[0].passage.id == first
 
 
 def test_the_model_itself_says_when_the_pages_dont() -> None:
@@ -235,6 +253,17 @@ def test_the_eleventh_question_waits_even_after_the_program_starts_again() -> No
     assert ask(chat(says("8 GEL [1]."), sql), now=HOUR + 1) == HTTPStatus.OK
 
 
+def test_the_owner_has_the_days_dollars_as_the_only_limit() -> None:
+    sql = Storage()
+    live = chat(says("8 GEL [1]."), sql)
+    body = '{"question": "How much is delivery?"}'
+    asked = [live.ask(body, "10.0.0.1", 0, owner=True).status for _ in range(PER_VISITOR_HOUR + 1)]
+    assert set(asked) == {HTTPStatus.OK}
+    assert sql("SELECT count(*) FROM asked")[0][0] == 0
+    live.spending.add(0, DOLLARS_A_DAY)
+    assert live.ask(body, "10.0.0.1", 0, owner=True).status == HTTPStatus.TOO_MANY_REQUESTS
+
+
 def test_a_failing_model_still_uses_up_the_visitors_questions() -> None:
     live = chat(_fails("busy"))
     statuses = [ask(live) for _ in range(PER_VISITOR_HOUR + 1)]
@@ -326,3 +355,10 @@ def test_a_georgian_light_has_the_georgian_title() -> None:
     chat(says("8 ლარი [1]."), sql).ask('{"question": "რა ღირს მიწოდება?"}', "10.0.0.1", 60)
     [light] = json.loads(chat(says("x"), sql).numbers(70))["lights"]
     assert (light["lang"], light["title"]) == ("ka", "მიწოდება")
+
+
+def test_the_live_models_think_as_little_as_when_they_were_measured() -> None:
+    for live in host_models(lambda _name, _body: {}):
+        measured = Settings().hosted(live.name)
+        assert (live.options, live.thinks) == (measured.options, measured.thinks)
+        assert live.price  # one without a price ends the demo's day at its first answer

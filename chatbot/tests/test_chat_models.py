@@ -21,9 +21,9 @@ def says(text: str | None, finish: str = "stop") -> object:
 
 
 def test_the_first_model_that_answers_wins() -> None:
-    models = [model("hosted", 429, {}), model("local", 200, says("8 GEL [1]"))]
+    models = [model("hosted", 429, {}), model("local", 200, says("$8 [1]"))]
     reply, failed = first_reply(models, "rules", "question")
-    assert (reply.model, reply.text, failed) == ("local", "8 GEL [1]", ["hosted: HTTP 429"])
+    assert (reply.model, reply.text, failed) == ("local", "$8 [1]", ["hosted: HTTP 429"])
 
 
 def test_when_all_fail_the_reasons_are_kept() -> None:
@@ -55,7 +55,7 @@ def test_the_key_and_the_models_own_options_are_sent() -> None:
 
     def respond(request: httpx.Request) -> httpx.Response:
         sent.append(request)
-        return httpx.Response(200, json=says("8 GEL [1]"))
+        return httpx.Response(200, json=says("$8 [1]"))
 
     options = {"chat_template_kwargs": {"enable_thinking": False}}
     transport = httpx.MockTransport(respond)
@@ -91,7 +91,7 @@ def test_a_timeout_the_host_reports_is_worth_waiting_for() -> None:
     assert slow.value.retry_after is not None
 
 
-@pytest.mark.parametrize("body", [says(""), says("  \n"), says("8 GEL", "content_filter")])
+@pytest.mark.parametrize("body", [says(""), says("  \n"), says("$8", "content_filter")])
 def test_an_empty_or_stopped_reply_is_a_failure(body: object) -> None:
     with pytest.raises(ModelError):
         model("m", 200, body).reply("rules", "question")

@@ -10,7 +10,7 @@ Under every answer, one line that opens. Inside: what was searched for, the pass
 | Shown | Where it comes from |
 |---|---|
 | Searched for | The text the found passages belong to. When it isn't what was typed, a line says why: Latin letters read as Georgian, or a second search in other words |
-| Each of the 5 passages | Its title, its text on a press, the reranker's score from 0 to 1, and its place in the keyword search and in the meaning search |
+| Each of the 5 passages | Its title, its text on a press, how near its meaning is to the question's, from 0 to 1, and its place in the keyword search and in the meaning search |
 | Cited | The same number the answer uses. The rest have none |
 | Model, time, tokens | From the model's own reply. The whole time is shown beside the model's part |
 | Cost | Tokens times the model's list price, for 1,000 answers like this one. Prices sit beside the models in the code and come from [platforms/](../platforms/README.md). When the [gateway](quality-gateway.md) had the reply from an earlier question, the panel says that instead |

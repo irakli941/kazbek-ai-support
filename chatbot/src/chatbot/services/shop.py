@@ -20,7 +20,7 @@ class _Product(BaseModel):
     sku: str
     category: str
     name: _InBothLanguages
-    price_gel: int
+    price_usd: int
     weight_g: int
     description: _InBothLanguages
 
@@ -32,8 +32,8 @@ _PRODUCT_PAGE = {"en": "Products", "ka": "პროდუქტები"}
 def _product_passage(product: _Product, lang: Lang) -> Passage:
     text = product.description.model_dump()[lang]
     facts = {
-        "en": f"Price: {product.price_gel} GEL. Weight: {product.weight_g} g.",
-        "ka": f"ფასი: {product.price_gel} ლარი. წონა: {product.weight_g} გ.",
+        "en": f"Price: ${product.price_usd}. Weight: {product.weight_g} g.",
+        "ka": f"ფასი: ${product.price_usd}. წონა: {product.weight_g} გ.",
     }
     return Passage(
         id=product.sku,

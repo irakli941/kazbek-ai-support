@@ -1,4 +1,4 @@
-"""The 40 chatbot answers a judge is checked against. The labels come from a second model."""
+"""The 40 chatbot answers a judge is checked against."""
 
 from pydantic import BaseModel
 
@@ -14,7 +14,6 @@ class Labeled(BaseModel):
     sources: list[str]
     backed: bool
     close_call: bool
-    labeler: str
 
 
 def load_labeled() -> list[Labeled]:

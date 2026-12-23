@@ -1,5 +1,5 @@
 #!/bin/sh
-# main only changes through a checked merge: a push that would create, move, overwrite or delete
+# main only changes through a pull request: a push that would create, move, overwrite or delete
 # it stops here. GitHub's free plan has no branch protection for a private repository, so this
 # hook stands in for it. Every Claude Code session and every `istack check` switches it on.
 #
@@ -12,8 +12,8 @@
 while IFS= read -r line || [ -n "$line" ]; do
   case "$line" in
     *" refs/heads/main "*)
-      echo "Refused: main only changes through a checked merge (CLAUDE.md)." >&2
-      echo "Push your own branch, open a PR, then gh pr merge <n> --merge (ADR 0015)" >&2
+      echo "Refused: main only changes through a pull request (CLAUDE.md)." >&2
+      echo "Push your own branch, open a PR, then: istack merge <n>" >&2
       # For the log only, and in the background: the push is refused whatever istack does.
       { command -v istack && istack record push "push to main"; } >/dev/null 2>&1 &
       exit 1

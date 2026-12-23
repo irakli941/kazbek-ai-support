@@ -1,0 +1,62 @@
+{
+ "split": "test",
+ "rows": [
+  {
+   "model": "deepseek-v4.1-flash-1214",
+   "date": "2026-12-22",
+   "chosen": true,
+   "langs": [
+    {
+     "lang": "en",
+     "solved": 44,
+     "plays": 45
+    },
+    {
+     "lang": "ka",
+     "solved": 44,
+     "plays": 45
+    }
+   ],
+   "seconds": 3.3589952339679088,
+   "dollars_per_1000": 1.7240718750000001
+  },
+  {
+   "model": "inkling-2-small",
+   "date": "2026-12-22",
+   "chosen": false,
+   "langs": [
+    {
+     "lang": "en",
+     "solved": 39,
+     "plays": 45
+    },
+    {
+     "lang": "ka",
+     "solved": 39,
+     "plays": 45
+    }
+   ],
+   "seconds": 6.805080275186683,
+   "dollars_per_1000": 2.5781750000000003
+  },
+  {
+   "model": "gemma-4-26b-a4b-it",
+   "date": "2026-12-22",
+   "chosen": false,
+   "langs": [
+    {
+     "lang": "en",
+     "solved": 40,
+     "plays": 45
+    },
+    {
+     "lang": "ka",
+     "solved": 31,
+     "plays": 45
+    }
+   ],
+   "seconds": 4.1932898978610025,
+   "dollars_per_1000": 0.3823796858275862
+  }
+ ]
+}

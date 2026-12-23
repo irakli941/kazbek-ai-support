@@ -17,14 +17,15 @@ The free place for the hosted demo's model, because Google's free tier leaves ou
 | Open models think aloud first unless told not to. Gemma 4 26B took 4.8 s and 5.5 neurons for one short answer, and 1.3 s and 0.65 neurons with `"chat_template_kwargs": {"enable_thinking": false}` | tried, 21 Dec 2026 |
 | The allowance is per account, so all three parts and every test run share it | same as the first row |
 | Workers Paid, $5 a month, keeps the 10,000 free neurons a day and charges $0.011 for each 1,000 beyond, with no cap of Cloudflare's own on AI use | same, read 22 Dec 2026 |
-| `@cf/deepseek-ai/deepseek-v4.1-flash-1214`: 27,273 / 109,091 neurons per million tokens. Paid plan only. Tool calls, no data kept, thinking set with `reasoning_effort` (`none`, `low`, `high`). Its licence is linked from the model's page and not yet read | [the model's page](https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/), 22 Dec 2026 |
+| `@cf/deepseek-ai/deepseek-v4.1-flash-1214`: 27,273 / 109,091 neurons per million tokens. Paid plan only. Tool calls, no data kept, thinking set with `reasoning_effort` (`none`, `low`, `high`). MIT licence | [the model's page](https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/), 22 Dec 2026 |
 | `@cf/zai-org/glm-5.3-flash` (13,636 / 45,455) and `@cf/google/gemma-3-12b-it` are on the pricing page and not among the catalogue's 54 models: "deprecated, removed, or not found". No Gemma 4 12B either | [the catalogue](https://developers.cloudflare.com/workers-ai/models/), 22 Dec 2026 |
-| `@cf/openai/gpt-oss-20b`: $0.20 / $0.30 a million tokens. `@cf/qwen/qwen3.8-27b`: $0.45 / $3.20, and its least thinking is `low` | their model pages, 22 Dec 2026 |
+| `@cf/openai/gpt-oss-20b`: $0.20 / $0.30 a million tokens. `@cf/qwen/qwen3.8-27b`: $0.45 / $3.20. Its page's least thinking is `low`, but `chat_template_kwargs: {enable_thinking: false}` turns it off: 10 tokens and about 1 second for a one-line answer, against 90 tokens and about 4 seconds on `low` | its model page, and tried, 22 Dec 2026 |
+| `@cf/thinkingmachines/inkling-2-small`: $0.30 / $1.00 a million tokens, paid plan only, no data kept, Apache 2.0. `reasoning_effort` goes from `none` to `max` on its page, but `none`, `minimal` and `enable_thinking: false` all gave the same hidden thinking, billed as output: about 230 tokens an answer | [its page](https://developers.cloudflare.com/workers-ai/models/inkling-2-small/), and tried, 22 Dec 2026 |
 | A used-up day answers with the words "used up your daily free allocation". The status code wasn't noted, so our runners go by the words | seen 22 Dec 2026 |
 
 ## Rules that bind us
 - Cloudflare doesn't train on what is sent and, for plain calls, doesn't keep it ([data usage](https://developers.cloudflare.com/workers-ai/platform/data-usage/)). Better for a public demo than Gemini's free tier.
-- No limit on where visitors come from was found on those pages. Each open model has its own licence. The demo runs Gemma 4 26B, which beat GLM 4.7 Flash ([decisions.md](../decisions.md)); Llama 4 is left out until its licence is checked for the EU.
+- No limit on where visitors come from was found on those pages. Each open model has its own licence. The demo's chat runs Inkling 2 Small (Apache 2.0) and its order agent DeepSeek V4.1 Flash (MIT), picked by a comparison of seven ([decisions.md](../decisions.md)); Llama 4 is left out until its licence is checked for the EU.
 - Some models on the list need a paid plan. Don't pick one of those.
 
 ## When it is over its limit

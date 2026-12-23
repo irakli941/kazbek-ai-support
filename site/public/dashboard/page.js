@@ -1,4 +1,8 @@
+import { letArrive } from "./arrive.js";
 import { drawSky, lightAlone, make } from "./draw.js";
+import { Field, SLOW } from "./field.js";
+import { carryLamp } from "./pointer.js";
+import { walkDown } from "./route.js";
 import { words } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -11,18 +15,25 @@ const SHOWN_FALLBACKS = 6;
 const SHOWN = ["en", "ka"];
 // The copy on the demo site (quality.web.export): saved runs only, no traffic and nothing to ask.
 const PUBLIC = "public" in document.documentElement.dataset;
+const TITLE = PUBLIC ? "h1" : "h2";
 
+// The mountain page keeps the visitor's language under this name, so a choice made on either counts on both.
+const LANGUAGE = PUBLIC ? "kazbek-lang" : "lang";
 // A link with ?lang= opens in that language. Without it the last choice counts, then the browser.
+// On a reload or on the way back the last choice comes first: it may be newer than the link.
+const isNew = (performance.getEntriesByType("navigation")[0]?.type ?? "navigate") === "navigate";
 const asked = new URLSearchParams(location.search).get("lang");
-let lang = SHOWN.includes(asked) ? asked : (saved("lang") ?? (navigator.language.startsWith("ka") ? "ka" : "en"));
+let lang = (isNew ? [asked, saved(LANGUAGE)] : [saved(LANGUAGE), asked]).find((one) => SHOWN.includes(one)) ?? (navigator.language.startsWith("ka") ? "ka" : "en");
 let days = 7;
 let shownDays = days; // stays with the numbers on the page when new ones can't be fetched
-let group = "all";
 let traffic = null;
 let measured = null;
 let readAt = null;
 let picked = null; // the conversation being looked at, by its time. None: the newest.
 let drawn = "";
+let field = null;
+let lit = ""; // what the lights show now
+let isRead = false; // the saved runs were asked for, whether or not they came
 let known = null; // the conversations drawn at the last look, by their time. None: nothing was drawn yet.
 
 const text = () => words[lang];
@@ -35,6 +46,13 @@ function saved(name) {
     return null;
   }
 }
+function save(name, value) {
+  try {
+    localStorage.setItem(name, value);
+  } catch {}
+}
+// Also when it came from the address, so the mountain opens in the language this page was read in.
+if (PUBLIC) save(LANGUAGE, lang);
 
 function money(dollars) {
   if (!dollars) return "$0";
@@ -88,27 +106,7 @@ function stateOf(chat) {
 
 const number = (figure, label) => make("p", {}, make("b", {}, figure), make("span", {}, label));
 
-// Our pick among the measured models: the most right answers for the money.
-const bestOf = (run) => run.rows.filter((row) => row.lang === "all")
-  .reduce((a, b) => (b.right.hits / b.dollars_per_1000 > a.right.hits / a.dollars_per_1000 ? b : a));
-
-// The public copy has no traffic, so its first screen is the saved runs in three numbers.
-function savedNumbers() {
-  const { models, judges, attacks } = measured ?? {};
-  const best = models && bestOf(models);
-  const judge = judges && (judges.rows.find((row) => row.chosen) ?? judges.rows[0]);
-  const tried = attacks?.rows.filter((row) => row.ended !== "not tried") ?? [];
-  const stopped = tried.filter((row) => row.ended === "stopped").length;
-  return [
-    best ? number(`${best.right.hits} / ${best.right.of}`, text().publicRight(best.model, models.split === "dev")) : null,
-    tried.length ? number(`${stopped} / ${tried.length}`, text().publicStopped) : null,
-    judge ? number(`${judge.agreement.hits} / ${judge.agreement.of}`, text().publicJudge) : null,
-    make("p", { className: "say" }, text().publicTop, models?.split === "dev" ? ` ${text().publicPractice}` : ""),
-  ];
-}
-
 function numbers() {
-  if (PUBLIC) return savedNumbers();
   if (!traffic) return [make("p", { className: "say" }, readAt === false ? text().offline : text().loading)];
   if (!traffic.conversation_count) return [make("p", { className: "say" }, text().empty(text().inPeriod[days]))];
   return [
@@ -121,8 +119,7 @@ function numbers() {
 function drawTop() {
   const chats = traffic?.conversations ?? [];
   $("numbers").replaceChildren(...numbers());
-  if (PUBLIC) $("periods").hidden = true;
-  else $("periods").replaceWith(Object.assign(choices(text().periodName, DAYS.map((n) => [n, text().periods[n]]), days, chooseDays), { id: "periods" }));
+  $("periods").replaceWith(Object.assign(choices(text().periodName, DAYS.map((n) => [n, text().periods[n]]), days, chooseDays), { id: "periods" }));
   $("sky").classList.toggle("bare", !chats.length);
   const states = ["good", "bad", "none"].filter((state) => chats.some((chat) => stateOf(chat) === state));
   $("key").replaceChildren(...(chats.length ? [
@@ -179,60 +176,77 @@ function factsOf(chat) {
   ];
 }
 
-// The models, all on the same questions.
+// The models: every practice answer as a light, and the numbers behind them.
 
-// Our pick is drawn in snow and the others in rock, so no model needs a colour of its own.
-function bars(title, hint, rows, { most, pick }) {
-  return make("div", { className: "chart" },
-    make("h3", {}, title),
-    hint ? make("p", { className: "small" }, hint) : null,
-    make("ul", { className: "bars" }, rows.map((row) => make("li", { className: row.model === pick ? "pick" : "" },
-      make("span", { className: "name" }, row.model),
-      make("span", { className: "value" }, row.shown),
-      make("span", { className: "bar", css: { "--share": row.value / most, "--slow": (row.slow ?? 0) / most, "--low": row.low ?? 0, "--high": row.high ?? 0 } },
-        row.high ? make("i", { title: text().from(percent(row.low), percent(row.high)) }) : null)))));
+const rowsFor = (run, lang_) => run.rows.filter((row) => row.lang === lang_);
+const modelsOf = (run) => rowsFor(run, "all").sort((a, b) => b.right.hits - a.right.hits || a.dollars_per_1000 - b.dollars_per_1000);
+const rowOf = (run, model, lang_) => run.rows.find((row) => row.model === model && row.lang === lang_);
+const score = ({ right }) => `${right.hits} / ${right.of}`;
+const seenAs = (run) => run?.rows.find((row) => row.chosen)?.model;
+
+function drawField() {
+  const { practice, answers, models, agent } = measured ?? {};
+  const room = $("field");
+  $("models").hidden = !(PUBLIC || measured);
+  if (!(practice && answers)) {
+    room.replaceChildren(...(isRead ? [make(TITLE, {}, text().nav.models), make("p", { className: "lead" }, text().notMeasured)] : []));
+    return;
+  }
+  // The same runs in the same language: whoever is reading an answer isn't interrupted.
+  const now = JSON.stringify([lang, practice, answers, seenAs(models), seenAs(agent)]);
+  if (now === lit && field?.element.isConnected) return;
+  lit = now;
+  const names = text().field.roles;
+  field ??= new Field({ title: TITLE, seconds, money });
+  if (!field.element.isConnected) room.replaceChildren(field.element);
+  field.update({ practice, answers }, { ...text().field, seconds: text().seconds, short: text().langNames, roles: { [seenAs(agent)]: names.agent, [seenAs(models)]: names.chat } });
 }
 
-function drawModels() {
-  const run = measured?.models;
-  if (!run) return section("models", text().nav.models, text().notMeasured);
-  const rowsFor = (lang_) => run.rows.filter((row) => row.lang === lang_);
-  const rightOf = (row) => ({ model: row.model, value: row.right.hits / row.right.of, shown: `${row.right.hits} / ${row.right.of}`, low: row.right.low, high: row.right.high });
-  const everything = rowsFor("all");
-  const best = bestOf(run);
-  const charts = make("div", { className: "three" });
-  const pickGroup = (value) => {
-    group = value;
-    for (const button of switcher.children) button.ariaPressed = String(button.dataset.value === group);
-    fill();
-  };
-  const fill = () => {
-    const rows = [...rowsFor(group)].sort((a, b) => b.right.hits - a.right.hits);
-    const dearest = Math.max(...run.rows.map((row) => row.dollars_per_1000));
-    const slowest = Math.max(...run.rows.map((row) => row.p95));
-    charts.replaceChildren(
-      bars(text().right, text().higher, rows.map(rightOf), { most: 1, pick: best.model }),
-      bars(text().typical, text().slower, rows.map((row) => ({ model: row.model, value: row.p50, slow: row.p95, shown: make("span", {}, seconds(row.p50), make("small", {}, ` / ${seconds(row.p95)}`)) })), { most: slowest, pick: best.model }),
-      bars(text().price, text().listPrice, rows.map((row) => ({ model: row.model, value: row.dollars_per_1000, shown: money(row.dollars_per_1000) })), { most: dearest, pick: best.model }));
-  };
-  const switcher = choices(text().groupName, Object.entries(text().groups), group, pickGroup);
-  fill();
+function drawTested() {
+  const run = measured?.practice;
+  if (!run) return null;
+  const names = text().fieldColumns;
+  const rows = modelsOf(run).map((row) => ({ cells: [row.model, score(row), ...LANGS.map((name) => score(rowOf(run, row.model, name))), seconds(row.p50), seconds(row.p95), money(row.dollars_per_1000)] }));
+  return make("div", { className: "wide tested" },
+    make("p", {}, text().testedHow(rows.length, rowsFor(run, "all")[0].questions, day(run.date))),
+    behind(table([text().model, names.right, ...LANGS.map((name) => names[name]), names.p50, names.p95, names.price], rows, "plain")));
+}
 
-  const steps = LANGS.map((name) => text().steps[name]);
-  const order = everything.map((row) => row.model);
-  const inOrder = (rows) => [...rows].sort((a, b) => order.indexOf(a.model) - order.indexOf(b.model));
-  return section("models",
-    text().modelsTitle(best.model, best.right.hits, best.right.of, money(best.dollars_per_1000)),
-    text().modelsLead(day(run.date)),
-    run.split === "dev" ? make("p", { className: "small" }, text().practiceNote) : null,
-    switcher, charts,
-    make("div", { className: "each" },
-      make("div", { className: "about" },
-        make("h3", {}, text().slope),
-        make("p", {}, text().slopeLead),
-        make("p", { className: "small" }, text().few(run.rows.find((row) => row.lang === "ka").questions))),
-      make("div", { className: "three" }, LANGS.map((name) => bars(text().steps[name], "", inOrder(rowsFor(name)).map(rightOf), { most: 1, pick: best.model })))),
-    behind(table([text().model, ...steps], order.map((model) => ({ cells: [model, ...LANGS.map((name) => rightOf(rowsFor(name).find((row) => row.model === model)).shown)] })), "plain")));
+// The final: other questions than the lights', so it is told apart from them.
+
+// A bar to a language: what was right, then a tick for each wrong answer, hanging lower.
+const strip = (parts) => make("span", { className: "strip" }, parts.map(([name, hits, of]) => make("span", { css: { "--of": of, "--hits": hits } },
+  make("i", {}), make("small", {}, text().langNames[name], " ", make("b", {}, `${hits} / ${of}`)))));
+
+function job(title, note, columns, rows) {
+  return make("div", { className: "job" },
+    make("div", { className: "about" }, make("h3", {}, title), make("p", { className: "small" }, note)),
+    table(columns, rows.map(({ model, chosen, parts, time, price }) => {
+      const [hits, of] = [1, 2].map((index) => parts.reduce((sum, part) => sum + part[index], 0));
+      return { className: chosen ? "winner" : "", cells: [model, make("span", { className: "count" }, make("span", {}, make("b", {}, String(hits)), ` / ${of}`), strip(parts)), time, price] };
+    }), "final"));
+}
+
+// The winner may be over the limit on the lights' smaller set of times. Then the page says so itself.
+function slowOnce({ model, p95 }) {
+  const before = measured.practice && rowOf(measured.practice, model, "all")?.p95;
+  return before > SLOW ? text().finalSlow(model, seconds(before), seconds(p95)) : "";
+}
+
+function drawFinal() {
+  const { models, agent } = measured ?? {};
+  if (!models) return null;
+  const names = text().finalColumns;
+  const chat = modelsOf(models);
+  const solved = (row) => row.langs.reduce((sum, one) => sum + one.solved, 0);
+  const orders = [...(agent?.rows ?? [])].sort((a, b) => solved(b) - solved(a));
+  const range = ({ right }) => [score({ right }), make("small", {}, text().from(percent(right.low), percent(right.high)))];
+  return section("final", agent ? text().finalTitle(seenAs(models) === seenAs(agent)) : text().nav.final, text().finalLead(chat.length),
+    job(text().finalChat(chat[0].questions), [text().finalChatNote, slowOnce(chat[0])].filter(Boolean).join(" "), [names.model, names.right, names.time, names.questions],
+      chat.map((row) => ({ ...row, parts: LANGS.map((name) => { const { right } = rowOf(models, row.model, name); return [name, right.hits, right.of]; }), time: seconds(row.p50), price: money(row.dollars_per_1000) }))),
+    orders.length ? job(text().finalAgent(orders[0].langs.reduce((sum, one) => sum + one.plays, 0)), text().finalAgentNote, [names.model, names.solved, names.average, names.messages],
+      orders.map((row) => ({ ...row, parts: row.langs.map((one) => [one.lang, one.solved, one.plays]), time: seconds(row.seconds), price: money(row.dollars_per_1000) }))) : null,
+    behind(table([text().model, ...LANGS.map((name) => text().langNames[name])], chat.map(({ model }) => ({ cells: [model, ...LANGS.map((name) => range(rowOf(models, model, name)))] })), "plain ranges")));
 }
 
 // What requests take, the cache and the fallbacks.
@@ -288,29 +302,27 @@ function drawFallbacks() {
 
 // The judge.
 
+// One dot to a changed answer: caught ones first, then a ring for each that got past.
+const dots = ({ hits, of }) => make("span", { className: "dots", aria: { hidden: "true" } },
+  Array.from({ length: of }, (_, index) => make("i", { className: index < hits ? "" : "missed", css: { "--i": index } })));
+
 function drawJudge() {
-  const run = measured?.judges;
+  const run = measured?.judge;
   if (!run) return section("judge", text().nav.judge, text().notMeasured);
   const names = text().judgeColumns;
-  const sorted = [...run.rows].sort((a, b) => b.kappa - a.kappa);
-  const chosen = sorted.find((row) => row.chosen) ?? sorted[0];
-  const place = (kappa) => Math.max(0, Math.min(1, kappa));
-  const rows = sorted.map((row) => ({ className: row === chosen ? "chosen" : "", cells: [
-    [make("span", { className: "name" }, row.judge.split(" and ").join(text().and)), row === chosen ? make("b", { className: "ours" }, text().ours) : null, make("span", { className: "small" }, text().prompts[row.prompt] ?? row.prompt)],
-    make("span", { className: "kappa" },
-      make("i", { css: { "--at": place(row.kappa), "--low": place(row.kappa_low), "--high": place(row.kappa_high) }, title: text().from(row.kappa_low.toFixed(2), row.kappa_high.toFixed(2)) }),
-      make("b", {}, row.kappa.toFixed(2))),
-    `${row.agreement.hits} / ${row.agreement.of}`,
-    `${row.missed.hits} / ${row.missed.of}`,
-    `${row.false_alarms.hits} / ${row.false_alarms.of}`,
-    row.kappa_without_close_calls.toFixed(2),
-    money(row.dollars_per_1000),
-  ] }));
-  const now = traffic?.judged || traffic?.not_judged ? ` ${text().judgeNow(count(traffic.judged), traffic.not_judged)}` : "";
-  return section("judge", text().judgeTitle(chosen.agreement.hits, chosen.agreement.of),
-    text().judgeLead(run.labeler, day(run.date)),
-    table([names.judge, names.kappa, names.same, names.missed, names.alarms, names.clear, names.price], rows, "judges"),
-    make("p", { className: "small note" }, text().kappaHelp, " ", text().judgeNote, now));
+  const { changed, mistakes, false_alarms: alarms } = run;
+  const weakest = run.rows.at(-1);
+  const share = ({ hits, of }) => text().hitsOf(count(hits), count(of));
+  const rows = run.rows.map((row) => ({ cells: [text().judgeKinds[row.kind] ?? row.kind, dots(row), make("b", {}, share(row))] }));
+  rows.push({ className: "all", cells: [text().judgeAll, "", make("b", {}, share(changed))] });
+  const now = traffic?.judged || traffic?.not_judged ? make("p", { className: "small note" }, text().judgeNow(count(traffic.judged), traffic.not_judged)) : null;
+  return section("judge", text().judgeTitle(weakest.kind, changed.hits, changed.of),
+    text().judgeLead(day(run.date), changed, weakest),
+    table([names.kind, names.each, names.caught], rows, "caught"),
+    make("div", { className: "two" },
+      make("div", {}, make("h3", {}, text().judgeAlarms(count(alarms.hits), count(alarms.of))), make("p", {}, text().judgeAlarmsNote(percent(alarms.hits / alarms.of)))),
+      make("div", {}, make("h3", {}, text().judgeReal(mistakes.hits, mistakes.of)), make("p", {}, text().judgeRealNote(percent(mistakes.low), percent(mistakes.high))))),
+    now);
 }
 
 // The attacks.
@@ -361,11 +373,12 @@ function drawAttacks() {
 // Putting it together.
 
 function drawSections() {
-  const focused = document.activeElement?.closest("section")?.id;
+  const focused = document.activeElement?.closest("#sections section")?.id;
   const opened = [...document.querySelectorAll("#sections details")].map((one) => one.open);
-  $("sections").replaceChildren(...[drawModels(), PUBLIC ? null : drawRoutes(), drawJudge(), drawAttacks()].filter(Boolean));
+  $("sections").replaceChildren(...[drawTested(), drawFinal(), PUBLIC ? null : drawRoutes(), drawJudge(), drawAttacks()].filter(Boolean));
   document.querySelectorAll("#sections details").forEach((one, index) => { one.open = opened[index] ?? false; });
   if (focused) $(focused).focus({ preventScroll: true });
+  letArrive($("sections"));
 }
 
 function draw() {
@@ -378,8 +391,13 @@ function draw() {
   }
   const places = Object.entries(text().nav).filter(([id]) => !PUBLIC || id !== "routes");
   $("nav").replaceChildren(...places.map(([id, name]) => make("a", { href: `#${id}` }, name)));
-  $("foot").textContent = text().foot;
-  drawTop();
+  $("places").ariaLabel = text().placesName;
+  $("places").firstElementChild.textContent = text().places.mountain;
+  $("places").lastElementChild.firstChild.textContent = text().places.results;
+  $("up").textContent = text().backUp;
+  $("foot").textContent = PUBLIC ? text().publicFoot : text().foot;
+  if (!PUBLIC) drawTop();
+  drawField();
   drawSections();
 }
 
@@ -396,6 +414,7 @@ async function refresh() {
     try {
       measured = await get("measured.json");
     } catch {}
+    isRead = true;
     draw();
     return;
   }
@@ -404,6 +423,7 @@ async function refresh() {
     const [newTraffic, newMeasured] = await Promise.all([get(`api/traffic?days=${days}`), get("api/measured")]);
     if (asked !== days) return;
     [traffic, measured, readAt, shownDays] = [newTraffic, newMeasured, Date.now(), days];
+    isRead = true;
     $("stale").hidden = true;
   } catch {
     if (asked !== days) return;
@@ -442,21 +462,58 @@ $("languages").addEventListener("click", (event) => {
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
   lang = link.dataset.lang;
-  try {
-    localStorage.setItem("lang", lang);
-  } catch {}
+  save(LANGUAGE, lang);
   history.replaceState(null, "", link.href);
   draw();
 });
 
 // The sky is drawn for the room it has, so it is drawn again when that changes. A phone's address
 // bar changes the window's height and not the sky's, so it starts nothing.
-new ResizeObserver(() => {
-  const drawn = $("plot").querySelector("svg")?.viewBox.baseVal;
-  if (drawn && (drawn.width !== $("plot").clientWidth || drawn.height !== $("plot").clientHeight)) drawTop();
-}).observe($("plot"));
-if (PUBLIC) document.querySelector(".home").href = "../"; // back to the mountain
-if (!PUBLIC) setInterval(() => document.hidden || refresh(), REFRESH);
+if (!PUBLIC) {
+  new ResizeObserver(() => {
+    const drawn = $("plot").querySelector("svg")?.viewBox.baseVal;
+    if (drawn && (drawn.width !== $("plot").clientWidth || drawn.height !== $("plot").clientHeight)) drawTop();
+  }).observe($("plot"));
+  setInterval(() => document.hidden || refresh(), REFRESH);
+}
+
+// The demo site has two pages: the mountain and this one. Whoever came from the mountain goes back
+// to the page they left, as they left it, and it isn't loaded again.
+const MOUNTAIN = new URL("../", location.href);
+function toMountain(event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const { navigation } = window;
+  const here = navigation?.currentEntry?.index ?? -1;
+  const far = (one) => Math.abs(one.index - here);
+  const isMountain = ({ url }) => url && new URL(url).pathname === MOUNTAIN.pathname;
+  const [left] = (navigation?.entries() ?? []).filter(isMountain).sort((a, b) => far(a) - far(b));
+  if (!left) return;
+  event.preventDefault();
+  navigation.traverseTo(left.key);
+}
+if (PUBLIC) {
+  for (const link of [document.querySelector(".home"), $("places").firstElementChild, $("up")]) {
+    link.href = MOUNTAIN.href;
+    link.addEventListener("click", toMountain);
+  }
+  $("up").hidden = false;
+  addEventListener("pageshow", (event) => {
+    const now = saved(LANGUAGE);
+    if (event.persisted && now !== lang && SHOWN.includes(now)) {
+      lang = now;
+      draw();
+    }
+  });
+  // On a phone the way back comes down when the reader turns back up the page.
+  let before = 0;
+  addEventListener("scroll", () => {
+    if (Math.abs(scrollY - before) < 6) return;
+    document.body.classList.toggle("up", scrollY < before && scrollY > innerHeight / 2);
+    before = scrollY;
+  }, { passive: true });
+}
+carryLamp();
+walkDown($("sections"));
 document.addEventListener("visibilitychange", () => document.hidden || refresh());
 
 draw();

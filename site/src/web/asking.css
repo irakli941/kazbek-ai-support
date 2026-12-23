@@ -1,6 +1,5 @@
 /* Asking on the mountain: the words at the foot, the stops on their poles, and the card.
    Colours and controls come from the brand. */
-@import "../../../store/brand/brand.css";
 @import "./field.css";
 @import "./signs.css";
 @import "./stop.css";
@@ -30,16 +29,6 @@
   margin: 0;
   overflow: hidden;
   clip-path: inset(50%);
-}
-
-.links {
-  position: fixed;
-  top: calc(var(--edge) - 6px);
-  right: var(--edge);
-  display: flex;
-  align-items: baseline;
-  gap: 24px;
-  font-size: 13.5px;
 }
 
 .bar {
@@ -223,24 +212,6 @@
     max-width: none;
     font-size: 10px;
     text-align: left;
-  }
-
-  /* No room beside the logo and the languages: it stands under the logo, and leaves while a card
-     is open, when the view climbs and the summit's name comes up here. */
-  .links .link {
-    position: fixed;
-    top: calc(var(--edge) + 22px);
-    left: var(--edge);
-    padding-block: 12px;
-  }
-
-  .has-card .links .link {
-    display: none;
-  }
-
-  /* The moon may pass behind it. */
-  .links .choices {
-    background: rgb(13 14 15 / 0.6);
   }
 
   .card {

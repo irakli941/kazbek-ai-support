@@ -16,4 +16,4 @@ We can't take back gas canisters, gift cards, socks and underwear once opened, i
 Open My orders in your account, choose the item and press Return. Then bring it to any of our shops, or book a courier. If you checked out as a guest, write to us with your order number.
 
 ## What it costs {#cost}
-Returning an item in a shop is free. A courier pickup costs 8 GEL, which we take off the refund. If the item is faulty or we sent the wrong one, the pickup is free.
+Returning an item in a shop is free. A courier pickup costs $3, which we take off the refund. If the item is faulty or we sent the wrong one, the pickup is free.

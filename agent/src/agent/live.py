@@ -8,9 +8,9 @@ import re
 import secrets
 import shutil
 from collections import Counter
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta, timezone
 from hashlib import blake2b
 from http import HTTPStatus
 from pathlib import Path
@@ -22,15 +22,21 @@ from agent.evals.playing import in_memory
 from agent.services.database import Database
 from agent.services.files import load_shop
 from agent.services.host import DOLLARS_A_DAY, RunModel, host_models, until_tomorrow
+from agent.services.loop import MADE_UP
 from agent.services.runner import Agent
 from agent.services.visits import Visits
 from agent.web.app import create_app
 
 PER_VISITOR_HOUR = 6  # messages, confirmations and "try again" together
 NEW_VISITS_A_DAY = 100
+OWNER_VISITS_A_DAY = 1_000  # each one is a stored copy of the shop, and costs no dollars
 NEW_VISITS_AN_HOUR = 5  # for one visitor: a reload starts a new visit
 _HOUR, _DAY = 3_600, 86_400
 _ASKS_THE_MODEL = re.compile(r"/api/chats/[\w-]+/(messages|confirm|again)")
+
+_TBILISI = timezone(timedelta(hours=4))
+_DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+_WITH_DATES = ("orders.json", "codes.json")
 
 type Sql = Callable[..., Sequence[Sequence[object]]]
 
@@ -63,7 +69,7 @@ def visit_page(store: Path, folder: Path, run: RunModel) -> ASGIApp:
     return without_start_and_stop
 
 
-_STOPPED = ("repeated call refused", "limit reached")
+_STOPPED = ("repeated call refused", "limit reached", "reply held back")
 
 
 def happened(database: Database, after: int) -> tuple[int, Counter[str]]:
@@ -80,6 +86,8 @@ def happened(database: Database, after: int) -> tuple[int, Counter[str]]:
             counts["answered"] += 1
         elif what == "refund paid":
             counts["refunds"] += 1
+        elif what == "limit reached" and json.loads(detail).get("limit") == MADE_UP:
+            continue  # the replies held back before it are counted already
         elif what in _STOPPED or (what.startswith("used ") and _refused(json.loads(detail))):
             counts["stopped"] += 1
     return (lines[-1][0] if lines else after), counts
@@ -114,18 +122,26 @@ class Gate:
         sql("INSERT OR IGNORE INTO secret VALUES (1, ?)", secrets.token_hex(16))
         self._key = bytes.fromhex(str(sql("SELECT key FROM secret")[0][0]))
 
-    def take(self, method: str, path: str, address: str, now: float) -> Refused | None:
-        """Counts what makes the models work, before any of it starts; lets the rest through."""
+    def take(
+        self, method: str, path: str, address: str, now: float, *, owner: bool = False
+    ) -> Refused | None:
+        """Counts what makes the models work, before any of it starts; lets the rest through. The
+        owner has no hourly limit, and takes nothing from what visitors have."""
         if method != "POST":
             return None
         path = unquote(path)  # the page behind reads the path decoded, and so must the count
+        if path != "/api/visits" and not _ASKS_THE_MODEL.fullmatch(path):
+            return None
+        if self.spent(now) >= DOLLARS_A_DAY:
+            return _limit(until_tomorrow(now))
+        if owner:
+            starts = path == "/api/visits"
+            return self._take("visit", "owner", OWNER_VISITS_A_DAY, _DAY, now) if starts else None
         if path == "/api/visits":
             return self._take("visit", self._who(address), NEW_VISITS_AN_HOUR, _HOUR, now) or (
                 self._take("visit", "", NEW_VISITS_A_DAY, _DAY, now)
             )
-        if _ASKS_THE_MODEL.fullmatch(path):
-            return self._take("message", self._who(address), PER_VISITOR_HOUR, _HOUR, now)
-        return None
+        return self._take("message", self._who(address), PER_VISITOR_HOUR, _HOUR, now)
 
     def spend(self, now: float, dollars: float) -> None:
         self.sql("DELETE FROM spent WHERE day < ?", _day(now - _DAY))
@@ -162,8 +178,6 @@ class Gate:
         return float(str(rows[0][0])) if rows else 0.0
 
     def _take(self, what: str, who: str, most: int, window: int, now: float) -> Refused | None:
-        if self.spent(now) >= DOLLARS_A_DAY:
-            return _limit(until_tomorrow(now))
         self.sql("DELETE FROM taken WHERE at <= ?", now - _DAY)
         rows = self.sql(
             "SELECT at FROM taken WHERE what = ? AND who = ? AND at > ? ORDER BY at",
@@ -209,6 +223,28 @@ def shop_files(store: Path) -> dict[str, str]:
     for page in sorted((store / "docs").glob("*/*.md")):
         files[page.relative_to(store).as_posix()] = page.read_text()
     return files
+
+
+def open_shop(files: Mapping[str, str], folder: Path, now: float) -> Path:
+    """Writes the shop's files as they are on this day in Tbilisi, and says where. The files are
+    written for one fixed day; here every order and promo code moves along with the calendar, so an
+    order made today is still made today next year. Each day has its own folder, because a visit
+    that began before midnight goes on reading the one it began with."""
+    today = datetime.fromtimestamp(now, _TBILISI).date()
+    store = folder / today.isoformat()
+    if (store / "brand").exists():  # made last, so everything else is there
+        return store
+    later = today - date.fromisoformat(json.loads(files["orders.json"])["today"])
+
+    def move(found: re.Match[str]) -> str:
+        return (date.fromisoformat(found.group()) + later).isoformat()
+
+    for name, text in files.items():
+        path = store / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_DATE.sub(move, text) if name in _WITH_DATES else text)
+    (store / "brand").mkdir()  # the page needs the folder, and the site has the pictures
+    return store
 
 
 def pack(to: Path = _HERE.parents[1] / "live" / "src") -> None:

@@ -14,11 +14,11 @@ Numbers that say how good the chatbot is, and a check that stops a change that m
 | Fact match | The answer has the expected number or word | no |
 | Right refusals, wrong refusals | "I don't know" where it should, and where it shouldn't | no |
 | Citation precision | Cited sections that are right ones | no |
-| Groundedness | Claims in the answer that the cited text supports | yes, a judge not yet checked. Part 3 checks it against a second model's labels |
+| Groundedness | Claims in the answer that the cited text supports | yes, a judge not yet checked. Part 3 checks it against 40 labels |
 
 Every run is saved with its date, models and settings in `chatbot/evals/results/`. The README's table is made from those files.
 
-**The gate.** `istack check` runs the dev questions through search on every change, without calling a language model. It fails when hit rate or MRR falls more than 0.03 below the numbers in `chatbot/evals/baseline.json`, less than one question of the 24 in each group, so a single lost one is seen. The baseline changes only on purpose, in its own change with a line in [decisions.md](../decisions.md). The full set, with the models and the judge, runs before each README update.
+**The gate.** `istack check` runs the dev questions through the live chat's search on every change. The vectors of the pages and the questions are saved in the repo, so it calls no model, needs no key and takes a second. A new question, or a change in how Latin letters are read, needs its vectors made once: `gate --vectors`. It fails when hit rate or MRR falls more than 0.03 below the numbers in `chatbot/evals/baseline.json`, less than one question of the 24 in each group, so a single lost one is seen. The baseline changes only on purpose, in its own change with a line in [decisions.md](../decisions.md). The full set, with the models and the judge, runs before each README update.
 
 **Which models.** Gemini, and at least two free ones that allow visitors from the EEA, the UK and Switzerland ([cloudflare-workers-ai.md](../platforms/cloudflare-workers-ai.md)). The best of those runs the public demo.
 

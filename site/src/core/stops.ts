@@ -50,7 +50,7 @@ export const STOPS: Readonly<Record<StopId, Stop>> = {
     name: { en: "Alpine", ka: "ალპური" },
     place: { en: "Bethlemi hut, 3,650 m", ka: "ბეთლემის ქოხი, 3650 მ" },
     questions: [
-      shop("What sleeping bag do I need at Bethlemi hut?", "რა საძილე ტომარა მჭირდება ბეთლემის ქოხში?"),
+      shop("What do I need for a cold night at Bethlemi hut?", "რა მჭირდება ცივი ღამისთვის ბეთლემის ქოხში?"),
       shop("Do I need crampons on the way to Bethlemi hut?", "მჭირდება კრამპონები ბეთლემის ქოხამდე გზაზე?"),
       REFUND,
     ],

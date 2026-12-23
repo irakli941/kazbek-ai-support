@@ -77,6 +77,8 @@ A light is one conversation, on the mountain and in the dashboard. Every light i
 | An empty snow-white ring | Nothing to check, such as an honest "I don't know" |
 | An ember heart inside a snow-white ring | Look here: a question that waits to be pressed, no model answered, or the check found the answer not backed |
 
+The test results have lights of another kind, one for each answer of a model: a snow dot is right, an ember ring is wrong, and they stand on two sides of a line.
+
 The chosen light grows by half and gets a hairline to its label. It gets no ring of its own, so a ring always means state. A light arrives with one pulse of 0.9 s, then stays still.
 
 ## Icons
@@ -115,6 +117,8 @@ Things move when the data changes or when you act. Nothing moves to decorate.
 - First light on the demo site takes 9 seconds: the snow goes from grey to white. Then the mountain drifts, one turn in 260 seconds.
 - A panel opens from the thing you pressed, in 0.22 s, and closes in 0.16 s. The curve is `--out`.
 - A number never counts up for show. It changes when the data does.
+- Where there is a mouse, the test results have a lamp: the map and the snow come up around the pointer. It lights what is there and adds nothing.
+- Between the demo site's two pages the logo, the page switch and the languages stay in place.
 - Asked for less motion, everything rests and nothing stays hidden.
 
 ## Charts
@@ -144,7 +148,7 @@ For the chatbot's page and the order agent's page. Both load `brand.css` and put
 ## The parts on the mountain
 For the demo site's asking, answer and refund steps.
 
-- **The route:** ember, whole up to the highest stop reached, thinner and broken past it, with a dark edge so it reads on lit snow.
+- **The route:** on the results page it runs beside the text, and a light walks it. On the mountain: ember, whole up to the highest stop reached, thinner and broken past it, with a dark edge so it reads on lit snow.
 - **A stop's name:** in its tier's colour on night at 78%, with its place and height under it and the `up` icon. The two lower ones stand beside their lights, the summit's over it.
 
 - **Question field:** 48 px high, 2 px corner, night at 72% behind it, a hairline in snow at 45% that goes to full snow when focused. The placeholder is quiet. Send is a 36 px rust square inside the right end, with the `up` icon.

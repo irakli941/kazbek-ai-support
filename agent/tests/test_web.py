@@ -59,7 +59,7 @@ def said(view: Json) -> list[str]:
 def test_from_the_question_to_the_paid_refund(page: TestClient) -> None:
     chat = start(page)
     assert page.post(f"/api/chats/{chat}/messages", json={"text": "cancel it"}).status_code == 202
-    assert "420 GEL" in str(look(page, chat)["waiting"])
+    assert "$159" in str(look(page, chat)["waiting"])
     page.post(f"/api/chats/{chat}/confirm", json={"agree": True})
     view = look(page, chat)
     assert "'status': 'cancelled'" in str(view["orders"])
@@ -68,7 +68,7 @@ def test_from_the_question_to_the_paid_refund(page: TestClient) -> None:
             "id": 1,
             "order": "NO-1004",
             "customer": "Nino Beridze",
-            "amount": "420 GEL",
+            "amount": "$159",
             "why": "order cancelled",
             "account": None,
             "status": "waiting",
@@ -78,7 +78,7 @@ def test_from_the_question_to_the_paid_refund(page: TestClient) -> None:
     decision = {"approve": True, "note": "Bye"}
     assert page.post("/api/refunds/1", json=decision).status_code == 200
     assert page.post("/api/refunds/1", json=decision).status_code == 409
-    told = "A person at the shop approved your refund of 420 GEL. Bye"
+    told = "A person at the shop approved your refund of $159. Bye"
     assert said(look(page, chat))[-1] == told
     page.post(f"/api/chats/{chat}/messages", json={"text": "is it paid?"})
     log = json.dumps(look(page, chat)["log"])
@@ -110,11 +110,28 @@ def test_a_made_up_visit_is_refused(page: TestClient, visit: str) -> None:
     assert answer.status_code == 410
 
 
+def test_a_visit_is_never_a_file_somewhere_else(shop: ShopFiles, tmp_path: Path) -> None:
+    Visits(tmp_path, shop, keep_days=1).database("x" * 22).fill(shop)
+    (tmp_path / "visits").mkdir()
+    with pytest.raises(LookupError):
+        Visits(tmp_path / "visits", shop, keep_days=1).existing("../" + "x" * 22)
+
+
 def test_another_website_can_not_reach_it(page: TestClient) -> None:
     del page.headers["accept"]
     assert page.post("/api/visits").status_code == 422  # a form can't send the header
     assert page.get("/", headers={"Host": "evil.example"}).status_code == 400
     assert "Access-Control-Allow-Origin" not in page.get("/").headers
+
+
+@pytest.mark.parametrize("path", ["/docs", "/redoc", "/openapi.json"])
+def test_nothing_is_served_that_nobody_asked_for(page: TestClient, path: str) -> None:
+    assert page.get(path).status_code == 404
+
+
+def test_no_browser_keeps_a_copy_of_a_chat(page: TestClient) -> None:
+    chat = start(page)
+    assert page.get(f"/api/chats/{chat}?lang=en").headers["Cache-Control"] == "no-store"
 
 
 @pytest.mark.parametrize("text", ["", "   ", "a" * 2001])
@@ -127,6 +144,16 @@ def test_old_visits_are_deleted(shop: ShopFiles, tmp_path: Path) -> None:
     Visits(tmp_path, shop, keep_days=1).start()
     Visits(tmp_path, shop, keep_days=0).start()
     assert len(list(tmp_path.glob("*.db"))) == 1
+
+
+def test_a_visit_saved_in_an_older_shape_has_ended(shop: ShopFiles, tmp_path: Path) -> None:
+    visits = Visits(tmp_path, shop, keep_days=90)
+    visit = visits.start()
+    assert visits.existing(visit)
+    with visits.database(visit).change() as db:
+        db.execute("PRAGMA user_version = 0")
+    with pytest.raises(LookupError):
+        visits.existing(visit)
 
 
 def test_a_broken_visit_does_not_stop_the_program(shop: ShopFiles, visits: Visits) -> None:

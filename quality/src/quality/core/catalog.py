@@ -52,6 +52,11 @@ class Model:
         """What a "day used up" applies to: one model at Google, the account at Cloudflare."""
         return self.name if self.provider == "google" else self.provider
 
+    def writes(self, asked: int) -> int:
+        """The most it may write: its own room, where `options` sets one, replaces the request's."""
+        own = self.options.get("max_tokens")
+        return own if isinstance(own, int) else asked
+
     def dollars(self, tokens: Tokens) -> float:
         cheap = tokens.reused if self.reused is not None else 0
         full = (tokens.read - cheap) * self.read + tokens.wrote * self.wrote
@@ -64,8 +69,9 @@ GEMINI_38 = "gemini-3.8-flash"
 GEMMA = "@cf/google/gemma-4-26b-a4b-it"
 GLM = "@cf/zai-org/glm-4.7-flash"
 GPT_OSS = "@cf/openai/gpt-oss-120b"
-# Measured beside the others for the dashboard's table; no route asks them (docs/decisions.md).
 DEEPSEEK = "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+INKLING = "@cf/thinkingmachines/inkling-2-small"
+# Measured beside the others for the README's table; no route asks them (docs/decisions.md).
 GLM_53 = "@cf/zai-org/glm-5.3"
 QWEN = "@cf/qwen/qwen3.8-27b"
 
@@ -90,6 +96,15 @@ MODELS: Mapping[str, Model] = {
         ),
         # Its thinking can't be turned off (Cloudflare's page, 22 Dec 2026): nothing is sent.
         Model(GLM_53, "GLM 5.3", "cloudflare", 1.40, 4.40),
-        Model(QWEN, "Qwen 3.8 27B", "cloudflare", 0.45, 3.20, options={"reasoning_effort": "low"}),
+        Model(QWEN, "Qwen 3.8 27B", "cloudflare", 0.45, 3.20, options=_NO_THINKING),
+        # It thinks all the same, which counts as written: it needs the room.
+        Model(
+            INKLING,
+            "Inkling 2 Small",
+            "cloudflare",
+            0.30,
+            1.00,
+            options={"reasoning_effort": "none", "max_tokens": 5_500},
+        ),
     )
 }

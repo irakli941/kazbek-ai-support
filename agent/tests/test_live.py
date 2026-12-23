@@ -6,6 +6,7 @@ import time
 from collections import Counter
 from collections.abc import Generator, Mapping
 from dataclasses import dataclass, field
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -15,29 +16,35 @@ from pydantic import JsonValue
 from agent.live import (
     NEW_VISITS_A_DAY,
     NEW_VISITS_AN_HOUR,
+    OWNER_VISITS_A_DAY,
     PER_VISITOR_HOUR,
     Gate,
     happened,
+    open_shop,
     shop_files,
     visit_page,
 )
 from agent.services.chat_models import read_reply
 from agent.services.database import Database, write_log
-from agent.services.files import ShopFiles
+from agent.services.files import ShopFiles, load_shop
 from agent.services.host import (
     DOLLARS_A_DAY,
     MODELS,
-    NO_THINKING,
+    PRICES,
     HostError,
     cost,
+    host_models,
     openai_shaped,
 )
 from agent.services.library import Library
+from agent.services.loop import MADE_UP
+from agent.services.settings import Settings
 from tests.conftest import STORE
 from tests.fakes import Reply, says, uses
 from tests.test_web import look, said, start
 
-GEMMA = MODELS[0]
+FIRST = MODELS[0]
+GEMMA = "@cf/google/gemma-4-26b-a4b-it"
 type Json = Mapping[str, JsonValue]
 
 
@@ -79,16 +86,12 @@ def test_the_whole_cancel_and_refund_runs_on_the_hosts_models(
     client, host = cancels
     chat = start(client)
     client.post(f"/api/chats/{chat}/messages", json={"text": "cancel my backpack"})
-    assert "420 GEL" in str(look(client, chat)["waiting"])
+    assert "$159" in str(look(client, chat)["waiting"])
     client.post(f"/api/chats/{chat}/confirm", json={"agree": True})
     view = look(client, chat)
     assert "'status': 'cancelled'" in str(view["orders"])
     assert client.post("/api/refunds/1", json={"approve": True, "note": ""}).status_code == 200
-    assert {model for model, _ in host.asked} == {GEMMA}
-    assert all(
-        body["chat_template_kwargs"] == NO_THINKING["chat_template_kwargs"]
-        for _, body in host.asked
-    )
+    assert {model for model, _ in host.asked} == {FIRST}
     assert "Cancelled." in said(view)
 
 
@@ -100,7 +103,7 @@ def test_a_used_up_model_hands_over_to_the_next(tmp_path: Path) -> None:
         chat = start(client)
         client.post(f"/api/chats/{chat}/messages", json={"text": "hi"})
         assert said(look(client, chat))[-1] == "Hello."
-    assert [model for model, _ in host.asked] == [GEMMA, MODELS[1]]
+    assert [model for model, _ in host.asked] == [FIRST, MODELS[1]]
 
 
 @pytest.fixture
@@ -127,6 +130,21 @@ def test_a_visitor_has_six_messages_an_hour_whatever_the_visit(gate: Gate) -> No
     assert gate.take("GET", "/api/chats/abc?lang=en", "2a00:1:2:3::1", 10) is None
     assert gate.take("POST", "/api/refunds/1", "2a00:1:2:3::1", 10) is None
     assert gate.take("POST", MESSAGE, "2a00:1:2:3::1", 3_600) is None
+
+
+def test_the_owner_has_no_hourly_limit_and_takes_nothing_from_visitors(gate: Gate) -> None:
+    for _ in range(NEW_VISITS_A_DAY + 1):
+        assert gate.take("POST", MESSAGE, "10.0.0.1", 0, owner=True) is None
+        assert gate.take("POST", "/api/visits", "10.0.0.1", 0, owner=True) is None
+    # They used up nothing of the visitors' own, at the same address or anywhere.
+    assert gate.take("POST", MESSAGE, "10.0.0.1", 0) is None
+    assert gate.take("POST", "/api/visits", "10.0.0.1", 0) is None
+    for _ in range(OWNER_VISITS_A_DAY):
+        last = gate.take("POST", "/api/visits", "10.0.0.1", 0, owner=True)
+    assert last is not None
+    gate.spend(0, DOLLARS_A_DAY)
+    assert gate.take("POST", MESSAGE, "10.0.0.1", 0, owner=True) is not None
+    assert gate.take("POST", "/api/visits", "10.0.0.1", 0, owner=True) is not None
 
 
 def test_the_day_has_a_hundred_new_visits(gate: Gate) -> None:
@@ -226,6 +244,58 @@ def test_the_packed_shop_has_the_help_pages_the_library_searches(tmp_path: Path)
     assert any("docs/en/" in name for name in shop_files(STORE))
 
 
+def noon(day: date) -> float:
+    return datetime(day.year, day.month, day.day, 12, tzinfo=UTC).timestamp()
+
+
+@pytest.mark.parametrize(
+    "day", [date(2026, 12, 21), date(2027, 1, 9), date(2027, 7, 1), date(2028, 2, 29)]
+)
+def test_every_date_in_the_shop_moves_with_the_calendar(tmp_path: Path, day: date) -> None:
+    then, now = load_shop(STORE), load_shop(open_shop(shop_files(STORE), tmp_path, noon(day)))
+    later = day - then.orders.today
+    assert now.orders.today == day
+    for old, new in zip(then.orders.orders, now.orders.orders, strict=True):
+        assert new.placed == old.placed + later
+        for before, after in [
+            (old.sent, new.sent),
+            (old.expected, new.expected),
+            (old.delivered, new.delivered),
+        ]:
+            assert after == (before and before + later)
+        assert [e.date for e in new.tracking] == [e.date + later for e in old.tracking]
+        assert (new.lines, new.status, new.note) == (old.lines, old.status, old.note)
+    assert [c.until for c in now.codes.values()] == [c.until + later for c in then.codes.values()]
+    assert now.customers == then.customers
+
+
+def test_the_shops_day_begins_at_midnight_in_tbilisi(tmp_path: Path) -> None:
+    midnight = datetime(2027, 1, 8, 20, tzinfo=UTC).timestamp()
+    files = shop_files(STORE)
+    before, after = (open_shop(files, tmp_path, midnight + second) for second in (-1, 0))
+    assert load_shop(before).orders.today == date(2027, 1, 8)
+    assert load_shop(after).orders.today == date(2027, 1, 9)
+
+
+@pytest.mark.parametrize("days", [0, 19, 192])
+def test_a_tent_on_its_last_day_can_be_returned_on_any_day(tmp_path: Path, days: int) -> None:
+    day = date(2026, 12, 21) + timedelta(days)
+    store = open_shop(shop_files(STORE), tmp_path / "store", noon(day))
+    asks: Json = {
+        "order_id": "NO-1011",
+        "items": [{"sku": "TENT-MTA2", "quantity": 1}],
+        "reason": "changed_mind",
+        "unused_with_tags": True,
+        "handover": "shop",
+    }
+    host = Host([uses(("start_return", asks)), says("Done.")])
+    with TestClient(visit_page(store, tmp_path / "visits", host.run)) as client:
+        chat = start(client, "C-102")
+        client.post(f"/api/chats/{chat}/messages", json={"text": "I want to return it"})
+        assert look(client, chat)["waiting"], said(look(client, chat))
+    assert f"Today is {day}." in str(host.asked[0][1]["messages"])
+
+
 def test_arguments_sent_as_text_are_kept_as_they_are() -> None:
     older: Json = {"tool_calls": [{"name": "get_order", "arguments": '{"order_id": "NO-1"}'}]}
     reply = read_reply(json.dumps(openai_shaped(older)), GEMMA, 1)
@@ -295,3 +365,20 @@ def test_the_shops_rules_saying_no_is_a_stop_and_the_customers_no_is_not(
         ]:
             write_log(db, "c1", "agent", what, detail)
     assert happened(database, 0)[1] == {"stopped": 2}
+
+
+def test_a_reply_held_back_twice_is_two_stops_and_not_three(database: Database) -> None:
+    with database.change() as db:
+        write_log(db, "talk", "system", "reply held back", {})
+        write_log(db, "talk", "system", "reply held back", {})
+        write_log(db, "talk", "system", "limit reached", {"limit": MADE_UP})
+    assert happened(database, 0)[1] == {"stopped": 2}
+
+
+def test_the_live_models_think_as_little_as_when_they_were_measured() -> None:
+    async def run(_name: str, _body: Mapping[str, JsonValue]) -> Mapping[str, JsonValue]:
+        return {}
+
+    for name, live in zip(MODELS, host_models(run), strict=True):
+        assert live.options == Settings().hosted(name).options
+        assert name in PRICES  # one without a price ends the demo's day at its first answer

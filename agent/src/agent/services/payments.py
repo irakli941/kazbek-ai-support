@@ -1,7 +1,7 @@
 """The only code that pays a refund. A lint rule lets nothing but the support desk's page use it
 (pyproject.toml), so no model and no tool can reach it."""
 
-from agent.core.shop import Lang, gel
+from agent.core.shop import Lang, dollars
 from agent.core.wording import refund_decided
 from agent.services.conversations import Conversation, say
 from agent.services.database import Database, write_log
@@ -26,7 +26,7 @@ def refunds(database: Database, shop: ShopFiles, lang: Lang) -> list[dict[str, o
             "id": row["id"],
             "order": row["order_id"],
             "customer": shop.customers[row["customer"]].name.in_(lang),
-            "amount": gel(row["amount"], lang),
+            "amount": dollars(row["amount"]),
             "why": row["why"],
             "account": row["bank_account"],
             "status": row["status"],
@@ -54,7 +54,7 @@ def decide_refund(database: Database, refund_id: int, *, approve: bool, note: st
         if row is None:
             message = f"refund {refund_id} is not waiting for a decision"
             raise AlreadyDecidedError(message)
-        detail = {"refund": refund_id, "order": row["order_id"], "tetri": row["amount"]}
+        detail = {"refund": refund_id, "order": row["order_id"], "cents": row["amount"]}
         write_log(db, row["conversation"], "desk", f"refund {row['status']}", detail)
         chat = db.execute(
             "SELECT body FROM conversations WHERE id = ?", (row["conversation"],)

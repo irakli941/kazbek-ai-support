@@ -13,15 +13,28 @@ from pydantic import JsonValue
 
 from agent.services.chat_models import ChatModel
 
-MODELS = ("@cf/google/gemma-4-26b-a4b-it", "@cf/zai-org/glm-4.7-flash")
+# Asked in this order, by the rule and the tables of 22 Dec 2026 (docs/decisions.md).
+MODELS = (
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "@cf/thinkingmachines/inkling-2-small",
+    "@cf/google/gemma-4-26b-a4b-it",
+)
 GATEWAY_ID = "kazbek-demo"  # the demo's, with its daily cap (docs/specs/ai-spend-stop.md)
 # What Cloudflare charges, in dollars for a million tokens read and written (docs/platforms/).
 # The chatbot has the same numbers: the parts don't import each other (ADR 0008).
 PRICES = {
     "@cf/google/gemma-4-26b-a4b-it": (9_091 * 0.011 / 1_000, 27_273 * 0.011 / 1_000),
-    "@cf/zai-org/glm-4.7-flash": (5_500 * 0.011 / 1_000, 36_400 * 0.011 / 1_000),
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214": (0.30, 1.20),
+    "@cf/thinkingmachines/inkling-2-small": (0.30, 1.00),
 }
+# Without this Gemma thinks aloud first, which is several times slower.
 NO_THINKING: Mapping[str, JsonValue] = {"chat_template_kwargs": {"enable_thinking": False}}
+# Two have their own word for it (docs/platforms/cloudflare-workers-ai.md, 22 Dec 2026). Inkling
+# thinks all the same, which counts as written: it needs the room.
+OWN_WORDS: Mapping[str, Mapping[str, JsonValue]] = {
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214": {"reasoning_effort": "none"},
+    "@cf/thinkingmachines/inkling-2-small": {"reasoning_effort": "none", "max_tokens": 5500},
+}
 
 DOLLARS_A_DAY = 0.20  # the agent's share of the demo's $0.50; the chat has the rest
 _LETTERS_A_TOKEN = 3  # counting high is the safe side when the host says nothing
@@ -103,7 +116,7 @@ def host_models(run: RunModel) -> list[ChatModel]:
             "https://the-host",
             timeout=30,
             turn_seconds=90,
-            options=NO_THINKING,
+            options=OWN_WORDS.get(name, NO_THINKING),
             transport=HostTransport(run),
         )
         for name in MODELS

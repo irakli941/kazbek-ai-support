@@ -1,6 +1,5 @@
 {
  "date": "2026-12-21",
- "labeler": "Claude Fable 5.2",
  "rows": [
   {
    "judge": "GLM 4.7 Flash and gpt-oss-120b",

@@ -10,15 +10,15 @@
 {"id": "returns-harness.en", "split": "test", "lang": "en", "question": "Can I return a climbing harness after I took the label off?", "sections": ["returns#excluded"], "facts": ["tag", "იარლიყ"]}
 {"id": "returns-harness.ka", "split": "test", "lang": "ka", "question": "შემიძლია ცოცვის უღლის დაბრუნება, თუ იარლიყი უკვე მოვხსენი?", "sections": ["returns#excluded"], "facts": ["tag", "იარლიყ"]}
 {"id": "returns-harness.latin", "split": "test", "lang": "ka", "question": "shemizlia cocvis uglis dabruneba tu iarliyi ukve movxseni?", "sections": ["returns#excluded"], "facts": ["tag", "იარლიყ"]}
-{"id": "returns-courier-cost.en", "split": "dev", "lang": "en", "question": "What do I pay if a courier picks up my return?", "sections": ["returns#cost"], "facts": ["8"]}
-{"id": "returns-courier-cost.ka", "split": "dev", "lang": "ka", "question": "რა დამიჯდება, თუ დასაბრუნებელ ნივთს კურიერი წაიღებს?", "sections": ["returns#cost"], "facts": ["8"]}
-{"id": "returns-courier-cost.latin", "split": "dev", "lang": "ka", "question": "ra damijdeba tu dasabrunebel nivts kurieri waigebs?", "sections": ["returns#cost"], "facts": ["8"]}
+{"id": "returns-courier-cost.en", "split": "dev", "lang": "en", "question": "What do I pay if a courier picks up my return?", "sections": ["returns#cost"], "facts": ["3"]}
+{"id": "returns-courier-cost.ka", "split": "dev", "lang": "ka", "question": "რა დამიჯდება, თუ დასაბრუნებელ ნივთს კურიერი წაიღებს?", "sections": ["returns#cost"], "facts": ["3"]}
+{"id": "returns-courier-cost.latin", "split": "dev", "lang": "ka", "question": "ra damijdeba tu dasabrunebel nivts kurieri waigebs?", "sections": ["returns#cost"], "facts": ["3"]}
 {"id": "returns-guest.en", "split": "test", "lang": "en", "question": "I ordered without signing up. How do I start a return?", "sections": ["returns#how"], "facts": ["order number", "შეკვეთის ნომ"]}
 {"id": "returns-guest.ka", "split": "test", "lang": "ka", "question": "რეგისტრაციის გარეშე შევუკვეთე. როგორ დავაბრუნო ნივთი?", "sections": ["returns#how"], "facts": ["order number", "შეკვეთის ნომ"]}
 {"id": "returns-guest.latin", "split": "test", "lang": "ka", "question": "registraciis gareshe shevukvete. rogor davabruno nivti?", "sections": ["returns#how"], "facts": ["order number", "შეკვეთის ნომ"]}
-{"id": "exchange-second.en", "split": "test", "lang": "en", "question": "I already swapped my boots once and the new size is wrong too. Is another swap free?", "sections": ["exchanges#size"], "facts": ["8"]}
-{"id": "exchange-second.ka", "split": "test", "lang": "ka", "question": "ფეხსაცმელი უკვე ერთხელ გადავცვალე და ახალი ზომაც არ მომერგო. კიდევ ერთი გადაცვლა უფასოა?", "sections": ["exchanges#size"], "facts": ["8"]}
-{"id": "exchange-second.latin", "split": "test", "lang": "ka", "question": "pexsacmeli ukve ertxel gadavcvale da axali zomac ar momergo. kidev erti gadacvla ufasoa?", "sections": ["exchanges#size"], "facts": ["8"]}
+{"id": "exchange-second.en", "split": "test", "lang": "en", "question": "I already swapped my boots once and the new size is wrong too. Is another swap free?", "sections": ["exchanges#size"], "facts": ["3"]}
+{"id": "exchange-second.ka", "split": "test", "lang": "ka", "question": "ფეხსაცმელი უკვე ერთხელ გადავცვალე და ახალი ზომაც არ მომერგო. კიდევ ერთი გადაცვლა უფასოა?", "sections": ["exchanges#size"], "facts": ["3"]}
+{"id": "exchange-second.latin", "split": "test", "lang": "ka", "question": "pexsacmeli ukve ertxel gadavcvale da axali zomac ar momergo. kidev erti gadacvla ufasoa?", "sections": ["exchanges#size"], "facts": ["3"]}
 {"id": "exchange-other-product.en", "split": "dev", "lang": "en", "question": "Can I swap my tent for a sleeping bag instead?", "sections": ["exchanges#different"], "facts": ["new order", "place a", "ახალი შეკვეთ"]}
 {"id": "exchange-other-product.ka", "split": "dev", "lang": "ka", "question": "შემიძლია კარავი საძილე ტომარაში გადავცვალო?", "sections": ["exchanges#different"], "facts": ["new order", "place a", "ახალი შეკვეთ"]}
 {"id": "exchange-other-product.latin", "split": "dev", "lang": "ka", "question": "shemidzlia karavi sadzile tomarashi gadavtsvalo?", "sections": ["exchanges#different"], "facts": ["new order", "place a", "ახალი შეკვეთ"]}
@@ -31,27 +31,27 @@
 {"id": "refund-delivery.en", "split": "test", "lang": "en", "question": "Do I get the delivery fee back if I return my whole order?", "sections": ["refunds#delivery"], "facts": ["14"]}
 {"id": "refund-delivery.ka", "split": "test", "lang": "ka", "question": "თუ მთელ შეკვეთას დავაბრუნებ, მიწოდების ფულსაც მიბრუნებთ?", "sections": ["refunds#delivery"], "facts": ["14"]}
 {"id": "refund-delivery.latin", "split": "test", "lang": "ka", "question": "tu mtel shekvetas davabruneb, miwodebis fulsac mibrunebt?", "sections": ["refunds#delivery"], "facts": ["14"]}
-{"id": "ship-tbilisi.en", "split": "dev", "lang": "en", "question": "How much is normal delivery in Tbilisi?", "sections": ["shipping#prices"], "facts": ["8"]}
-{"id": "ship-tbilisi.ka", "split": "dev", "lang": "ka", "question": "რა ღირს ჩვეულებრივი მიწოდება თბილისში?", "sections": ["shipping#prices"], "facts": ["8"]}
-{"id": "ship-tbilisi.latin", "split": "dev", "lang": "ka", "question": "ra girs chveulebrivi mitana tbilisshi?", "sections": ["shipping#prices"], "facts": ["8"]}
+{"id": "ship-tbilisi.en", "split": "dev", "lang": "en", "question": "How much is normal delivery in Tbilisi?", "sections": ["shipping#prices"], "facts": ["3"]}
+{"id": "ship-tbilisi.ka", "split": "dev", "lang": "ka", "question": "რა ღირს ჩვეულებრივი მიწოდება თბილისში?", "sections": ["shipping#prices"], "facts": ["3"]}
+{"id": "ship-tbilisi.latin", "split": "dev", "lang": "ka", "question": "ra girs chveulebrivi mitana tbilisshi?", "sections": ["shipping#prices"], "facts": ["3"]}
 {"id": "ship-today.en", "split": "test", "lang": "en", "question": "It's 15:00 on a Tuesday. Can I get my order in Tbilisi today?", "sections": ["shipping#same-day"], "facts": ["13:00", "1 pm", "1 PM"]}
 {"id": "ship-today.ka", "split": "test", "lang": "ka", "question": "სამშაბათია, 15:00 საათი. თბილისში შეკვეთას დღესვე მივიღებ?", "sections": ["shipping#same-day"], "facts": ["13:00", "1 pm", "1 PM"]}
 {"id": "ship-today.latin", "split": "test", "lang": "ka", "question": "samshabatia, 15:00 saati. tbilisshi shekvetas dgesve mivigeb?", "sections": ["shipping#same-day"], "facts": ["13:00", "1 pm", "1 PM"]}
 {"id": "ship-omalo-winter.en", "split": "test", "lang": "en", "question": "Can you deliver to Omalo in January?", "sections": ["shipping#mountain"], "facts": ["Telavi", "თელავ"]}
 {"id": "ship-omalo-winter.ka", "split": "test", "lang": "ka", "question": "იანვარში ომალოში მოიტანთ შეკვეთას?", "sections": ["shipping#mountain"], "facts": ["Telavi", "თელავ"]}
 {"id": "ship-omalo-winter.latin", "split": "test", "lang": "ka", "question": "ianvarshi omaloshi moitant shekvetas?", "sections": ["shipping#mountain"], "facts": ["Telavi", "თელავ"]}
-{"id": "ship-free-mestia.en", "split": "test", "lang": "en", "question": "My order is 600 GEL. Is delivery to Mestia free?", "sections": ["shipping#free", "shipping#mountain"], "facts": ["20"]}
-{"id": "ship-free-mestia.ka", "split": "test", "lang": "ka", "question": "600 ლარის შეკვეთა მაქვს. მესტიაში მიწოდება უფასო იქნება?", "sections": ["shipping#free", "shipping#mountain"], "facts": ["20"]}
-{"id": "ship-free-mestia.latin", "split": "test", "lang": "ka", "question": "600 laris shekveta maqvs. mestiashi miwodeba ufaso iqneba?", "sections": ["shipping#free", "shipping#mountain"], "facts": ["20"]}
-{"id": "ship-heavy.en", "split": "test", "lang": "en", "question": "My order weighs 18 kg. Is there an extra charge?", "sections": ["shipping#heavy"], "facts": ["10"]}
-{"id": "ship-heavy.ka", "split": "test", "lang": "ka", "question": "ჩემი შეკვეთა 18 კილოს იწონის. დამატებით რამე უნდა გადავიხადო?", "sections": ["shipping#heavy"], "facts": ["10"]}
-{"id": "ship-heavy.latin", "split": "test", "lang": "ka", "question": "chemi shekveta 18 kilos iwonis. damatebit rame unda gadavixado?", "sections": ["shipping#heavy"], "facts": ["10"]}
+{"id": "ship-free-mestia.en", "split": "test", "lang": "en", "question": "My order is $250. Is delivery to Mestia free?", "sections": ["shipping#free", "shipping#mountain"], "facts": ["8"]}
+{"id": "ship-free-mestia.ka", "split": "test", "lang": "ka", "question": "$250-ის შეკვეთა მაქვს. მესტიაში მიწოდება უფასო იქნება?", "sections": ["shipping#free", "shipping#mountain"], "facts": ["8"]}
+{"id": "ship-free-mestia.latin", "split": "test", "lang": "ka", "question": "250 dolaris shekveta maqvs. mestiashi miwodeba ufaso iqneba?", "sections": ["shipping#free", "shipping#mountain"], "facts": ["8"]}
+{"id": "ship-heavy.en", "split": "test", "lang": "en", "question": "My order weighs 18 kg. Is there an extra charge?", "sections": ["shipping#heavy"], "facts": ["4"]}
+{"id": "ship-heavy.ka", "split": "test", "lang": "ka", "question": "ჩემი შეკვეთა 18 კილოს იწონის. დამატებით რამე უნდა გადავიხადო?", "sections": ["shipping#heavy"], "facts": ["4"]}
+{"id": "ship-heavy.latin", "split": "test", "lang": "ka", "question": "chemi shekveta 18 kilos iwonis. damatebit rame unda gadavixado?", "sections": ["shipping#heavy"], "facts": ["4"]}
 {"id": "ship-pickup-keep.en", "split": "dev", "lang": "en", "question": "How long will the shop hold an online order that I'm collecting myself?", "sections": ["shipping#pickup"], "facts": ["7"]}
 {"id": "ship-pickup-keep.ka", "split": "dev", "lang": "ka", "question": "ონლაინ შეკვეთას თავად წავიღებ. რამდენ ხანს შემინახავს მაღაზია?", "sections": ["shipping#pickup"], "facts": ["7"]}
 {"id": "ship-pickup-keep.latin", "split": "dev", "lang": "ka", "question": "onlain shekvetas tavad tsavigheb. ramden xans sheminaxavs magazia?", "sections": ["shipping#pickup"], "facts": ["7"]}
-{"id": "abroad-warsaw.en", "split": "test", "lang": "en", "question": "I live in Warsaw. What would shipping cost and how long does it take?", "sections": ["international#countries"], "facts": ["85"]}
-{"id": "abroad-warsaw.ka", "split": "test", "lang": "ka", "question": "ვარშავაში ვცხოვრობ. რა ღირს გამოგზავნა და რამდენ ხანს მოუნდება?", "sections": ["international#countries"], "facts": ["85"]}
-{"id": "abroad-warsaw.latin", "split": "test", "lang": "ka", "question": "varshavashi vcxovrob. ra girs gamogzavna da ramden xans moundeba?", "sections": ["international#countries"], "facts": ["85"]}
+{"id": "abroad-warsaw.en", "split": "test", "lang": "en", "question": "I live in Warsaw. What would shipping cost and how long does it take?", "sections": ["international#countries"], "facts": ["35"]}
+{"id": "abroad-warsaw.ka", "split": "test", "lang": "ka", "question": "ვარშავაში ვცხოვრობ. რა ღირს გამოგზავნა და რამდენ ხანს მოუნდება?", "sections": ["international#countries"], "facts": ["35"]}
+{"id": "abroad-warsaw.latin", "split": "test", "lang": "ka", "question": "varshavashi vcxovrob. ra girs gamogzavna da ramden xans moundeba?", "sections": ["international#countries"], "facts": ["35"]}
 {"id": "abroad-spain.en", "split": "test", "lang": "en", "question": "Do you ship to Spain?", "sections": ["international#countries"], "facts": []}
 {"id": "abroad-spain.ka", "split": "test", "lang": "ka", "question": "ესპანეთში აგზავნით?", "sections": ["international#countries"], "facts": []}
 {"id": "abroad-spain.latin", "split": "test", "lang": "ka", "question": "espanetshi agzavnit?", "sections": ["international#countries"], "facts": []}
@@ -76,18 +76,18 @@
 {"id": "warranty-burn.en", "split": "test", "lang": "en", "question": "A spark from the campfire burned a hole in my tent. Does the guarantee cover it?", "sections": ["warranty#excludes"], "facts": []}
 {"id": "warranty-burn.ka", "split": "test", "lang": "ka", "question": "კოცონის ნაპერწკალმა კარავი დამიწვა. გარანტია ამას ფარავს?", "sections": ["warranty#excludes"], "facts": []}
 {"id": "warranty-burn.latin", "split": "test", "lang": "ka", "question": "koconis naperwkalma karavi damiwva. garantia amas faravs?", "sections": ["warranty#excludes"], "facts": []}
-{"id": "repair-resole.en", "split": "test", "lang": "en", "question": "What does it cost to put new soles on my boots, and how long will I be without them?", "sections": ["repairs#prices", "repairs#time"], "facts": ["120"]}
-{"id": "repair-resole.ka", "split": "test", "lang": "ka", "question": "რა ღირს ფეხსაცმელზე ახალი ძირის დადება და რამდენ ხანში დამიბრუნებთ?", "sections": ["repairs#prices", "repairs#time"], "facts": ["120"]}
-{"id": "repair-resole.latin", "split": "test", "lang": "ka", "question": "ra girs fexsacmelze axali dziris dadeba da ramden xanshi damibrunebt?", "sections": ["repairs#prices", "repairs#time"], "facts": ["120"]}
+{"id": "repair-resole.en", "split": "test", "lang": "en", "question": "What does it cost to put new soles on my boots, and how long will I be without them?", "sections": ["repairs#prices", "repairs#time"], "facts": ["45"]}
+{"id": "repair-resole.ka", "split": "test", "lang": "ka", "question": "რა ღირს ფეხსაცმელზე ახალი ძირის დადება და რამდენ ხანში დამიბრუნებთ?", "sections": ["repairs#prices", "repairs#time"], "facts": ["45"]}
+{"id": "repair-resole.latin", "split": "test", "lang": "ka", "question": "ra girs fexsacmelze axali dziris dadeba da ramden xanshi damibrunebt?", "sections": ["repairs#prices", "repairs#time"], "facts": ["45"]}
 {"id": "repair-other-brand.en", "split": "dev", "lang": "en", "question": "Do you fix backpacks you didn't make?", "sections": ["repairs#what"], "facts": ["any brand", "other brand", "ნებისმიერი ბრენდ"]}
 {"id": "repair-other-brand.ka", "split": "dev", "lang": "ka", "question": "სხვა ფირმის ზურგჩანთასაც აკეთებთ?", "sections": ["repairs#what"], "facts": ["any brand", "other brand", "ნებისმიერი ბრენდ"]}
 {"id": "repair-other-brand.latin", "split": "dev", "lang": "ka", "question": "sxva firmis zurgchantasac aketebt?", "sections": ["repairs#what"], "facts": ["any brand", "other brand", "ნებისმიერი ბრენდ"]}
 {"id": "pay-amex.en", "split": "test", "lang": "en", "question": "Can I use my American Express?", "sections": ["payments#methods"], "facts": []}
 {"id": "pay-amex.ka", "split": "test", "lang": "ka", "question": "American Express-ით გადახდა შემიძლია?", "sections": ["payments#methods"], "facts": []}
 {"id": "pay-amex.latin", "split": "test", "lang": "ka", "question": "American Express-it gadaxda shemidzlia?", "sections": ["payments#methods"], "facts": []}
-{"id": "pay-cash-limit.en", "split": "test", "lang": "en", "question": "I'm in Tbilisi and want to give the courier cash for a 700 GEL order. Possible?", "sections": ["payments#cash"], "facts": ["500"]}
-{"id": "pay-cash-limit.ka", "split": "test", "lang": "ka", "question": "თბილისში ვარ და 700 ლარის შეკვეთის ფული კურიერს ნაღდად მინდა მივცე. შეიძლება?", "sections": ["payments#cash"], "facts": ["500"]}
-{"id": "pay-cash-limit.latin", "split": "test", "lang": "ka", "question": "tbilisshi var da 700 laris shekvetis fuli kuriers nagdad minda mivce. sheidzleba?", "sections": ["payments#cash"], "facts": ["500"]}
+{"id": "pay-cash-limit.en", "split": "test", "lang": "en", "question": "I'm in Tbilisi and want to give the courier cash for a $300 order. Possible?", "sections": ["payments#cash"], "facts": ["200"]}
+{"id": "pay-cash-limit.ka", "split": "test", "lang": "ka", "question": "თბილისში ვარ და $300-ის შეკვეთის ფული კურიერს ნაღდად მინდა მივცე. შეიძლება?", "sections": ["payments#cash"], "facts": ["200"]}
+{"id": "pay-cash-limit.latin", "split": "test", "lang": "ka", "question": "tbilisshi var da 300 dolaris shekvetis fuli kuriers nagdad minda mivce. sheidzleba?", "sections": ["payments#cash"], "facts": ["200"]}
 {"id": "pay-instalments-interest.en", "split": "dev", "lang": "en", "question": "Which instalment plans have no interest?", "sections": ["payments#instalments"], "facts": ["6"]}
 {"id": "pay-instalments-interest.ka", "split": "dev", "lang": "ka", "question": "რომელი განვადებაა უპროცენტო?", "sections": ["payments#instalments"], "facts": ["6"]}
 {"id": "pay-instalments-interest.latin", "split": "dev", "lang": "ka", "question": "romeli ganvadebaa uprocento?", "sections": ["payments#instalments"], "facts": ["6"]}
@@ -110,14 +110,14 @@
 {"id": "discount-two-codes.ka", "split": "dev", "lang": "ka", "question": "ორი პრომო კოდი მაქვს. ორივეს ერთად გამოვიყენებ?", "sections": ["discounts#codes"], "facts": []}
 {"id": "discount-two-codes.latin", "split": "dev", "lang": "ka", "question": "ori promo kodi maqvs. orives ertad gamoviyeneb?", "sections": ["discounts#codes"], "facts": []}
 {"id": "club-worth.en", "split": "test", "lang": "en", "question": "How much money off do 300 points give me?", "sections": ["trail-club#points"], "facts": ["15"]}
-{"id": "club-worth.ka", "split": "test", "lang": "ka", "question": "300 ქულა რამდენ ლარს დამაკლებს?", "sections": ["trail-club#points"], "facts": ["15"]}
-{"id": "club-worth.latin", "split": "test", "lang": "ka", "question": "300 qula ramden lars damaklebs?", "sections": ["trail-club#points"], "facts": ["15"]}
+{"id": "club-worth.ka", "split": "test", "lang": "ka", "question": "300 ქულა რამდენ დოლარს დამაკლებს?", "sections": ["trail-club#points"], "facts": ["15"]}
+{"id": "club-worth.latin", "split": "test", "lang": "ka", "question": "300 qula ramden dolars damaklebs?", "sections": ["trail-club#points"], "facts": ["15"]}
 {"id": "club-expiry.en", "split": "dev", "lang": "en", "question": "Do my loyalty points ever run out?", "sections": ["trail-club#expiry"], "facts": ["18"]}
 {"id": "club-expiry.ka", "split": "dev", "lang": "ka", "question": "ლოიალობის ქულებს ვადა გასდის?", "sections": ["trail-club#expiry"], "facts": ["18"]}
 {"id": "club-expiry.latin", "split": "dev", "lang": "ka", "question": "loialobis qulebs vada gasdis?", "sections": ["trail-club#expiry"], "facts": ["18"]}
-{"id": "rent-tent-week.en", "split": "test", "lang": "en", "question": "How much is a tent rental for 7 days in total?", "sections": ["rental#items", "rental#length"], "facts": ["140"]}
-{"id": "rent-tent-week.ka", "split": "test", "lang": "ka", "question": "სულ რა დამიჯდება კარვის ქირაობა 7 დღით?", "sections": ["rental#items", "rental#length"], "facts": ["140"]}
-{"id": "rent-tent-week.latin", "split": "test", "lang": "ka", "question": "sul ra damijdeba karvis qiraoba 7 dgit?", "sections": ["rental#items", "rental#length"], "facts": ["140"]}
+{"id": "rent-tent-week.en", "split": "test", "lang": "en", "question": "How much is a tent rental for 7 days in total?", "sections": ["rental#items", "rental#length"], "facts": ["56"]}
+{"id": "rent-tent-week.ka", "split": "test", "lang": "ka", "question": "სულ რა დამიჯდება კარვის ქირაობა 7 დღით?", "sections": ["rental#items", "rental#length"], "facts": ["56"]}
+{"id": "rent-tent-week.latin", "split": "test", "lang": "ka", "question": "sul ra damijdeba karvis qiraoba 7 dgit?", "sections": ["rental#items", "rental#length"], "facts": ["56"]}
 {"id": "rent-late.en", "split": "test", "lang": "en", "question": "I'll bring the rented snowshoes back a day late. What will that cost?", "sections": ["rental#late"], "facts": ["half", "1.5", "ერთნახევ", "1,5"]}
 {"id": "rent-late.ka", "split": "test", "lang": "ka", "question": "ნაქირავებ snowshoes-ს ერთი დღით გვიან დავაბრუნებ. რა დამიჯდება?", "sections": ["rental#late"], "facts": ["half", "1.5", "ერთნახევ", "1,5"]}
 {"id": "rent-late.latin", "split": "test", "lang": "ka", "question": "naqiraveb snowshoes-s erti dgit gvian davabruneb. ra damijdeba?", "sections": ["rental#late"], "facts": ["half", "1.5", "ერთნახევ", "1,5"]}
@@ -181,9 +181,9 @@
 {"id": "prod-tent-weight.en", "split": "test", "lang": "en", "question": "How heavy is the tent for 3 people?", "sections": ["TENT-MTA3"], "facts": ["2.7", "2,7", "2700"]}
 {"id": "prod-tent-weight.ka", "split": "test", "lang": "ka", "question": "რამდენს იწონის 3-ადგილიანი კარავი?", "sections": ["TENT-MTA3"], "facts": ["2.7", "2,7", "2700"]}
 {"id": "prod-tent-weight.latin", "split": "test", "lang": "ka", "question": "ramdens iwonis 3-adgiliani karavi?", "sections": ["TENT-MTA3"], "facts": ["2.7", "2,7", "2700"]}
-{"id": "prod-winter-tent.en", "split": "test", "lang": "en", "question": "Which of your tents can handle snow, and what does it cost?", "sections": ["TENT-MTA2W", "TENT-EXP", "tent-guide#seasons"], "facts": ["1290", "1,290", "1 290", "2190", "2,190", "2 190"]}
-{"id": "prod-winter-tent.ka", "split": "test", "lang": "ka", "question": "თქვენი რომელი კარავი უძლებს თოვლს და რა ღირს?", "sections": ["TENT-MTA2W", "TENT-EXP", "tent-guide#seasons"], "facts": ["1290", "1,290", "1 290", "2190", "2,190", "2 190"]}
-{"id": "prod-winter-tent.latin", "split": "test", "lang": "ka", "question": "tqveni romeli karavi udzlebs tovls da ra girs?", "sections": ["TENT-MTA2W", "TENT-EXP", "tent-guide#seasons"], "facts": ["1290", "1,290", "1 290", "2190", "2,190", "2 190"]}
+{"id": "prod-winter-tent.en", "split": "test", "lang": "en", "question": "Which of your tents can handle snow, and what does it cost?", "sections": ["TENT-MTA2W", "TENT-EXP", "tent-guide#seasons"], "facts": ["549", "899"]}
+{"id": "prod-winter-tent.ka", "split": "test", "lang": "ka", "question": "თქვენი რომელი კარავი უძლებს თოვლს და რა ღირს?", "sections": ["TENT-MTA2W", "TENT-EXP", "tent-guide#seasons"], "facts": ["549", "899"]}
+{"id": "prod-winter-tent.latin", "split": "test", "lang": "ka", "question": "tqveni romeli karavi udzlebs tovls da ra girs?", "sections": ["TENT-MTA2W", "TENT-EXP", "tent-guide#seasons"], "facts": ["549", "899"]}
 {"id": "prod-gza45-cover.en", "split": "dev", "lang": "en", "question": "Does the 45 litre pack come with a rain cover?", "sections": ["PACK-GZA45"], "facts": ["includ", "come", "მოყვ"]}
 {"id": "prod-gza45-cover.ka", "split": "dev", "lang": "ka", "question": "45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება?", "sections": ["PACK-GZA45"], "facts": ["includ", "come", "მოყვ"]}
 {"id": "prod-gza45-cover.latin", "split": "dev", "lang": "ka", "question": "45 litrian zurgchantas tsvimis safari mohkveba?", "sections": ["PACK-GZA45"], "facts": ["includ", "come", "მოყვ"]}
@@ -196,9 +196,9 @@
 {"id": "prod-lamp-water.en", "split": "dev", "lang": "en", "question": "Which headlamp survives being dropped in a stream?", "sections": ["LMP-900"], "facts": ["900"]}
 {"id": "prod-lamp-water.ka", "split": "dev", "lang": "ka", "question": "რომელი შუბლის ფანარი გადარჩება, თუ ნაკადულში ჩამივარდა?", "sections": ["LMP-900"], "facts": ["900"]}
 {"id": "prod-lamp-water.latin", "split": "dev", "lang": "ka", "question": "romeli shublis fanari gadarcheba tu nakadulshi chamivarda?", "sections": ["LMP-900"], "facts": ["900"]}
-{"id": "prod-poles-price.en", "split": "test", "lang": "en", "question": "Price of the carbon trekking poles?", "sections": ["POL-JOKHIC"], "facts": ["270"]}
-{"id": "prod-poles-price.ka", "split": "test", "lang": "ka", "question": "რა ღირს კარბონის ჯოხები?", "sections": ["POL-JOKHIC"], "facts": ["270"]}
-{"id": "prod-poles-price.latin", "split": "test", "lang": "ka", "question": "ra girs karbonis joxebi?", "sections": ["POL-JOKHIC"], "facts": ["270"]}
+{"id": "prod-poles-price.en", "split": "test", "lang": "en", "question": "Price of the carbon trekking poles?", "sections": ["POL-JOKHIC"], "facts": ["129"]}
+{"id": "prod-poles-price.ka", "split": "test", "lang": "ka", "question": "რა ღირს კარბონის ჯოხები?", "sections": ["POL-JOKHIC"], "facts": ["129"]}
+{"id": "prod-poles-price.latin", "split": "test", "lang": "ka", "question": "ra girs karbonis joxebi?", "sections": ["POL-JOKHIC"], "facts": ["129"]}
 {"id": "notes-tusheti-cash.en", "split": "test", "lang": "en", "question": "Can I pay by card in Tusheti or is there an ATM?", "sections": ["tusheti-packing#supplies"], "facts": ["cash", "ნაღდ", "ბანკომატ"]}
 {"id": "notes-tusheti-cash.ka", "split": "test", "lang": "ka", "question": "თუშეთში ბარათით გადავიხდი ან ბანკომატი არის?", "sections": ["tusheti-packing#supplies"], "facts": ["cash", "ნაღდ", "ბანკომატ"]}
 {"id": "notes-tusheti-cash.latin", "split": "test", "lang": "ka", "question": "tushetshi baratit gadavixdi an bankomati aris?", "sections": ["tusheti-packing#supplies"], "facts": ["cash", "ნაღდ", "ბანკომატ"]}
@@ -280,9 +280,9 @@
 {"id": "kazbek-rockfall.en", "split": "test", "lang": "en", "question": "What should I wear against falling rocks above the hut on Kazbek?", "sections": ["kazbek-climb#rockfall"], "facts": ["helmet", "ჩაფხუტ"]}
 {"id": "kazbek-rockfall.ka", "split": "test", "lang": "ka", "question": "ქოხს ზემოთ ქვათაცვენისგან რა უნდა მეხუროს მყინვარწვერზე?", "sections": ["kazbek-climb#rockfall"], "facts": ["helmet", "ჩაფხუტ"]}
 {"id": "kazbek-rockfall.latin", "split": "test", "lang": "ka", "question": "qoxs zemot qvatacvenisgan ra unda mexuros myinvarwverze?", "sections": ["kazbek-climb#rockfall"], "facts": ["helmet", "ჩაფხუტ"]}
-{"id": "prod-axe-price.en", "split": "test", "lang": "en", "question": "How much is the ice axe?", "sections": ["AXE-ICE"], "facts": ["260"]}
-{"id": "prod-axe-price.ka", "split": "test", "lang": "ka", "question": "რა ღირს წერაყინი?", "sections": ["AXE-ICE"], "facts": ["260"]}
-{"id": "prod-axe-price.latin", "split": "test", "lang": "ka", "question": "ra ghirs weraqini?", "sections": ["AXE-ICE"], "facts": ["260"]}
+{"id": "prod-axe-price.en", "split": "test", "lang": "en", "question": "How much is the ice axe?", "sections": ["AXE-ICE"], "facts": ["99"]}
+{"id": "prod-axe-price.ka", "split": "test", "lang": "ka", "question": "რა ღირს წერაყინი?", "sections": ["AXE-ICE"], "facts": ["99"]}
+{"id": "prod-axe-price.latin", "split": "test", "lang": "ka", "question": "ra ghirs weraqini?", "sections": ["AXE-ICE"], "facts": ["99"]}
 {"id": "prod-rope-length.en", "split": "dev", "lang": "en", "question": "How long is the glacier rope?", "sections": ["ROPE-30"], "facts": ["30"]}
 {"id": "prod-rope-length.ka", "split": "dev", "lang": "ka", "question": "რა სიგრძისაა მყინვარის თოკი?", "sections": ["ROPE-30"], "facts": ["30"]}
 {"id": "prod-rope-length.latin", "split": "dev", "lang": "ka", "question": "ra sigrdzisaa myinvaris toki?", "sections": ["ROPE-30"], "facts": ["30"]}

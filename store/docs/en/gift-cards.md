@@ -1,7 +1,7 @@
 # Gift cards
 
 ## Buying one {#buy}
-Gift cards come in 50, 100, 200 and 500 GEL. Digital cards arrive by email within an hour, and printed ones are sold in our shops.
+Gift cards come in $25, $50, $100 and $200. Digital cards arrive by email within an hour, and printed ones are sold in our shops.
 
 ## How long they last {#validity}
 A gift card is valid for 24 months from the day of purchase. We can't extend it.

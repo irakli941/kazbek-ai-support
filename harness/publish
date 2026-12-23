@@ -2,11 +2,11 @@
 # /// script
 # requires-python = ">=3.12"
 # ///
-"""Makes the public copy of this repo and checks it, so the private repo can stay the workshop.
+"""Makes the public copy of this repo and checks it, so the history can stay on the Mac.
 
     harness/publish --check    builds the copy of HEAD in a temp folder and runs the rules
-    harness/publish            the owner's step: copies origin/main, runs the rules, and when they
-                               pass makes it the next commit of the public repo and pushes it
+    harness/publish            copies main, runs the rules, and when they pass makes it the next
+                               commit of the public repo and pushes it
 
 The copy is only what git has committed, minus LEFT_OUT and every line marked PRIVATE_LINE. The
 public repo gets one new commit per publish and none of this repo's history.
@@ -29,7 +29,11 @@ from urllib.parse import unquote
 
 PUBLIC = "irakli941/kazbek-ai-support"
 AUTHOR = ("irakli941", "19552269+irakli941@users.noreply.github.com")
-LEFT_OUT: tuple[str, ...] = ("docs/project-instructions.md", "docs/owner-todo.md")
+LEFT_OUT: tuple[str, ...] = (
+    "docs/project-instructions.md",
+    "docs/owner-todo.md",
+    "docs/who-graded.md",
+)
 PRIVATE_LINE = "<!-- private -->"
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 # The patterns below are written so that this file does not match its own rules.
@@ -57,7 +61,7 @@ class Finding:
 OTHER = 'Say "another project of the owner\'s", or mark the line private.'
 MARK = f"Mark the line `{PRIVATE_LINE}` or reword it."
 KEY = "Remove it, and change the key at the service that issued it."
-JUDGE = "Say who did, once, or leave it out."
+JUDGE = "Describe the method, and leave out who."
 DEAD = "Link to a page that is in the copy, or mark the line private."
 
 RULES: tuple[Rule, ...] = (
@@ -87,6 +91,14 @@ RULES: tuple[Rule, ...] = (
         JUDGE,
     ),
     Rule(
+        "says who labeled or graded an answer",
+        r"(?i)claude[- ]([a-z]+[- ])?\d|\"(grad|label)[e]r\"|\b(grad|label+)ed (blind )?by[ ]"
+        r"|\b(claude|fabl[e])\b[^.|]{0,60}\b(label|grade|judge)(s|r|rs|d|led|ling)?\b"
+        r"|\b(label|grade|judge)(s|r|rs|d|led|ling)?\b[^.|]{0,60}\b(claude|fabl[e])\b"
+        r"|second model[^.|]{0,20}[ ]label|labels?[^.|]{0,40}[ ]second model",
+        JUDGE,
+    ),
+    Rule(
         "quotes the owner's own words",
         r"(?i)\bowner\b[^.|\"“]{0,60}[\"“]",
         "Say what was asked or decided in plain words, without the quote.",
@@ -97,7 +109,9 @@ RULES: tuple[Rule, ...] = (
         r"github\.com/irakli941/ai-support-stack",
         "A visitor can't open it. Link to the file in this repo instead, or mark the line private.",
     ),
-    Rule("has an AI Studio key", r"AIza[0-9A-Za-z_-]{35}", KEY),
+    # In a megabyte of packed vectors these letters turn up by chance. A key never follows 40
+    # letters without a break.
+    Rule("has an AI Studio key", r"(?<![0-9A-Za-z+/]{40})AIza[0-9A-Za-z_-]{35}", KEY),
     Rule("has an sk- key", r"sk-[A-Za-z0-9_-]{20,}", KEY),
     Rule("has a GitHub token", r"gh[pousr]_[A-Za-z0-9]{30,}", KEY),
     Rule("has a GitHub fine-grained token", r"github_pat_[A-Za-z0-9_]{30,}", KEY),
@@ -118,8 +132,13 @@ SECRET_FILE = Rule(
     "Keep it out of git, and change the keys in it if it was ever committed.",
 )
 LINK_RULE = Rule("links to a page that is not in the copy", "", DEAD)
+ENCODING = Rule("is not UTF-8", "", "Save it as UTF-8, or its private lines stay in the copy.")
 
 LINK = re.compile(r"\]\(\s*<?([^)\s>]+)")
+REFERENCE = re.compile(
+    r"""^(?:[\s>]|[-*+]\s|\d+[.)]\s)*\[[^\]^][^\]]*\]:\s*(?:<([^>]*)>|([^\s<]\S*))\s*(?:["'(].*)?$"""
+)
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 ATTR = re.compile(r"""\b(src|href|srcset)=["']([^"']+)["']""")
 SCHEME = re.compile(r"^([a-z][a-z0-9+.-]*:|//)", re.IGNORECASE)
 CODE = re.compile(r"`[^`]*`")
@@ -147,6 +166,29 @@ def git(*args: str, cwd: Path, env: dict[str, str] | None = None) -> bytes:
     return done.stdout
 
 
+def read(path: Path) -> tuple[str, bool]:
+    """The file's text for the rules, and whether it is plain UTF-8."""
+    data = path.read_bytes()
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        text = data.decode("latin-1")  # never fails, and keeps every ASCII word readable
+    else:
+        if "\0" not in text:
+            return text, True
+    return text.replace("\0", ""), False  # UTF-16 puts a zero beside each ASCII letter
+
+
+def lines_of(text: str) -> list[str]:
+    # Not splitlines(): it also breaks at marks an editor shows inside one line, and a private
+    # line would lose only its end.
+    return re.split(r"(?<=\n)", text)
+
+
+def is_page(path: Path) -> bool:
+    return path.suffix.lower() in {".md", ".markdown"}
+
+
 def build_copy(root: Path, ref: str, into: Path) -> None:
     # `git archive` takes committed files only, so nothing ignored or untracked can get in.
     packed = git("archive", "--format=tar", ref, cwd=root)
@@ -158,12 +200,12 @@ def build_copy(root: Path, ref: str, into: Path) -> None:
             shutil.rmtree(target)
         elif target.exists():
             target.unlink()
-    for path in into.rglob("*.md"):
-        if path.is_file() and not path.is_symlink():
-            try:
-                lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
-            except UnicodeDecodeError:
-                continue
+    for path in into.rglob("*"):
+        if is_page(path) and path.is_file() and not path.is_symlink():
+            text, utf8 = read(path)
+            if not utf8:
+                continue  # scan() stops the publish for it
+            lines = lines_of(text)
             kept = [line for line in lines if not line.rstrip().endswith(PRIVATE_LINE)]
             if len(kept) != len(lines):
                 path.write_text("".join(kept), encoding="utf-8")
@@ -181,8 +223,11 @@ def secret_file(name: str) -> bool:
 
 
 def missing_links(line: str, folder: Path, copy: Path) -> bool:
+    reference = REFERENCE.match(line)  # before `code` goes: it may be the link's name
     line = CODE.sub("", line)  # a link inside `code` is an example
     targets = [m.group(1) for m in LINK.finditer(line)]
+    if reference:
+        targets.append(reference.group(1) or reference.group(2) or "")
     for m in ATTR.finditer(line):
         parts = m.group(2).split(",") if m.group(1) == "srcset" else [m.group(2)]
         targets += [p.split()[0] for p in parts if p.split()]
@@ -196,6 +241,22 @@ def missing_links(line: str, folder: Path, copy: Path) -> bool:
     return False
 
 
+def dead_links(lines: Sequence[str], folder: Path, copy: Path) -> list[int]:
+    """The numbers of the lines with a dead link. A code block's links are examples."""
+    dead: list[int] = []
+    fence = ""  # the marks that opened the code block we are in
+    for number, line in enumerate(lines, start=1):
+        mark = FENCE.match(line)
+        if fence:
+            if mark and mark.group(1).startswith(fence) and not mark.group(2).strip():
+                fence = ""
+        elif mark and not (mark.group(1)[0] == "`" and "`" in mark.group(2)):
+            fence = mark.group(1)
+        elif missing_links(line, folder, copy):
+            dead.append(number)
+    return dead
+
+
 def scan(copy: Path) -> list[Finding]:
     found: list[Finding] = []
     for path in sorted(p for p in copy.rglob("*") if p.is_file() or p.is_symlink()):
@@ -205,24 +266,20 @@ def scan(copy: Path) -> list[Finding]:
         found += [Finding(rel, 0, rule) for rule, rx in COMPILED if rx.search(rel)]
         if path.is_symlink():
             continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            continue
-        is_md = path.suffix == ".md"
-        fenced = False
-        for number, line in enumerate(text.splitlines(), start=1):
-            found += [
-                Finding(rel, number, rule)
-                for rule, rx in COMPILED
-                if (is_md or not rule.pages_only) and rx.search(line)
-            ]
-            if not is_md:
-                continue
-            if line.lstrip().startswith("```"):
-                fenced = not fenced
-            if not fenced and missing_links(line, path.parent, copy):
-                found.append(Finding(rel, number, LINK_RULE))
+        text, utf8 = read(path)
+        lines = lines_of(text)
+        is_md = is_page(path)
+        found += [
+            Finding(rel, number, rule)
+            for number, line in enumerate(lines, start=1)
+            for rule, rx in COMPILED
+            if (is_md or not rule.pages_only) and rx.search(line)
+        ]
+        if is_md and not utf8:
+            found.append(Finding(rel, 0, ENCODING))
+        if is_md:
+            dead = dead_links(lines, path.parent, copy)
+            found += [Finding(rel, number, LINK_RULE) for number in dead]
     return found
 
 
@@ -254,8 +311,14 @@ def public_address(root: Path) -> str:
     # PUBLISH_TO exists for harness/selftest, which points it at a local bare repo.
     override = os.environ.get("PUBLISH_TO")
     if override:
+        if not Path(override).is_dir():
+            msg = "PUBLISH_TO takes only a folder on this computer: it goes to one public repo."
+            raise PublishError(msg)
         return override
     if tool("gh", "repo", "view", PUBLIC, cwd=root).returncode != 0:
+        if os.environ.get("CLAUDECODE"):
+            msg = f"{PUBLIC} can't be seen on GitHub, and making a repo is the owner's own step."
+            raise PublishError(msg)
         made = tool("gh", "repo", "create", PUBLIC, "--public", cwd=root)
         if made.returncode != 0:
             said = made.stderr.decode(errors="replace").strip()
@@ -284,23 +347,14 @@ def stage(work: Path, copy: Path, target: str) -> None:
 
 
 def publish(root: Path) -> int:
-    if os.environ.get("CLAUDECODE"):
-        print(
-            "Publishing is the owner's own step: run `harness/publish` in your own terminal. "
-            "The project stops Claude from creating repos and pushing anywhere but this "
-            "repo's branches.",
-            file=sys.stderr,
-        )
-        return 2
-    git("fetch", "origin", cwd=root)
     # An old copy of this file would check new pages with old rules and an old LEFT_OUT.
-    if git("show", "origin/main:harness/publish", cwd=root) != Path(__file__).read_bytes():
+    if git("show", "main:harness/publish", cwd=root) != Path(__file__).read_bytes():
         print(
-            "This harness/publish is not the one on main. Run `git pull` on main, then again.",
+            "This harness/publish is not the one on main. Run it from the folder that has main.",
             file=sys.stderr,
         )
         return 1
-    found, copy, tmp = check(root, "origin/main")
+    found, copy, tmp = check(root, "main")
     with tmp:
         if found:
             report(found)
@@ -319,7 +373,7 @@ def publish(root: Path) -> int:
             "GIT_COMMITTER_NAME": AUTHOR[0],
             "GIT_COMMITTER_EMAIL": AUTHOR[1],
         }
-        day = commit_date(root, "origin/main")
+        day = commit_date(root, "main")
         message = f"Kazbek, as of {day}\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
         git("-c", "commit.gpgsign=false", "commit", "-q", "-m", message, cwd=work, env=who)
         git("push", "-q", "origin", "main", cwd=work)

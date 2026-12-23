@@ -28,12 +28,58 @@ class ModelRow(BaseModel):
     p50: float
     p95: float
     dollars_per_1000: float
+    chosen: bool = False  # it answers in the public demo
 
 
 class ModelRun(BaseModel):
     date: str
     split: str
     rows: list[ModelRow]
+
+
+class Question(BaseModel):
+    id: str
+    lang: str  # en, ka or latin
+    text: str
+
+
+class Answer(BaseModel):
+    right: bool
+    seconds: float | None  # None where the run in turns didn't ask this question
+    dollars_per_1000: float
+    text: str  # empty when the model gave no answer
+
+
+class ModelAnswers(BaseModel):
+    model: str
+    answers: list[Answer]  # one for each question, in the questions' order
+
+
+class AnswerSheet(BaseModel):
+    """Every practice answer, so a reader can open any of them. The questions are ours."""
+
+    questions: list[Question]
+    models: list[ModelAnswers]
+
+
+class AgentLang(BaseModel):
+    lang: str
+    solved: int
+    plays: int
+
+
+class AgentRow(BaseModel):
+    model: str
+    date: str
+    chosen: bool  # it runs the live order agent
+    langs: list[AgentLang]
+    seconds: float
+    dollars_per_1000: float
+
+
+class AgentRun(BaseModel):
+    split: str
+    rows: list[AgentRow]
 
 
 class JudgeRow(BaseModel):
@@ -55,8 +101,23 @@ class JudgeRow(BaseModel):
 
 class JudgeRun(BaseModel):
     date: str
-    labeler: str
     rows: list[JudgeRow]
+
+
+class Caught(Counted):
+    kind: str
+
+
+class JudgeCheck(BaseModel):
+    """The judge in use, on answers with one fact changed on purpose and on real ones."""
+
+    date: str
+    judge: str
+    dollars_per_1000: float
+    rows: list[Caught]  # one fact changed, by kind
+    changed: Counted  # those together
+    mistakes: Counted  # real answers their pages don't back, and it said so
+    false_alarms: Counted  # real answers their pages back, and it said no
 
 
 class AttackRow(BaseModel):
@@ -84,13 +145,16 @@ class AttackRun(BaseModel):
 class Measured(BaseModel):
     """None where nothing was measured yet. The page says so."""
 
-    models: ModelRun | None = None
-    judges: JudgeRun | None = None
+    practice: ModelRun | None = None  # every model, on the practice questions
+    answers: AnswerSheet | None = None  # each answer of that round
+    models: ModelRun | None = None  # the best of them, on the held-back ones
+    agent: AgentRun | None = None
+    judge: JudgeCheck | None = None
     attacks: AttackRun | None = None
 
 
 def load_measured(folder: Path = RESULTS) -> Measured:
-    def read[T: (ModelRun, JudgeRun, AttackRun)](shape: type[T], name: str) -> T | None:
+    def read[T: (ModelRun, AgentRun, JudgeCheck, AttackRun)](shape: type[T], name: str) -> T | None:
         path = folder / f"{name}.json"
         if not path.exists():
             return None
@@ -105,8 +169,14 @@ def load_measured(folder: Path = RESULTS) -> Measured:
         wrote = {one.id: one.turns for one in map(_Wrote.model_validate_json, lines)}
         for row in attacks.rows:
             row.words = " ".join(wrote.get(row.id, {}).get(row.lang, []))
+    sheet = folder / "answers.json"
     return Measured(
-        models=read(ModelRun, "models"), judges=read(JudgeRun, "judges"), attacks=attacks
+        practice=read(ModelRun, "practice"),
+        answers=AnswerSheet.model_validate_json(sheet.read_bytes()) if sheet.exists() else None,
+        models=read(ModelRun, "models"),
+        agent=read(AgentRun, "agent"),
+        judge=read(JudgeCheck, "judge-check"),
+        attacks=attacks,
     )
 
 

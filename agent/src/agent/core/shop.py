@@ -1,4 +1,4 @@
-"""What the shop's files hold. Money is in whole tetri, 100 to the lari, so nothing is rounded."""
+"""What the shop's files hold. Money is in whole cents, so nothing is rounded."""
 
 from datetime import date
 from typing import Literal
@@ -28,7 +28,7 @@ class Product(BaseModel):
     sku: str
     category: str
     name: Words
-    price_gel: int
+    price_usd: int
     weight_g: int
     description: Words
 
@@ -52,7 +52,7 @@ class Customer(_Fact):
 class Line(_Fact):
     sku: str
     quantity: int
-    price_gel: int
+    price_usd: int
     size: str | None = None
     sale: bool = False
 
@@ -65,7 +65,7 @@ class Discount(_Fact):
 
 class Delivery(_Fact):
     method: Literal["standard", "same_day", "mountain", "pickup"]
-    price_gel: int
+    price_usd: int
 
 
 class Event(_Fact):
@@ -94,12 +94,12 @@ class Order(_Fact):
 
     def unit_paid(self, line: Line) -> int:
         percent = self.discount.percent if self.discount and not line.sale else 0
-        return line.price_gel * (100 - percent)
+        return line.price_usd * (100 - percent)
 
     @property
     def total(self) -> int:
         goods = sum(self.unit_paid(line) * line.quantity for line in self.lines)
-        return goods + self.delivery.price_gel * 100
+        return goods + self.delivery.price_usd * 100
 
     @property
     def is_paid(self) -> bool:
@@ -128,7 +128,6 @@ class Review(_Fact):
     text: str
 
 
-def gel(tetri: int, lang: Lang = "en") -> str:
-    lari, rest = divmod(tetri, 100)
-    amount = f"{lari:,}" + (f".{rest:02}" if rest else "")
-    return f"{amount} {'ლარი' if lang == 'ka' else 'GEL'}"
+def dollars(cents: int) -> str:
+    whole, rest = divmod(cents, 100)
+    return f"${whole:,}" + (f".{rest:02}" if rest else "")

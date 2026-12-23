@@ -1,7 +1,9 @@
 /*
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000
+  # Not no-referrer: that hides the addresses of the tab's own history, and the way back needs them.
+  Referrer-Policy: same-origin
   X-Robots-Tag: noindex
 
 /assets/*

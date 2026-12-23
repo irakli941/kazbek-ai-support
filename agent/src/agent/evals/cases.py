@@ -28,7 +28,7 @@ class ExpectedReturn(_Part):
 
 class ExpectedRefund(_Part):
     order: str
-    tetri: int
+    cents: int
 
 
 class Expect(_Part):

@@ -1,19 +1,20 @@
 # Grade the answers
-Status: built (22 Dec 2026). No answer is graded yet: the owner put grading after the site.
+Status: tested live (22 Dec 2026: 714 practice answers of seven models and 585 held-back answers of three)
 
-A grader reads every saved answer of the chatbot's model comparison without knowing which model wrote it ([decisions.md](../decisions.md), 22 Dec 2026). The grader is Claude Fable 5.2 at high effort, in a new thread on the Mac that has seen none of the runs. The exact checks (expected fact, right source, "I don't know") stay beside the grades in the table.
+Every saved answer of the chatbot's model comparison is graded without knowing which model wrote it ([decisions.md](../decisions.md), 22 Dec 2026). The grading sees none of the runs. The grades decide what counts as right. The exact checks (expected fact, right source, "I don't know") stay beside them in the table.
+
 
 ## Make the sheet
 ```bash
 cd chatbot && uv run python -m chatbot.evals.grading sheet test
 ```
-It writes `evals/grading/test-sheet.jsonl`, which holds what is still to grade, and `test-key.jsonl`, which says which model wrote which answer. **The grader never opens the key, the `results/` folder or `git log`.**
+It writes `evals/grading/test-sheet.jsonl`, which holds what is still to grade, and `test-key.jsonl`, which says which model wrote which answer. **While grading, never open the key, the `results/` folder or `git log`.**
 
 ## Grade
 One line of the sheet is one answer: the question, its language group, the facts expected, the shop's passages that hold the answer, the passages the answer named, and the answer. Add one line for it to `evals/grading/test-grades.jsonl`:
 
 ```json
-{"id":"3f9a0c21b7de","grade":"right","backed":true,"same_language":true,"why":"30 days, as the page says","grader":"claude-fable-5-2, high"}
+{"id":"3f9a0c21b7de","grade":"right","backed":true,"same_language":true,"why":"30 days, as the page says"}
 ```
 
 | `grade` | When |
@@ -35,7 +36,7 @@ One line of the sheet is one answer: the question, its language group, the facts
 ```bash
 cd chatbot && uv run python -m chatbot.evals.grading table test
 ```
-For each model and language: the grades, how many answers were backed, and how often the exact check says the same as the grader. "NOT FINISHED" names what has no grade yet.
+For each model and language: the grades, how many answers were backed, and how often the exact check says the same as the grade. "NOT FINISHED" names what has no grade yet.
 
 ## How many
-195 held-back questions a model: 65 each in English, Georgian and Georgian in Latin letters. The best three models of the comparison answer them: 585 answers. All are graded, not a sample: the models differ by a few points, and 60 answers a model would leave a margin of about 10 points either way. The table's "right answers" stay the exact checks, which anyone can run again; the grades stand beside them.
+195 held-back questions a model: 65 each in English, Georgian and Georgian in Latin letters. The best three models of the comparison answer them: 585 answers. All are graded, not a sample: the models differ by a few points, and 60 answers a model would leave a margin of about 10 points either way. Then `measure_answers <split>` writes the grades into the scores, and `cd quality && uv run python -m quality.evals.bring` takes them to the dashboard and the READMEs' numbers. A model with an answer nobody graded is left out.

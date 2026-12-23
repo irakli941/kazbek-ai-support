@@ -13,7 +13,7 @@ ReturnReason = Literal["changed_mind", "wrong_size", "faulty", "wrong_item"]
 Handover = Literal["shop", "courier"]
 
 OUR_FAULT: Collection[ReturnReason] = ("faulty", "wrong_item")
-COURIER_PICKUP = 800
+COURIER_PICKUP = 300
 _NEVER_BACK = {"gas"}
 _ACCOUNT = re.compile(r"GE\d{2}[A-Z]{2}\d{16}")
 _PERCENT: Mapping[DiscountKind, int] = {"student": 10, "pro": 15}
@@ -104,7 +104,7 @@ def return_refund(  # noqa: PLR0913 - these are the facts the help pages ask for
     in_two_weeks = order.delivered is not None and today <= order.delivered + timedelta(days=14)
     delivery = not delivery_given and (our_fault or (everything and in_two_weeks))
     if delivery:
-        amount += order.delivery.price_gel * 100
+        amount += order.delivery.price_usd * 100
     if handover == "courier" and not our_fault:
         amount -= COURIER_PICKUP
     return Refund(max(amount, 0), delivery)

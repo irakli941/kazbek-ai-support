@@ -1,174 +1,186 @@
 {
- "date": "2026-12-21",
- "split": "dev",
+ "date": "2026-12-22",
+ "split": "test",
  "rows": [
   {
-   "model": "Gemini 3.5 Flash-Lite",
+   "model": "DeepSeek V4.1 Flash",
    "lang": "all",
-   "questions": 87,
+   "questions": 195,
    "right": {
-    "hits": 84,
-    "of": 87,
-    "low": 0.903457576607831,
-    "high": 0.9882043932385831
+    "hits": 186,
+    "of": 195,
+    "low": 0.9146243963601309,
+    "high": 0.9755313859308988
    },
-   "p50": 1.394,
-   "p95": 7.627,
-   "dollars_per_1000": 0.2156183908045977
+   "p50": 1.227,
+   "p95": 2.216,
+   "dollars_per_1000": 0.30136615384615384,
+   "chosen": false
   },
   {
-   "model": "Gemini 3.5 Flash-Lite",
+   "model": "DeepSeek V4.1 Flash",
    "lang": "en",
-   "questions": 29,
+   "questions": 65,
    "right": {
-    "hits": 28,
-    "of": 29,
-    "low": 0.8282410893529976,
-    "high": 0.9938869433859677
+    "hits": 65,
+    "of": 65,
+    "low": 0.9441965323292892,
+    "high": 1.0
    },
-   "p50": 0.854,
-   "p95": 7.113,
-   "dollars_per_1000": 0.14967241379310342
+   "p50": 1.006,
+   "p95": 1.393,
+   "dollars_per_1000": 0.15610615384615384,
+   "chosen": false
   },
   {
-   "model": "Gemini 3.5 Flash-Lite",
+   "model": "DeepSeek V4.1 Flash",
    "lang": "ka",
-   "questions": 29,
+   "questions": 65,
    "right": {
-    "hits": 28,
-    "of": 29,
-    "low": 0.8282410893529976,
-    "high": 0.9938869433859677
+    "hits": 63,
+    "of": 65,
+    "low": 0.8945709497407398,
+    "high": 0.9915211805990546
    },
-   "p50": 2.167,
-   "p95": 7.627,
-   "dollars_per_1000": 0.24952413793103448
+   "p50": 1.362,
+   "p95": 2.237,
+   "dollars_per_1000": 0.3774092307692308,
+   "chosen": false
   },
   {
-   "model": "Gemini 3.5 Flash-Lite",
+   "model": "DeepSeek V4.1 Flash",
    "lang": "latin",
-   "questions": 29,
+   "questions": 65,
    "right": {
-    "hits": 28,
-    "of": 29,
-    "low": 0.8282410893529976,
-    "high": 0.9938869433859677
+    "hits": 58,
+    "of": 65,
+    "low": 0.7939846696853139,
+    "high": 0.9468464556807439
    },
-   "p50": 4.328,
-   "p95": 7.905,
-   "dollars_per_1000": 0.24765862068965516
+   "p50": 1.469,
+   "p95": 2.16,
+   "dollars_per_1000": 0.3705830769230769,
+   "chosen": false
   },
   {
    "model": "Gemma 4 26B",
    "lang": "all",
-   "questions": 87,
+   "questions": 195,
    "right": {
-    "hits": 83,
-    "of": 87,
-    "low": 0.8876680217351718,
-    "high": 0.9819776031767629
+    "hits": 180,
+    "of": 195,
+    "low": 0.8769737324244412,
+    "high": 0.9528325053044849
    },
-   "p50": 1.064,
-   "p95": 2.743,
-   "dollars_per_1000": 0.06560804597701149
+   "p50": 1.374,
+   "p95": 4.569,
+   "dollars_per_1000": 0.07471846153846154,
+   "chosen": false
   },
   {
    "model": "Gemma 4 26B",
    "lang": "en",
-   "questions": 29,
+   "questions": 65,
    "right": {
-    "hits": 28,
-    "of": 29,
-    "low": 0.8282410893529976,
-    "high": 0.9938869433859677
+    "hits": 64,
+    "of": 65,
+    "low": 0.9178652058620286,
+    "high": 0.9972791254725134
    },
-   "p50": 0.857,
-   "p95": 1.967,
-   "dollars_per_1000": 0.04652758620689655
+   "p50": 1.16,
+   "p95": 3.295,
+   "dollars_per_1000": 0.05375846153846154,
+   "chosen": false
   },
   {
    "model": "Gemma 4 26B",
    "lang": "ka",
-   "questions": 29,
+   "questions": 65,
    "right": {
-    "hits": 28,
-    "of": 29,
-    "low": 0.8282410893529976,
-    "high": 0.9938869433859677
+    "hits": 61,
+    "of": 65,
+    "low": 0.852176391786862,
+    "high": 0.9758113365634377
    },
-   "p50": 1.286,
-   "p95": 2.749,
-   "dollars_per_1000": 0.0745551724137931
+   "p50": 1.498,
+   "p95": 4.066,
+   "dollars_per_1000": 0.08570615384615385,
+   "chosen": false
   },
   {
    "model": "Gemma 4 26B",
    "lang": "latin",
-   "questions": 29,
+   "questions": 65,
    "right": {
-    "hits": 27,
-    "of": 29,
-    "low": 0.7803505240414808,
-    "high": 0.9808791359020055
+    "hits": 55,
+    "of": 65,
+    "low": 0.7394445429998054,
+    "high": 0.9142299793820102
    },
-   "p50": 1.17,
-   "p95": 2.265,
-   "dollars_per_1000": 0.07574137931034483
+   "p50": 1.538,
+   "p95": 7.765,
+   "dollars_per_1000": 0.08469076923076922,
+   "chosen": false
   },
   {
-   "model": "GLM 4.7 Flash",
+   "model": "Inkling 2 Small",
    "lang": "all",
-   "questions": 87,
+   "questions": 195,
    "right": {
-    "hits": 68,
-    "of": 87,
-    "low": 0.6839074696002304,
-    "high": 0.8554929812945139
+    "hits": 190,
+    "of": 195,
+    "low": 0.9413895896329244,
+    "high": 0.9889992223661744
    },
-   "p50": 0.771,
-   "p95": 7.448,
-   "dollars_per_1000": 0.06708436781609195
+   "p50": 1.98,
+   "p95": 4.922,
+   "dollars_per_1000": 0.5463753846153847,
+   "chosen": true
   },
   {
-   "model": "GLM 4.7 Flash",
+   "model": "Inkling 2 Small",
    "lang": "en",
-   "questions": 29,
+   "questions": 65,
    "right": {
-    "hits": 27,
-    "of": 29,
-    "low": 0.7803505240414808,
-    "high": 0.9808791359020055
+    "hits": 64,
+    "of": 65,
+    "low": 0.9178652058620286,
+    "high": 0.9972791254725134
    },
-   "p50": 0.521,
-   "p95": 3.268,
-   "dollars_per_1000": 0.028100000000000003
+   "p50": 1.505,
+   "p95": 3.761,
+   "dollars_per_1000": 0.4067923076923077,
+   "chosen": true
   },
   {
-   "model": "GLM 4.7 Flash",
+   "model": "Inkling 2 Small",
    "lang": "ka",
-   "questions": 29,
+   "questions": 65,
    "right": {
-    "hits": 21,
-    "of": 29,
-    "low": 0.5428252365556403,
-    "high": 0.8530141866149725
+    "hits": 63,
+    "of": 65,
+    "low": 0.8945709497407398,
+    "high": 0.9915211805990546
    },
-   "p50": 1.162,
-   "p95": 9.391,
-   "dollars_per_1000": 0.08751103448275861
+   "p50": 2.092,
+   "p95": 4.087,
+   "dollars_per_1000": 0.5962538461538461,
+   "chosen": true
   },
   {
-   "model": "GLM 4.7 Flash",
+   "model": "Inkling 2 Small",
    "lang": "latin",
-   "questions": 29,
+   "questions": 65,
    "right": {
-    "hits": 20,
-    "of": 29,
-    "low": 0.5076952952728147,
-    "high": 0.8272457551023193
+    "hits": 63,
+    "of": 65,
+    "low": 0.8945709497407398,
+    "high": 0.9915211805990546
    },
-   "p50": 0.8,
-   "p95": 7.448,
-   "dollars_per_1000": 0.08564206896551724
+   "p50": 2.472,
+   "p95": 5.55,
+   "dollars_per_1000": 0.63608,
+   "chosen": true
   }
  ]
 }

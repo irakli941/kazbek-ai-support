@@ -18,7 +18,7 @@ from chatbot.evals.questions import HERE, read_lines
 from chatbot.evals.scoring import kappa
 
 PORT = 8312
-PERSON = "person"
+PAGE = "page"
 
 
 class Source(BaseModel):
@@ -27,25 +27,25 @@ class Source(BaseModel):
 
 
 class Item(BaseModel):
-    """One answer to label, with Claude's own label made beforehand."""
+    """One answer to label, with the label of the first pass."""
 
     id: str
     lang: Lang
     question: str
     answer: str
     sources: list[Source]
-    claude: bool
+    first: bool
     why: str
 
 
 class Label(BaseModel):
     id: str
     backed: bool
-    labeler: str = PERSON  # a model that labels names itself, and the page never shows its label
+    kept_as: str = PAGE  # the page never shows the reference labels, so they can't lead
 
 
 class Shown(BaseModel):
-    """What the page gets. Claude's label only comes after the person's own, so it can't lead."""
+    """What the page gets. The first label only comes after the page's own, so it can't lead."""
 
     id: str
     lang: Lang
@@ -53,7 +53,7 @@ class Shown(BaseModel):
     answer: str
     sources: list[Source]
     backed: bool | None = None
-    claude: bool | None = None
+    first: bool | None = None
     why: str | None = None
 
 
@@ -63,24 +63,24 @@ class Labels:
         self._saved = saved
         self._lock = threading.Lock()
         kept = map(Label.model_validate_json, read_lines(saved))
-        self._labels = {(label.id, label.labeler): label for label in kept}
+        self._labels = {(label.id, label.kept_as): label for label in kept}
 
     def shown(self) -> list[Shown]:
         return [self._show(item) for item in self._items]
 
     def _show(self, item: Item) -> Shown:
-        label = self._labels.get((item.id, PERSON))
+        label = self._labels.get((item.id, PAGE))
         if label is None:
-            return Shown(**item.model_dump(exclude={"claude", "why"}))
+            return Shown(**item.model_dump(exclude={"first", "why"}))
         return Shown(**item.model_dump(), backed=label.backed)
 
     def pairs(self) -> dict[str, list[tuple[bool, bool]]]:
-        """For each labeler, their labels beside Claude's first ones."""
-        first = {item.id: item.claude for item in self._items}
+        """The reference labels and the page's, each beside the first pass."""
+        first = {item.id: item.first for item in self._items}
         pairs: dict[str, list[tuple[bool, bool]]] = {}
         for label in self._labels.values():
             if label.id in first:
-                pairs.setdefault(label.labeler, []).append((label.backed, first[label.id]))
+                pairs.setdefault(label.kept_as, []).append((label.backed, first[label.id]))
         return pairs
 
     def save(self, label: Label) -> Shown:
@@ -88,7 +88,7 @@ class Labels:
         if item is None:
             raise LookupError(label.id)
         with self._lock:
-            self._labels[label.id, label.labeler] = label
+            self._labels[label.id, label.kept_as] = label
             kept = "".join(one.model_dump_json() + "\n" for one in self._labels.values())
             new = self._saved.with_suffix(".new")
             new.write_text(kept, encoding="utf-8")
@@ -121,10 +121,10 @@ def create_app(labels: Labels) -> FastAPI:
 def main() -> None:
     logging.basicConfig(level=logging.WARNING)
     labels = Labels(HERE / "to_label.jsonl", HERE / "labels.jsonl")
-    for labeler, pairs in labels.pairs().items():
+    for name, pairs in labels.pairs().items():
         same = sum(theirs == first for theirs, first in pairs)
         print(
-            f"{labeler}: {len(pairs)} labeled, {same} as Claude first did, kappa {kappa(pairs):.2f}"
+            f"{name}: {len(pairs)} labeled, {same} as in the first pass, kappa {kappa(pairs):.2f}"
         )
     print(f"Open http://localhost:{PORT}  (stop with Ctrl+C, every answer is saved as you go)")
     uvicorn.run(create_app(labels), host="127.0.0.1", port=PORT, log_level="warning")

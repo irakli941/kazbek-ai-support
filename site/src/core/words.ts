@@ -6,7 +6,6 @@ import type { Failure } from "./visit";
 
 export interface Words {
   readonly stage: string;
-  readonly language: string;
   readonly fieldLabel: string;
   readonly placeholder: string;
   readonly send: string;
@@ -31,6 +30,8 @@ export interface Words {
   readonly underSaved: string;
   // The stops' answers are the saved ones, and a typed question is answered live.
   readonly underTyping: string;
+  // And so is the refund.
+  readonly underRefund: string;
   readonly stops: string;
   // Marks a question the page played by itself.
   readonly replay: string;
@@ -45,7 +46,6 @@ export interface Words {
   // At a stop: the button on to the one above it.
   readonly onTo: (name: string) => string;
   readonly backTo: (name: string) => string;
-  readonly results: string;
 }
 
 const MINUTE = 60;
@@ -69,7 +69,6 @@ function wait(seconds: number): { readonly count: number; readonly unit: "minute
 
 const EN: Words = {
   stage: "Mount Kazbek in 3D.",
-  language: "Language",
   fieldLabel: "Your question",
   placeholder: "Type your own question",
   send: "Ask",
@@ -122,9 +121,11 @@ const EN: Words = {
   under:
     "Climb to the summit in three stops. At each one, press a customer's question to see the AI answer it, or type your own in English or Georgian. The shop is made up, the AI is real.",
   underSaved:
-    "Climb to the summit in three stops. At each one, press a customer's question to see how the AI answered it. These are real answers, saved on 21 Dec 2026; asking your own comes soon. The shop is made up.",
+    "Climb to the summit in three stops. At each one, press a customer's question to see how the AI answered it. These are real answers, saved on 22 Dec 2026; asking your own comes soon. The shop is made up.",
   underTyping:
-    "Climb to the summit in three stops. At each one, press a customer's question to see how the AI answered it on 21 Dec 2026, or type your own in English or Georgian and the AI answers now. The shop is made up, the AI is real.",
+    "Climb to the summit in three stops. At each one, press a customer's question to see how the AI answered it on 22 Dec 2026, or type your own in English or Georgian and the AI answers now. The shop is made up, the AI is real.",
+  underRefund:
+    "Climb to the summit in three stops. At each one, press a customer's question to see how the AI answered it on 22 Dec 2026. The refund at Alpine and your own questions, in English or Georgian, are answered live. The shop is made up, the AI is real.",
   stops: "Stops on the way to the summit",
   replay: "Replay",
   live: {
@@ -136,12 +137,10 @@ const EN: Words = {
   },
   onTo: (name) => `Go on to ${name}`,
   backTo: (name) => `Back to ${name}`,
-  results: "Test results",
 };
 
 const KA: Words = {
   stage: "მყინვარწვერი 3D-ში.",
-  language: "ენა",
   fieldLabel: "თქვენი კითხვა",
   placeholder: "დაწერეთ თქვენი კითხვა",
   send: "კითხვა",
@@ -194,9 +193,11 @@ const KA: Words = {
   under:
     "ადით მწვერვალზე სამი გაჩერებით. თითოეულზე დააჭირეთ მყიდველის კითხვას და ნახეთ, რას უპასუხებს AI, ან დაწერეთ თქვენი, ქართულად თუ ინგლისურად. მაღაზია გამოგონილია, AI კი ნამდვილი.",
   underSaved:
-    "ადით მწვერვალზე სამი გაჩერებით. თითოეულზე დააჭირეთ მყიდველის კითხვას და ნახეთ, როგორ უპასუხა AI-მ. პასუხები ნამდვილია, შენახული 2026 წლის 21 დეკემბერს; საკუთარი კითხვის დასმა მალე იქნება. მაღაზია გამოგონილია.",
+    "ადით მწვერვალზე სამი გაჩერებით. თითოეულზე დააჭირეთ მყიდველის კითხვას და ნახეთ, როგორ უპასუხა AI-მ. პასუხები ნამდვილია, შენახული 2026 წლის 22 დეკემბერს; საკუთარი კითხვის დასმა მალე იქნება. მაღაზია გამოგონილია.",
   underTyping:
-    "ადით მწვერვალზე სამი გაჩერებით. თითოეულზე დააჭირეთ მყიდველის კითხვას და ნახეთ, როგორ უპასუხა AI-მ 2026 წლის 21 დეკემბერს, ან დაწერეთ თქვენი, ქართულად თუ ინგლისურად, და AI ახლავე გიპასუხებთ. მაღაზია გამოგონილია, AI კი ნამდვილი.",
+    "ადით მწვერვალზე სამი გაჩერებით. თითოეულზე დააჭირეთ მყიდველის კითხვას და ნახეთ, როგორ უპასუხა AI-მ 2026 წლის 22 დეკემბერს, ან დაწერეთ თქვენი, ქართულად თუ ინგლისურად, და AI ახლავე გიპასუხებთ. მაღაზია გამოგონილია, AI კი ნამდვილი.",
+  underRefund:
+    "ადით მწვერვალზე სამი გაჩერებით. თითოეულზე დააჭირეთ მყიდველის კითხვას და ნახეთ, როგორ უპასუხა AI-მ 2026 წლის 22 დეკემბერს. ალპურზე თანხის დაბრუნებას და თქვენს კითხვებს, ქართულად თუ ინგლისურად, AI ახლავე უპასუხებს. მაღაზია გამოგონილია, AI კი ნამდვილი.",
   stops: "გაჩერებები მწვერვალის გზაზე",
   replay: "ჩანაწერი",
   live: {
@@ -208,17 +209,6 @@ const KA: Words = {
   },
   onTo: (name) => `შემდეგი: ${name}`,
   backTo: (name) => `უკან: ${name}`,
-  results: "ტესტების შედეგები",
 };
 
 export const WORDS: Readonly<Record<Lang, Words>> = { en: EN, ka: KA };
-
-// The language a visit starts in: the address wins, then what was chosen before, then the browser.
-export function startingLang(address: string | null, remembered: string | null, browser: readonly string[]): Lang {
-  for (const wish of [address, remembered]) {
-    if (wish === "en" || wish === "ka") {
-      return wish;
-    }
-  }
-  return browser.some((tongue) => tongue.toLowerCase().startsWith("ka")) ? "ka" : "en";
-}

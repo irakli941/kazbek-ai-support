@@ -113,7 +113,7 @@ export interface Question {
 }
 
 // Until the chatbot is on the free host, the public page answers its ready questions with replies
-// the real chatbot gave on 21 Dec 2026, saved in public/saved/answers.json.
+// the real chatbot gave on 22 Dec 2026, saved in public/saved/answers.json.
 let answering: typeof fetch = (...asked) => fetch(...asked);
 
 // Fetched on the first question, so the mountain never waits for it. If it doesn't arrive, the card

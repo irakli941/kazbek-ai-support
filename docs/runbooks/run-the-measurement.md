@@ -20,8 +20,19 @@ Ctrl-C stops it. Whatever was saved stays, and the next start carries on. Each s
 
 With Cloudflare's paid plan the day's budget can be raised: `--cloudflare-neurons 15000` for the comparison's first stage. Without it, never above 5,000 ([why](../decisions.md)).
 
+## Compare models fairly on speed
+A host has busy quarters of an hour. Models that are asked one after another can't be compared on time, so these two runs ask them in turns, with a pause of a few seconds between calls. Both start by hand and carry on where they stopped.
+
+```bash
+cd chatbot && ../harness/heavy uv run python -m chatbot.evals.measure_answers test --in-turns 2 --hosted <model> <model> <model>
+```
+```bash
+cd chatbot && ../harness/heavy uv run python -m chatbot.evals.measure_answers dev --in-turns 1.5 --times 20 --hosted <every model>
+```
+The first is stage two. The second asks 20 questions a language group only for the speed, and saves them in `results/times/`, which no score reads.
+
 ## When it ends
-- **"Everything is measured."** Run `harness/readme-numbers`: it redraws every README's badges, tables and charts from the saved runs ([spec](../specs/readmes.md)). Then read the sentences around them again, put the comparison's table in its marked place in the main README, and point the agent's part of the tool at the held-back cases.
+- **"Everything is measured."** Run `harness/readme-numbers`: it redraws every README's tables, charts and diagrams from the saved runs ([spec](../specs/readmes.md)). Then read the sentences around them again, put the comparison's table in its marked place in the main README, and point the agent's part of the tool at the held-back cases.
 - **Exit 75, steps left.** An allowance is used up. Start it again after that day begins: noon in Tbilisi for Gemini, 04:00 for Cloudflare.
 - **FAILED.** The last lines are printed and the rest is in the step's log. Fix it and start again; the other steps were not held up.
 

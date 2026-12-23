@@ -7,7 +7,6 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from chatbot.core.passages import for_language, language_of, parse_page
-from chatbot.evals.compare_search import whole_pages
 from chatbot.services.shop import load_shop
 
 STORE = Path(__file__).parents[2] / "store"
@@ -55,11 +54,6 @@ def test_georgian_also_searches_pages_that_were_never_translated() -> None:
     assert {p.lang for p in georgian if p.id.startswith("returns#")} == {"ka"}
     ids = [p.id for p in georgian]
     assert len(ids) == len(set(ids)) == len(for_language(SHOP, "en"))
-
-
-def test_whole_pages_keep_every_section() -> None:
-    sections = [s for page in whole_pages(SHOP) for s in page.sections]
-    assert sorted(sections) == sorted(s for p in SHOP for s in p.sections)
 
 
 @pytest.mark.parametrize("question", QUESTIONS, ids=lambda q: q["id"])

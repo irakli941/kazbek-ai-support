@@ -12,7 +12,7 @@ All three parts are AI engineering: embeddings, rerankers, MCP, evals. The peopl
 - **FastAPI and one plain HTML page** per screen. No front-end framework or build step for one page.
 - **Models are reached through one OpenAI-style HTTP client.** The hosted Gemini free tier and the local MLX server both speak it, so changing model is a setting. Part 3's gateway will slot in at the same place.
 - **Hosted first, local as the fallback.** Both are measured on the same questions and both numbers are published.
-- **Search models run locally** (sentence-transformers), so search is free, private and repeatable. Which ones is decided by measuring.
+- **Search models run locally** (sentence-transformers), so search is free, private and repeatable. Which ones is decided by measuring. *Until 22 Dec 2026.*
 
 ## Not done, and why
 - TypeScript: fine for the page, but the local models and eval tools are a second-class citizen there.
@@ -20,4 +20,4 @@ All three parts are AI engineering: embeddings, rerankers, MCP, evals. The peopl
 - Ollama or Docker: one more thing to install by hand. The MLX server installs with `uv` like everything else.
 
 ## Consequences
-Since 22 Dec 2026 no model runs on the Mac (the owner): the MLX server and the local fallback are out of the code, and every model is hosted.
+Since 22 Dec 2026 no model runs on the Mac (the owner): the MLX server, the local fallback and the two search models are out of the code, and every model is hosted. The search asks Cloudflare's bge-m3 ([ADR 0011](0011-search-in-memory.md)).

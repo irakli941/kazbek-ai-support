@@ -2,12 +2,12 @@
 
 How the system works today, in plain words. It follows a slim [arc42](https://arc42.org); draw diagrams in Mermaid at [C4](https://c4model.com) levels: the whole system, then its programs, then the parts of one program. Threats are in [security.md](security.md), reasons in the [decision records](../adr/README.md).
 
-Checked against `main`: not yet. (The `docs-checkup` skill keeps this line: date and last PR.)
+Checked against `main`: not yet. (The `docs-checkup` skill keeps this line: date and last merge.)
 
-Fill each section in the PR that first makes it true. An empty section means nothing is there yet.
+Fill each section in the merge that first makes it true. An empty section means nothing is there yet.
 
 ## 1. Context
-An AI support stack for a fictional shop ([product.md](../product.md)). It runs on one computer. With a key, it talks to one outside service: the Gemini API ([platforms/gemini.md](../platforms/gemini.md)) or Cloudflare Workers AI ([platforms/cloudflare-workers-ai.md](../platforms/cloudflare-workers-ai.md)). The question and the matching help-page passages go there. Without a key the programs say so and stop: no chat model runs on the computer.
+An AI support stack for a fictional shop ([product.md](../product.md)). All of it runs on one computer. The demo site, the chat and the order agent also run online, as three Cloudflare Workers. With a key, a part talks to one outside service: the Gemini API ([platforms/gemini.md](../platforms/gemini.md)) or Cloudflare Workers AI ([platforms/cloudflare-workers-ai.md](../platforms/cloudflare-workers-ai.md)). The question and the matching help-page passages go there. Without a key the programs say so and stop: no chat model runs on the computer.
 
 ## 2. Building blocks
 The programs that run and the parts inside them. Background jobs: name, what starts it, what happens when it fails.
@@ -18,15 +18,17 @@ The programs that run and the parts inside them. Background jobs: name, what sta
 | `chatbot/` web | The chat page and one address, `POST /api/ask`, which tells the answer and how it came about. Holds the public demo's limits | The page's words exist in two languages, in `words.js` |
 | `chatbot/` services | Finds passages, asks a model, falls back to the next one. `Settings` reads every setting, `ChatModel` speaks to any OpenAI-style server | A new search model or prompt needs the test set run again, and the gate's baseline saved |
 | `chatbot/` core | Passages, BM25, merging of rankings, Georgian in Latin letters, the prompt, the check on each reply, the limits. No network, no files | |
-| `chatbot/live/` | The live chat: the Cloudflare Worker `kazbek-chat`, with no address of its own ([spec](../specs/live-chat.md), [runbook](../runbooks/deploy-the-chat.md)). It runs copies of `core/` and of the services that load no search model; `services/pack_live.py` makes them | A changed help page or product needs its vectors made again, which the same script does |
+| `chatbot/live/` | The live chat: the Cloudflare Worker `kazbek-chat`, with no address of its own ([spec](../specs/live-chat.md), [runbook](../runbooks/deploy-the-chat.md)). It runs copies of `core/` and of the services it needs; `services/pack_live.py` makes them | A changed help page or product needs its vectors made again, which the same script does |
 | `chatbot/` evals | The test set, the comparisons, the saved results, and the gate `istack check` runs | |
 | `quality/` | Part 3. The gateway (`/v1/`, port 8330) and the dashboard that reads from it, in one program. `core/routes.py` is the table of models, limits and caches. The judges run in the background of the same program and are lost when it stops | Its prices and model names: `core/catalog.py`. A changed judge or prompt needs the 40 labels run again |
 | `agent/` | Part 2. A chat page, the agent's loop, a research sub-agent, and two MCP tool servers: `orders` for one customer, started for each message, and `library` for reading, started only for a research question. One database file for each visit | `agent/evals/`: new instructions or tools need a new measurement, and the check says so |
 | `agent/live/` | The live order agent: the Cloudflare Worker `kazbek-agent`, with no address of its own. One Durable Object for each visit runs the agent's own page and tools on its own copy of the shop for a day; one more counts the limits and the day's spend ([spec](../specs/live-agent.md), [runbook](../runbooks/deploy-the-agent.md)). `agent/src/agent/live.py` decides, and `python -m agent.live` copies the agent in | The host starts and stops a page around every request, so the page there has no start and stop of its own |
-| `site/` | The demo site: one page that draws Mount Kazbek in 3D from files made beforehand, in TypeScript and three.js ([ADR 0014](../adr/0014-the-demo-site-is-typescript-and-three-js.md)). It reaches the chatbot over HTTP under its own address, `/api/chatbot/`, which the dev server passes on to port 8310; and the order agent the same way under `/api/agent/`, port 8320. Online, the site's Worker `site/worker.ts` hands `/api/chatbot/ask` to `kazbek-chat` and `/api/agent/*` to `kazbek-agent`, once each is bound, and answers `/api/live`, the day's counts and lights from both, at most once a minute ([live-numbers](../specs/live-numbers.md)). No part knows about the site. Asking shows only at `?ask` | `site/public/still.jpg` is a picture of the finished view and `opening-*.webp` are of the first one: take them again when the look changes ([how](../../site/README.md)). The mountain's files are made by `site/tools/bake_terrain.py` and the route by `bake_route.py`, never edited |
-| `harness/readme-numbers` | Draws each README's badges, result tables and chart from the saved runs, and with `--check` fails when a page and its run disagree ([spec](../specs/readmes.md)). It reads files and asks no model. The agent's cases are judged by the agent's own code | A saved run that changes its shape, and the agent's results table, whose two summary lines it reads |
+| `site/` | The demo site: one page that draws Mount Kazbek in 3D from files made beforehand, in TypeScript and three.js ([ADR 0014](../adr/0014-the-demo-site-is-typescript-and-three-js.md)). It reaches the chatbot over HTTP under its own address, `/api/chatbot/`, which the dev server passes on to port 8310; and the order agent the same way under `/api/agent/`, port 8320. Online, the site's Worker `site/worker.ts` hands `/api/chatbot/ask` to `kazbek-chat` and `/api/agent/*` to `kazbek-agent`, once each is bound, and answers `/api/live`, the day's counts and lights from both, at most once a minute ([live-numbers](../specs/live-numbers.md)). It counts each visitor's requests first ([request-limit](../specs/request-limit.md)). No part knows about the site. What the public page does live is switched in `site/src/core/switches.ts`; `?ask` also asks the chatbot the stops' questions, for testing | `site/public/still.jpg` is a picture of the finished view and `opening-*.webp` are of the first one: take them again when the look changes ([how](../../site/README.md)). The mountain's files are made by `site/tools/bake_terrain.py` and the route by `bake_route.py`, never edited |
+| `harness/readme-numbers` | Draws each README's result tables, charts and diagrams from the saved runs, and with `--check` fails when a page and its run disagree ([spec](../specs/readmes.md)). It reads files and asks no model. The agent's cases are judged by the agent's own code. The look is `harness/readme_look.py`, the diagrams are tables in `harness/readme_diagrams.py` | A saved run that changes its shape, and the agent's results table, whose two summary lines it reads. A step that changes in a part: its diagram |
+| `harness/readme-film` | Records the READMEs' films from the public page in the Chrome on the Mac, as a plain visitor. No check runs it | The page's own names for its buttons and cards: a film stops and says what the page shows. The demo's model: "Why this answer" names it, so the films are taken again |
 | `harness/overnight` | The measurement run: the steps of `harness/overnight.toml`, one model each, one after another through `harness/heavy`. A step a limit stopped ends with 75 and is carried on at the next start ([ADR 0017](../adr/0017-an-eval-step-asks-one-model.md), [runbook](../runbooks/run-the-measurement.md)). Its notes and logs are in `.cache/overnight/` | A new eval runner needs a step in the plan, and the two exit codes |
-| `harness/publish` | Makes the public repo's copy of `main`: committed files only, without the workshop-only pages and lines, checked for private details, dead links and keys. With `--check` it pushes nothing, and every merge runs that. Publishing is the owner's step ([ADR 0018](../adr/0018-the-public-repo-is-a-copy-without-history.md), [runbook](../runbooks/publish-the-public-copy.md)) | A page that links a pull request, and a new workshop-only page that isn't in its `LEFT_OUT` list. The public repo `irakli941/kazbek-ai-support` is behind `main` until the owner publishes |
+| `harness/merge` | Merges a branch into this Mac's `main`: the page's rules, then `istack check`, then exactly what passed ([ADR 0020](../adr/0020-one-repo-on-github.md)) | It reads `harness/checks` and the summary `istack check` prints, so a new istack can break it: `harness/selftest` tries it with a stand-in |
+| `harness/publish` | Makes the public repo's copy of `main`: committed files only, without the workshop-only pages and lines, checked for private details, dead links and keys. With `--check` it pushes nothing, and every merge runs that. Claude runs it after a merge that visitors should see ([ADR 0018](../adr/0018-the-public-repo-is-a-copy-without-history.md), [runbook](../runbooks/publish-the-public-copy.md)) | A page that links a pull request, and a new workshop-only page that isn't in its `LEFT_OUT` list. The public repo `irakli941/kazbek-ai-support` is behind `main` until the next publish |
 
 The last column names what breaks first, in the code and outside it: a webhook address registered elsewhere, a scheduled job, another repo. Nothing in the code points at those, so they are written here or found out the hard way.
 
@@ -48,9 +50,8 @@ flowchart TD
   Q[Question] --> L{Georgian in Latin letters?}
   L -- yes --> C[Turn into Georgian letters] --> S
   L -- no --> S[Keyword search and meaning search]
-  S --> F[Merge the two rankings, best 10]
-  F --> R[Reranker orders them, best 5]
-  R --> T{Is the best one close enough?}
+  S --> F[Merge the two rankings, best 5]
+  F --> T{Is any page close enough in meaning?}
   T -- no --> U["I don't know. No model is asked"]
   T -- yes --> M[Hosted model, or the other host's when it fails]
   M --> K{Does it cite a passage it was given?}
@@ -75,7 +76,7 @@ sequenceDiagram
   P->>A: saved first, then worked on
   A->>O: list_orders, check_return
   A->>O: start_return
-  O-->>A: asks: "Return NO-1001, 480 GEL back?"
+  O-->>A: asks: "Return NO-1001, $179 back?"
   A-->>C: a card with exactly that question
   C->>P: Confirm
   A->>O: the same call, same key, with the yes
@@ -111,7 +112,7 @@ sequenceDiagram
 ## 4. Data
 The chatbot keeps no questions and no answers. For the demo's limits it holds hashed visitor addresses in memory for up to a day, and they are gone when it stops. Vectors of the shop's pages are cached in `chatbot/.cache/` and can be deleted at any time. Test runs save the test set's questions and the models' answers in `chatbot/evals/results/`.
 
-The demo site keeps nothing. Its mountain and the route on it are five files in `site/public/terrain/`, made once from open map data ([platforms/map-data.md](../platforms/map-data.md)); the page loads only those, so a visit reaches no map service. `site/public/dashboard/` is part 3's dashboard as files with the saved runs, written by `quality.web.export` and kept in git ([spec](../specs/public-dashboard.md)).
+The demo site keeps nothing but the language of the last visit, in the visitor's own browser. Its mountain and the route on it are five files in `site/public/terrain/`, made once from open map data ([platforms/map-data.md](../platforms/map-data.md)); the page loads only those, so a visit reaches no map service. `site/public/dashboard/` is part 3's dashboard as files with the saved runs, written by `quality.web.export` and kept in git ([spec](../specs/public-dashboard.md)).
 
 Part 2 keeps one SQLite file for each visit in `agent/.cache/visits/`: orders, returns, refunds, tickets, chats and the log. It starts as a copy of `store/`. Chats hold what the visitor typed. The models and the log get marks instead of personal data. A file is deleted 90 days after its last use (`KEEP_DAYS`), as the shop's privacy page promises. Old files are looked for when a new visit starts, so on a computer where nobody opens the page they stay longer.
 
@@ -125,9 +126,8 @@ The three programs are not deployed. Each is started from its folder on the read
 ## 6. Quality and risks
 - **Hosted model down, slow (12 seconds on Cloudflare, 20 on Google) or over its limit:** the other host's model answers when there is a key for it, and the page names it. Otherwise the page shows an error with a way to try again.
 - **Gateway off:** a part that is set to use it can't answer. The page says so and offers to try again.
-- **Judges can be wrong:** they agreed with 36 of 40 labels, and missed 2 of 11 bad answers. The dashboard says so next to every verdict count.
-- **Search needs nothing from outside** once its models are downloaded.
-- **Memory:** the search models and a 12B chat model don't fit beside other work on a 16 GB computer ([ADR 0010](../adr/0010-one-heavy-job-at-a-time.md)).
+- **Judges can be wrong:** they caught 119 of 150 answers with one fact changed, but 4 of 30 where a "yes" became a "no" or back, and marked 45 of 839 good answers wrongly. The dashboard has a section on it ([spec](../specs/quality-judges.md)).
+- **Search needs Cloudflare** for the question's vector. When it doesn't answer, the page shows an error with a way to try again.
 
 ## 7. Glossary
 | Word | Means |

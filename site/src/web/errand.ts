@@ -14,6 +14,8 @@ import { orderTalk } from "./order-card";
 import { receipt } from "./receipt";
 
 const LOOK_AGAIN_MS = 1000;
+// After this long the card says that the agent is still at it.
+const SLOW_AFTER_MS = 8000;
 // How long a signed receipt stays, so the signature is seen.
 const SIGNED_STAYS_MS = 1400;
 
@@ -38,6 +40,7 @@ export class OrderErrand {
   // Counts the steps. A look that a later step has overtaken says nothing new.
   #step = 0;
   #timer: ReturnType<typeof setTimeout> | undefined;
+  #slow: ReturnType<typeof setTimeout> | undefined;
   // The last thing the talk was scrolled to.
   #newest = "";
   // The refund whose paper is on the page, and the language it is written in.
@@ -190,7 +193,13 @@ export class OrderErrand {
     }
     clearTimeout(this.#timer);
     this.#step += 1;
-    this.#set({ sending: true, trouble: undefined });
+    clearTimeout(this.#slow);
+    this.#slow = setTimeout(() => {
+      if (deskScreen(this.#errand, this.#words()).busy) {
+        this.#set({ isSlow: true });
+      }
+    }, SLOW_AFTER_MS);
+    this.#set({ sending: true, trouble: undefined, isSlow: false });
     let taken = false;
     try {
       taken = (await step()) !== false;

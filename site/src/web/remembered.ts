@@ -1,4 +1,4 @@
-// The language the visitor chose, kept in their own browser and nowhere else.
+// The language of the last visit, kept in their own browser and nowhere else.
 
 import type { Lang } from "../core/answer";
 

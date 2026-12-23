@@ -11,7 +11,7 @@ interface Product {
   sku: string;
   slot: string;
   // biome-ignore lint/style/useNamingConvention: the shop's file names it so, and every part reads that file
-  price_gel: number;
+  price_usd: number;
   specs: { crampons?: string; binding?: string };
 }
 
@@ -41,7 +41,7 @@ describe("the shop's three sets", () => {
     for (const slot of slots) {
       const prices = sets
         .flatMap((set) => gear(set).filter((product) => product.slot === slot))
-        .map((product) => product.price_gel);
+        .map((product) => product.price_usd);
       expect(prices, slot).toEqual(prices.toSorted((one, other) => one - other));
       expect(new Set(prices).size, slot).toBe(prices.length);
     }

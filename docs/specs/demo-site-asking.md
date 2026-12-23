@@ -1,5 +1,5 @@
 # The demo site, step 2: asking a question on the mountain
-Status: built (off, shown only at `?ask`. How the page looks, and what a visitor does on it, is in [demo-site-lights.md](demo-site-lights.md), which wins where the two differ)
+Status: tested live on 22 Dec 2026, a typed question in each language on the public page in Chrome (how the page looks, and what a visitor does on it, is in [demo-site-lights.md](demo-site-lights.md), which wins where the two differ)
 
 Part of [the demo site](demo-site.md). The chatbot it asks is described in [chatbot-answers.md](chatbot-answers.md) and [chatbot-why.md](chatbot-why.md).
 

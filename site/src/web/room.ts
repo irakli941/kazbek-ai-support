@@ -23,17 +23,20 @@ export class Room {
     this.#card = card;
   }
 
-  readonly frame = (isOpen: boolean, step: number, calm: boolean): void => {
+  // Gives the edge of the free part of the window: where the open card begins, or the window ends.
+  readonly frame = (isOpen: boolean, step: number, calm: boolean): number => {
+    const edge = WIDE.matches && isOpen ? this.#card.offsetLeft : innerWidth;
     // Until the mountain has taken the place of the still picture under it, both must match.
     this.#isShown ||= getComputedStyle(this.#stage).opacity === "1";
     if (!this.#isShown) {
-      return;
+      return edge;
     }
     const share = calm ? 1 : 1 - Math.exp(-step / SETTLES);
-    const left = WIDE.matches && isOpen ? (innerWidth - this.#card.offsetLeft) / 2 : 0;
+    const left = (innerWidth - edge) / 2;
     const up = WIDE.matches ? 0 : innerHeight * (isOpen ? UP.open : UP.closed);
     this.#left += (left - this.#left) * share;
     this.#up += (up - this.#up) * share;
     this.#mountain.shift(this.#left, this.#up);
+    return edge;
   };
 }

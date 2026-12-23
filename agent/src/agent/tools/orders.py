@@ -148,7 +148,7 @@ def build(settings: ServerSettings) -> MCPServer:  # noqa: C901 - one short func
             ),
         ],
         handover: Annotated[
-            Handover, Field(description="Bring it to a shop (free) or courier pickup (8 GEL)")
+            Handover, Field(description="Bring it to a shop (free) or courier pickup ($3)")
         ],
         said: Annotated[Said, Resolve(ask_return)],
         bank_account: Annotated[
@@ -218,6 +218,9 @@ def main() -> None:
     settings = ServerSettings()
     if not settings.database.exists():  # started by another MCP client, without our page
         Database(settings.database).fill(load_shop(settings.store_dir))
+    elif not Database(settings.database).is_current():
+        message = f"{settings.database} is from an older version of the shop: delete it, then start"
+        raise SystemExit(message)
     build(settings).run("stdio")
 
 

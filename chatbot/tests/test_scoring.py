@@ -17,8 +17,8 @@ from chatbot.evals.scoring import (
 @pytest.mark.parametrize(
     ("text", "fact", "found"),
     [
-        ("It costs 8 GEL.", "8", True),
-        ("It costs 18 GEL, 80 for two, or 8.5.", "8", False),
+        ("It costs $8.", "8", True),
+        ("It costs $18, 80 for two, or 8.5.", "8", False),
         ("48 საათში მოგვწერეთ", "48", True),
         ("48-საათიანი ვადა", "48", True),
         ("31 იანვრამდე", "31 იანვ", True),
@@ -63,7 +63,7 @@ def test_scores_count_each_kind_of_mistake() -> None:
             id="q",
             date="2026-12-21",
             kind=kind,
-            text="8 GEL",
+            text="$8",
             raw="",
             sources=cited,
             sections=[[c] for c in cited],
@@ -112,7 +112,7 @@ def test_one_answer_is_right_or_not(
         id="q",
         date="2026-12-21",
         kind=kind,
-        text="8 GEL",
+        text="$8",
         raw="",
         sources=cited,
         sections=[[c] for c in cited],

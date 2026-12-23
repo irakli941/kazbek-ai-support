@@ -20,22 +20,23 @@ A portfolio-grade AI support stack for a fictional outdoor shop, in English and 
 - **Grill every spec, plan, roadmap or scope change** with the `grilling` skill before the owner sees it. Here you play both sides: ask the questions, look up the facts in `docs/` and the official documentation, and settle each one yourself. Check the plan against `docs/architecture/` and `docs/adr/` and name any conflict. Always ask "which hard blocks does this need?" too (ADR 0003). Then build.
 - **Say exactly how far a thing got,** in the words of `docs/product.md`: planned, built, on, tested live. "Built" is never reported as "works".
 - **Done means tested live:** run against the real service or device, end to end, with the date and how it was checked written down.
-- **Every PR keeps the docs true.** It updates its line in `docs/hot.md`, and `docs/architecture/`, `docs/product.md` and `docs/runbooks/` where it changes what they say, and adds or edits an ADR for a lasting technical choice (`docs/adr/README.md` says when). Outside research goes in `docs/research/`, a platform's rules in `docs/platforms/`.
+- **Every merge keeps the docs true.** It updates its line in `docs/hot.md`, and `docs/architecture/`, `docs/product.md` and `docs/runbooks/` where it changes what they say, and adds or edits an ADR for a lasting technical choice (`docs/adr/README.md` says when). Outside research goes in `docs/research/`, a platform's rules in `docs/platforms/`.
 - **Measure, don't assume.** A model, prompt, chunk size or search method is chosen by comparing at least two options on the test set, in English and Georgian. The table goes in `docs/decisions.md`. Tune on the `dev` questions only; report the `test` ones.
 - **Push back in one line** when a plan, the owner's or yours, works against the goal above. Give the fix and carry on with it.
-- **Trunk-based.** Branch from `main`; merge back as soon as the checks pass and your own `/code-review` findings are fixed. Stacks are at most 3 PRs deep, each branch already in a PR.
-- **Work reaches GitHub through pull requests** (ADR 0015). `origin` is the private workshop. Push your own branch, open a PR, run `istack check --pr <n>`, paste its summary into the body, then `gh pr merge <n> --merge`.
-- **`main` changes only through a merged PR.** The deny list in `.claude/settings.json` blocks pushes to `main`, force pushes, `--no-verify`, `rm -rf`, reading `.env` and the owner's other connected accounts; don't look for a way round (ADR 0003, ADR 0009). The `.githooks/pre-push` hook stands behind it.
-- **The public repo is a copy of `main` without history** (ADR 0018), so every page must read well to a stranger: no pull request or commit links, no private detail. `check public-copy` holds it. A workshop-only line ends with `<!-- private -->`; a workshop-only page goes in `LEFT_OUT` in `harness/publish`. The owner publishes; Claude runs `harness/publish --check`.
-- **Checks run on the owner's Mac** (ADR 0004): `istack check --pr <n>` before every merge, its summary pasted into the PR. Full suites run only that way, so they wait their turn; single test files while developing.
+- **Trunk-based.** Branch from `main`; merge back as soon as your own review is answered. Stacks are at most 3 branches deep and merge from the bottom.
+- **Review before merge.** Run `/code-review` and answer each finding under "## Review" on the merge's page. Also ask "does this change make `docs/architecture/security.md` wrong?" and correct it on the same branch. Fix now what loses data or money, opens a hole, or breaks the task. Write the rest down in `docs/hot.md` or a spec ("later:"), or say why not ("dismissed:"). At most two rounds: when serious findings are still left, make the change smaller. A hole this branch opens is fixed on it; one already on `main` gets a small branch of its own.
+- **Merge only with `harness/merge <page.md>`** (ADR 0020), run in the branch's own worktree. It runs every check on top of the newest `main` and merges exactly that, with the page as its message. The workshop is this git repo on the owner's Mac; nothing is pushed.
+- **`main` changes only through `harness/merge`:** no commit and no `git merge` on it by hand. The hooks in `.githooks/` refuse a push to it and a commit with a key in it. The deny list in `.claude/settings.json` blocks pushes to `main`, force pushes, `--no-verify`, merges on GitHub, `rm -rf`, reading `.env` and the owner's other connected accounts. Don't look for a way round any of them (ADR 0003, ADR 0009).
+- **The public repo is a copy of `main` without history** (ADR 0018), so every page must read well to a stranger: no pull request or commit links, no private detail. `check public-copy` holds it. A workshop-only line ends with `<!-- private -->`; a workshop-only page goes in `LEFT_OUT` in `harness/publish`. Claude runs `harness/publish` after a merge that visitors should see, then looks at the repo signed out.
+- **Checks run on the owner's Mac** (ADR 0004). Full suites run only through `istack check` or `harness/merge`, so they wait their turn; single test files while developing.
 - **Unfinished or unproven features merge behind a flag, off** (ADR 0005).
-- **Bug fixes start with a failing test.** Rules that must hold for every input (money, permissions, limits, never doing a thing twice) get a property test beside the examples.
+- **Bug fixes start with a failing test.** Commit both, then `istack prove <command that runs the test>` shows that it fails without the fix. Rules that must hold for every input (money, permissions, limits, never doing a thing twice) get a property test beside the examples.
 - **Strict linting, always.** The linter runs at its strictest with warnings as errors, and has this project's own rules. An exception is one line, with the reason beside it. The formatter runs on each file Claude edits (`istack format-edited`), and `check format` gates the merge.
-- **A correction made twice becomes a check, not more text:** a lint rule whose message names the cause and the fix, proven on a bad and an allowed sample, or a test (ADR 0003).
+- **A correction made twice becomes a check, not more text:** a lint rule whose message names the cause and the fix, proven on a bad and an allowed sample, or a test (ADR 0003). A rule no check can hold, about one part of the code, goes in `.claude/rules/<part>.md` with `paths:`, so it loads only there.
 - **Watch production yourself,** once something is live. After each deploy and live test, read the error tracker and the server logs, fix what is real, and close what is fixed.
 - **Free tiers only.** Pick services with a free plan that can't turn into a bill. A paid plan, or a sign-up that asks for a card, goes in `docs/owner-todo.md` with the price and why.
-- **The Mac's disk is tight.** Worktrees live outside the repo, in `../ai-support-stack-worktrees/<name>`; remove each one right after its PR merges, with its test database, screenshots and logs. At most 3 builds at once.
-- **Never freeze the Mac** (ADR 0010). It has 16 GB, and the owner works on it. Heavy jobs (an eval run, building embeddings, a browser test suite) run one at a time across all threads, through `harness/heavy`, which waits for its turn and for 3 GB of spare memory. No chat model runs on the Mac: every one is hosted (the owner, 22 Dec 2026).
+- **The Mac's disk is tight.** Worktrees live outside the repo, in `../ai-support-stack-worktrees/<name>`; remove each one right after its branch merges, with its test database, screenshots and logs. At most 3 builds at once.
+- **Never freeze the Mac** (ADR 0010). It has 16 GB, and the owner works on it. Heavy jobs (a browser test suite, the measurement run) run one at a time across all threads, through `harness/heavy`, which waits for its turn and for 3 GB of spare memory. No AI model runs on the Mac, the search models included: every one is hosted (the owner, 22 Dec 2026).
 - **Save tokens by hand.** Put `rtk` in front of a command whose long output you only skim: `rtk git log`, `rtk git status`, `rtk ls`, `rtk test uv run pytest -q`, `rtk err uv run ruff check`. Run the plain command when the exact output matters: a failing test, a diff, a search or file list that must be complete, a number for a README, and vitest. rtk stays opt-in, its automatic hook off (`rtk init` is the owner's call). One task per session; start a fresh one for the next. What rtk cuts here: `docs/decisions.md`, 22 Dec 2026.
 - Comments say why, never what. Few of them.
 - Keep it small. Prefer deleting to adding. No feature, setting or abstraction "for later".
@@ -52,6 +53,7 @@ pstack is the one workflow. A second workflow pack would contradict its plan, re
 | A spec, plan, roadmap or scope change | `grilling` |
 | Reviewing a diff before merge | `/code-review` |
 | Before a release | `/security-review`, then `docs-checkup` |
+| Before launch, or the owner asks if the app is safe | `security-check`: the whole app, not one change |
 | Editing `CLAUDE.md`, a skill, or another page agents follow | `writing-for-agents` |
 | The same mistake twice | `pstack:correct`, ending in a lint rule or test |
 
@@ -67,9 +69,10 @@ pstack is the one workflow. A second workflow pack would contradict its plan, re
 9. **No secrets in code, docs, logs or prompts.** Environment variables only, each named in `.env.example`.
 
 ## Commands
-- All checks before a merge: `istack check --pr <n>`. What it runs is listed in `harness/checks`.
+- Merge a branch: `harness/merge <page.md>`. The checks alone: `istack check`. What they run is listed in `harness/checks`.
 - Docs only: `istack docs`. The guards only: `istack doctor`, and `harness/selftest` for this project's own
-- What the public repo would get, checked: `harness/publish --check` ([runbook](docs/runbooks/publish-the-public-copy.md))
+- Update the public repo: `harness/publish`; the check alone: `harness/publish --check` ([runbook](docs/runbooks/publish-the-public-copy.md))
+- A newer istack, only when the owner asks: `istack update`, then a merge of its own.
 - `istack` missing on this machine: https://github.com/irakli941/istack-cli#install
 - Install: `cd chatbot && uv sync`; for the demo site, `cd site && npm ci`
 - Run it: see `chatbot/README.md`

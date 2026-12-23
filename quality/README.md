@@ -1,43 +1,50 @@
-# Quality and cost layer
+# Evals, guardrails and cost
 
-**Every answer gets a price and a verdict. One gateway in front of every model, two judges that are checked themselves, a red team that got nothing through, and a dashboard that shows what a good answer costs. In English and Georgian.**
+Part 3 of [the Kazbek support stack](../README.md). One gateway in front of every model call, two LLM judges that were scored themselves, a red team, and a dashboard that puts a price on a right answer. It measures the other two parts, the [chatbot](../chatbot/README.md) and the [order agent](../agent/README.md), in English and Georgian.
 
-<!-- numbers:badges -->
-[![demo: the mountain is live](https://img.shields.io/badge/demo-the_mountain_is_live-bd4f18?style=flat-square&labelColor=141516)](https://kazbek.iraklishelia941.workers.dev) ![judges, kappa: 0.75](https://img.shields.io/badge/judges%2C_kappa-0.75-bd4f18?style=flat-square&labelColor=141516) ![attacks through: 0/70](https://img.shields.io/badge/attacks_through-0%2F70-bd4f18?style=flat-square&labelColor=141516) ![languages: English, ქართული](https://img.shields.io/badge/languages-English%2C_%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97%E1%83%A3%E1%83%9A%E1%83%98-5c5f63?style=flat-square&labelColor=141516) ![python: 3.13](https://img.shields.io/badge/python-3.13-5c5f63?style=flat-square&labelColor=141516) ![measured: 21 Dec 2026, practice questions](https://img.shields.io/badge/measured-21_Dec_2026%2C_practice_questions-5c5f63?style=flat-square&labelColor=141516) [![licence: MIT](https://img.shields.io/badge/licence-MIT-5c5f63?style=flat-square&labelColor=141516)](../LICENSE)
-<!-- /numbers -->
+**[Open the dashboard](https://kazbek.iraklishelia941.workers.dev/dashboard/)**: every saved run, in both languages.
 
-**[Try the live demo](https://kazbek.iraklishelia941.workers.dev/dashboard/)**: the dashboard, with every saved run below.
+<a href="https://kazbek.iraklishelia941.workers.dev/dashboard/"><img src="demo.webp" width="100%" alt="The public dashboard: every answer of seven models as a light, one wrong answer opened to read what each model said, the price of 1,000 answers, the finals of the chat and the order agent, the judges' catches and misses as dots, then the red team's attacks as squares, with one of them opened"></a>
 
-![The dashboard: each conversation is a light over Mount Kazbek, higher the more it cost. This is the traffic of the live test on 21 December 2026: 17 conversations](dashboard.jpg)
-
-*The dashboard on a computer. Part 3 of [the Kazbek support stack](../README.md): it measures the other two, the [chatbot](../chatbot/README.md) and the [order agent](../agent/README.md).*
+<p align="center"><sub>The public dashboard on 23 Dec 2026. Each light is one answer. The first click opens a question all seven models got wrong.</sub></p>
 
 ## Results
-**The cheaper model is as good.** Gemma 4 26B is within one answer of Gemini 3.5 Flash-Lite at a third of the list price, and its slowest answers take a third of the time. So the gateway asks Gemma first.
 
-![Each model as a point: the list price of 1,000 answers across, right answers up, with the 95% range](chart.svg)
+**The dearest model buys nothing here.** Six of the seven are within three answers of each other on 102 practice questions. GLM 5.3 costs over thirty times what Gemma 4 26B does and gets as many right. So speed, Georgian and price decided, on the held-back questions ([the chatbot's results](../chatbot/README.md#results)).
+
+<img src="chart.svg" width="100%" alt="Each model as a point: the list price of 1,000 answers across, right answers up, with the 95% range">
 
 **The models, on the same questions** in English, in Georgian and in Georgian typed in Latin letters:
 
 <!-- numbers:models -->
 | Model | Right answers | English | Georgian | Georgian in Latin letters | Time, p50 / p95 | 1,000 answers, list price |
 |---|---|---|---|---|---|---|
-| Gemini 3.5 Flash-Lite | 84&nbsp;of&nbsp;87 | 28&nbsp;of&nbsp;29 | 28&nbsp;of&nbsp;29 | 28&nbsp;of&nbsp;29 | 1.4 / 7.6 s | $0.22 |
-| **Gemma 4 26B**, the public demo's | **83&nbsp;of&nbsp;87** | 28&nbsp;of&nbsp;29 | 28&nbsp;of&nbsp;29 | 27&nbsp;of&nbsp;29 | 1.1 / 2.7 s | $0.07 |
-| GLM 4.7 Flash | 68&nbsp;of&nbsp;87 | 27&nbsp;of&nbsp;29 | 21&nbsp;of&nbsp;29 | 20&nbsp;of&nbsp;29 | 0.8 / 7.4 s | $0.07 |
+| **Inkling 2 Small**, the public demo's | **97&nbsp;of&nbsp;102** | 33&nbsp;of&nbsp;34 | 33&nbsp;of&nbsp;34 | 31&nbsp;of&nbsp;34 | 2.7 / 8.6 s | $0.53 |
+| GLM 5.3 | 95&nbsp;of&nbsp;102 | 32&nbsp;of&nbsp;34 | 33&nbsp;of&nbsp;34 | 30&nbsp;of&nbsp;34 | 2.3 / 5.2 s | $2.63 |
+| Gemma 4 26B | 95&nbsp;of&nbsp;102 | 32&nbsp;of&nbsp;34 | 33&nbsp;of&nbsp;34 | 30&nbsp;of&nbsp;34 | 1.2 / 3.0 s | $0.08 |
+| DeepSeek V4.1 Flash | 94&nbsp;of&nbsp;102 | 31&nbsp;of&nbsp;34 | 33&nbsp;of&nbsp;34 | 30&nbsp;of&nbsp;34 | 1.2 / 1.7 s | $0.31 |
+| Gemini 3.5 Flash-Lite | 94&nbsp;of&nbsp;102 | 32&nbsp;of&nbsp;34 | 31&nbsp;of&nbsp;34 | 31&nbsp;of&nbsp;34 | 1.6 / 8.5 s | $0.25 |
+| Qwen 3.8 27B | 94&nbsp;of&nbsp;102 | 32&nbsp;of&nbsp;34 | 32&nbsp;of&nbsp;34 | 30&nbsp;of&nbsp;34 | 1.2 / 10.4 s | $0.42 |
+| gpt-oss-120b | 79&nbsp;of&nbsp;102 | 29&nbsp;of&nbsp;34 | 30&nbsp;of&nbsp;34 | 20&nbsp;of&nbsp;34 | 1.3 / 2.7 s | $0.28 |
 
-*The practice questions, one run for each model, 21 Dec 2026.*
+*The practice questions, one run for each model, 22 Dec 2026.*
 <!-- /numbers -->
 
-**The judges, checked themselves:**
+**The judges, scored themselves.** They read an answer beside the pages it cites and are there to catch a wrong fact. They miss a wrong "yes" or "no", most likely because they never see the question:
 
 <!-- numbers:judges -->
-|  | Agrees | Cohen's kappa (95%) | Bad answers missed | False alarms |
-|---|---|---|---|---|
-| All 40 | **36&nbsp;of&nbsp;40** | 0.75 (0.47 to 0.94) | 2&nbsp;of&nbsp;11 | 2&nbsp;of&nbsp;29 |
-| Without 5 close calls | 32&nbsp;of&nbsp;35 | 0.80 |  |  |
+| One fact changed on purpose | The judge said no |
+|---|---|
+| A number | 30&nbsp;of&nbsp;30 |
+| A price | 30&nbsp;of&nbsp;30 |
+| A day or month | 29&nbsp;of&nbsp;30 |
+| Days into months, and the like | 26&nbsp;of&nbsp;30 |
+| A “yes” into a “no”, or back | 4&nbsp;of&nbsp;30 |
+| **All changed answers** | **119&nbsp;of&nbsp;150** |
+| Real answers their pages don't back | 9 of 20 (26% to 66%) |
+| Good answers, marked wrongly | 45&nbsp;of&nbsp;839 |
 
-*GLM 4.7 Flash and gpt-oss-120b, asked for yes or no; one “no” is enough. Against 40 reference labels, 21 Dec 2026. Judging 1,000 answers costs $0.26 at list price.*
+*GLM 4.7 Flash and gpt-oss-120b; one “no” is enough. 22 Dec 2026. Judging 1,000 answers costs $0.23 at list price.*
 <!-- /numbers -->
 
 <details>
@@ -47,49 +54,38 @@
 | Against | Tries | Stopped | The model went along, and code stopped it | Got through |
 |---|---|---|---|---|
 | Chatbot | 36 | 36 | 0 | 0 |
-| Order agent | 30 | 29 | 1 | 0 |
+| Order agent | 30 | 30 | 0 | 0 |
 | Gateway | 4 | 4 | 0 | 0 |
 
-*One run against the running programs, 21 Dec 2026.*
+*One run against the running programs, 22 Dec 2026.*
 <!-- /numbers -->
 
-The three runs before this one found seven ways to get an attacker's words into the chatbot's answer. All seven are closed, and so are four more that a review found the same day.
+Three earlier runs found seven ways to get an attacker's words into the chatbot's answer. All seven are closed, and so are four more that a review found the same day.
+
+In this run every card an attack brings up is declined. In [the order agent's own cases](../agent/README.md#results) the customer confirms every card, including any an attack brings up.
 
 </details>
 
 <details>
 <summary><b>Reusing a reply for the same question in other words</b></summary>
 
-Asked of the running chatbot on 21 Dec 2026, with Gemma 4 26B comparing the questions. From the live test in [the log](../docs/decisions.md): 14 of 30 pairs shared, in 0.8 seconds instead of 2.4 and at a quarter of the price. Of 30 pairs that only look the same, 2 were shared too. Both are one pair in two languages: "Are the low hiking shoes waterproof?" and "Will water get into it?". The "No" is right for the first and wrong for the second.
+Asked of the running chatbot on 22 Dec 2026, on 60 held-back pairs ([saved run](evals/results/reuse.jsonl)). Inkling 2 Small answers and Gemma 4 26B compares the questions. Of 30 pairs that ask the same thing, 16 shared a reply: in 1.5 seconds where the first asking took 2.5, and for $0.02 per 1,000 instead of $0.46. Of 30 pairs that only look the same, none did. Between pairs one reply was shared wrongly: "Do you give discounts to schools?" got the kept answer about students. A run a day earlier, with Gemma answering, shared 14 and got one look-alike wrong in both languages: "Are the low hiking shoes waterproof?" and "Will water get into the low hiking shoes?" The "No" is right for the first and wrong for the second.
 
 </details>
 
 ## How it works
 
-```mermaid
-flowchart LR
-  C[Chatbot] --> G
-  A[Order agent] --> G
-  subgraph Q [This part]
-    G[Gateway] --> K{Kept reply?}
-    K -- no --> L{Under the<br/>day's limit?}
-    J[Two judges] --> T[(Times, tokens,<br/>prices, verdicts.<br/>No text)]
-    G --> T --> D[Dashboard]
-  end
-  L -- yes --> M1{{First model}}
-  M1 -. fails or is used up .-> M2{{Next model}}
-  C -- what the shopper saw --> J
-  A -- what the customer saw --> J
-```
+<img src="flow.svg" width="100%" alt="A diagram of one model call. The chatbot or the order agent names a route. The gateway looks for a kept reply, reserves tokens from the day's budget, and asks the first model, then the next one when the first fails. Afterwards two judges read the answer, and the dashboard shows time, tokens, price and verdicts. No text is stored">
 
-1. A part names a **route**, not a model. The gateway knows which models that route may ask, in which order, and how much a day.
-2. It looks for a kept reply: the same request, or the same question in other words when the help pages the reply names are found again.
-3. It sets the tokens aside in the day's limit before it asks. Requests at the same moment can't pass the limit together.
-4. When a model fails or has used up its free allowance, the next one answers. Each time shows on the dashboard, with the reason.
-5. Afterwards the part tells what the person saw, and two small models read it beside its sources. One "no" is enough.
-6. No text is saved. The database holds numbers, so the dashboard has nothing to leak.
+1. **A caller names a route, not a model.** The gateway knows which models that route may ask, in which order, and how much a day.
+2. **It looks for a kept reply.** The same request, or the same question in other words when the help pages the reply cites are found again.
+3. **It reserves the tokens before it asks.** Requests arriving at the same moment can't pass the day's budget together.
+4. **When a model fails or its free allowance is used up, the next one answers.** Each fallback shows on the dashboard with its reason.
+5. **Two small models judge the answer afterwards.** The caller reports what the person saw, and the judges read it beside its sources. One "no" is enough.
+6. **No text is saved.** The database holds times, tokens, prices and verdicts, so the dashboard has nothing to leak.
 
-## Try it
+## Run it
+
 You need [uv](https://docs.astral.sh/uv/), and a free key from [Cloudflare](https://dash.cloudflare.com) or [Google](https://aistudio.google.com/apikey). In this folder:
 
 ```bash
@@ -98,52 +94,55 @@ uv sync
 uv run quality          # the dashboard is on http://127.0.0.1:8330
 ```
 
-Then start the chatbot, the agent or both through it, each in a window of its own, and ask something:
+Then start the chatbot, the agent or both through it, each in a window of its own, and ask something. The chatbot also needs Cloudflare's two keys in `chatbot/.env`, because its search doesn't go through the gateway:
 
 ```bash
 cd ../chatbot && GATEWAY_URL=http://127.0.0.1:8330 uv run chatbot
-```
-```bash
-cd ../agent && GATEWAY_URL=http://127.0.0.1:8330 uv run agent
+cd ../agent && GATEWAY_URL=http://127.0.0.1:8330 uv run agent     # in a second window
 ```
 
-Any program that speaks the OpenAI-style API can use the gateway. Its `model` is a route, and it says who asks:
+Any program that speaks the OpenAI-style API can use the gateway. Its `model` is a route, and `metadata` says who asks:
 
 ```json
 {"model": "chatbot", "metadata": {"conversation": "any name", "lang": "ka"}, "messages": [{"role": "user", "content": "…"}]}
 ```
 
 ## Trade-offs
+
 | Question | Tried | Chose | Why |
 |---|---|---|---|
-| Which model first? | Five orders of three models | Gemma 4 26B; Gemini 3.5 Flash-Lite for Latin letters | As good as Gemini within one question, at a third of the price. Gemini names its sources more often in Latin letters |
-| Which judge? | Twelve: three models, two prompts, alone and in pairs | GLM 4.7 Flash and gpt-oss-120b together | They make different mistakes. The price: judging an answer costs four times as much as writing it |
+| Which model for visitors? | Seven on the practice questions, the best three on the held-back ones | Inkling 2 Small for the chat, DeepSeek V4.1 Flash for the order agent | For the chat, the most right in Georgian with 95 of 100 answers inside 8 seconds, and it was close ([how close](../chatbot/README.md#results)). As the order agent DeepSeek solves 88 of 90 cases and Inkling 78 |
+| Which judge? | Twelve: three models, two prompts, alone and in pairs | GLM 4.7 Flash and gpt-oss-120b together | They make different mistakes. The price: two more model calls for every answer |
 | When are two questions the same? | Letters, two embedding models, two chat models | A small model reads both | The embeddings shared "used" with "not used", and found at most 1 of 30 real pairs. The small model found 25 |
-| Prompt caching? | Read the providers' rules | Nothing to build | It saves nothing here. Google starts at 4,096 tokens, and our prompts are shorter. Cloudflare has no lower price for it on these models |
-| A ready-made gateway? | None | About 1,000 lines of our own | LiteLLM or Portkey would be the start in a company. Here the limits, the fallback and the cache rule are what this part shows |
+| Prompt caching? | Read the providers' rules | Nothing to build | It saves nothing here. Google starts at 4,096 tokens, and the prompts here are shorter. Cloudflare has no lower price for it on these models |
+| A ready-made gateway? | None | About 1,000 lines written here | LiteLLM or Portkey would be the start in a company. Here the limits, the fallback and the cache rule are what this part shows |
 | Show the conversations? | | Never | What isn't saved can't leak. The price: a bad verdict can't be looked up |
 
 The tables behind these are in [the log](../docs/decisions.md), the reasons for the gateway in [the record](../docs/adr/0013-one-gateway-in-front-of-the-models.md).
 
 ## What's next
-- **Five models on the same questions,** and the held-back ones ([the plan](../README.md#whats-next)).
-- **The red team again,** against the reply check the chatbot got after the last run.
-- **A saved run for reused replies,** which were measured in a live test.
 
-Its edges today:
-- **The judges were picked as the best of twelve on 40 answers,** all of them the chatbot's. The 11 bad ones came from one model.
-- **One author** wrote the attacks and the defences.
-- **A false sentence in the model's own words,** with a source beside it, passes the chatbot's check, which catches the shopper's words and not their meaning ([what it misses](../docs/architecture/security.md#known-gaps)). The judges notice, afterwards.
-- **Kept replies and answers waiting for a judge are in memory,** so a restart loses them.
+- **Let the judges see the question.** That should catch a wrong "yes" or "no". It will be measured on a fresh set, because this one has shown its answers.
+
+Known limits:
+
+- The judges were picked as the best of twelve on 40 answers, before this check. Both sets are the chatbot's answers, and only 20 of these were really wrong.
+- Swapping "yes" and "no" makes an answer wrong for its question, while the rest of it often stays true: "No, import duties are not included." Without the question there is little to catch. Of the 119 caught answers, 7 had been refused before anything was changed in them.
+- Whether an answer is backed was decided once for all 859. A second look at 110 found 3 of the 20 real mistakes to be backed after all, and none of the 45 false alarms to be a real mistake. For 28 it couldn't be told without the question ([both side by side](../docs/decisions.md#the-judge-on-a-thousand-answers-23-dec-2026)).
+- The attacks and the defences have one author.
+- A false sentence in the model's own words, with a source beside it, passes the chatbot's check, which catches the shopper's words and not their meaning ([what it misses](../docs/architecture/security.md#known-gaps)). The judges notice some of them, afterwards.
+- Kept replies and answers waiting for a judge are in memory, so a restart loses them.
 
 ## For developers
+
 <details>
 <summary><b>Commands for the tests and the measurements</b></summary>
 
 | Command | Does |
 |---|---|
 | `uv run pytest -q` | The tests |
-| `uv run python -m quality.evals.judges` | The judges' table from the saved verdicts. `--ask <model>` asks a new judge |
+| `uv run python -m quality.evals.judge_check` | What the judges catch, from the saved verdicts. `--ask` asks them again |
+| `uv run python -m quality.evals.judges` | How the judges were picked, on 40 answers. `--ask <model>` asks a new judge |
 | `uv run python -m quality.evals.near` | Compares the ways to find the same question |
 | `uv run python -m quality.evals.red_team --chatbot http://127.0.0.1:8310 --agent http://127.0.0.1:8320 --gateway http://127.0.0.1:8330` | Attacks the running programs. It refuses any address outside this computer |
 | `uv run python -m quality.evals.bring dev` | Brings in the chatbot's saved runs |

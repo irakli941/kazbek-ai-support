@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Told } from "../src/core/answer";
+import { startingLang } from "../src/core/lang";
 import { pieces } from "../src/core/pieces";
 import { cardOf, type Extras, NO_EXTRAS, type WhyShown } from "../src/core/screen";
 import type { Asked } from "../src/core/visit";
-import { startingLang, WORDS } from "../src/core/words";
+import { WORDS } from "../src/core/words";
 import { parseTold } from "../src/services/chatbot";
 
 function saved(name: string): Told {
@@ -39,16 +40,21 @@ describe("an answer in pieces", () => {
 
 describe("the language a visit starts in", () => {
   it("follows the address before anything else", () => {
-    expect(startingLang("ka", "en", ["en-GB"])).toBe("ka");
+    expect(startingLang({ asked: "ka", remembered: "en", isNew: true }, ["en-GB"])).toBe("ka");
   });
 
   it("then what was chosen before", () => {
-    expect(startingLang(null, "en", ["ka-GE"])).toBe("en");
+    expect(startingLang({ asked: null, remembered: "en", isNew: true }, ["ka-GE"])).toBe("en");
+  });
+
+  it("puts the remembered one first on a reload and on the way back, and still falls back to the address", () => {
+    expect(startingLang({ asked: "en", remembered: "ka", isNew: false }, ["en-GB"])).toBe("ka");
+    expect(startingLang({ asked: "ka", remembered: null, isNew: false }, ["en-GB"])).toBe("ka");
   });
 
   it("then the browser, and English when the browser has no Georgian", () => {
-    expect(startingLang(null, null, ["de", "ka-GE"])).toBe("ka");
-    expect(startingLang("fr", "xx", ["de"])).toBe("en");
+    expect(startingLang({ asked: null, remembered: null, isNew: true }, ["de", "ka-GE"])).toBe("ka");
+    expect(startingLang({ asked: "fr", remembered: "xx", isNew: true }, ["de"])).toBe("en");
   });
 });
 

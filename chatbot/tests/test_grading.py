@@ -1,4 +1,4 @@
-"""The grader sees no model name, and what it graded is never asked of it again."""
+"""The sheet shows no model name, and what is graded is never asked again."""
 
 from chatbot.evals.grading import Graded, sheet, sheet_id, table
 from chatbot.evals.questions import Question
@@ -51,7 +51,6 @@ def grade(model: str, question: str, grade: str, *, backed: bool = True) -> Grad
             "backed": backed,
             "same_language": True,
             "why": "",
-            "grader": "a grader",
         }
     )
 

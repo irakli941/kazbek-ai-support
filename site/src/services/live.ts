@@ -7,6 +7,7 @@ import { count, type Fields, fields, oneOf, text } from "./json";
 
 const ADDRESS = "/api/live";
 const PATIENCE_MS = 10_000;
+const TOO_MANY = 429;
 const LANGS: readonly Lang[] = ["en", "ka"];
 
 function light(value: unknown): OtherLight {
@@ -46,9 +47,13 @@ export function parseToday(value: unknown): Today {
   };
 }
 
-export async function askToday(send: typeof fetch = fetch): Promise<Today | undefined> {
+// "later": too many requests from this address, so the numbers the page has still stand.
+export async function askToday(send: typeof fetch = fetch): Promise<Today | "later" | undefined> {
   try {
     const reply = await send(ADDRESS, { signal: AbortSignal.timeout(PATIENCE_MS) });
+    if (reply.status === TOO_MANY) {
+      return "later";
+    }
     return reply.ok ? parseToday(await reply.json()) : undefined;
   } catch {
     return undefined;

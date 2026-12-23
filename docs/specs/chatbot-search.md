@@ -1,5 +1,5 @@
 # Chatbot: search
-Status: tested live (21 Dec 2026, on the chat page in English, Georgian and Georgian in Latin letters. Left for the overnight run: whether the second search stays, off until then)
+Status: tested live (22 Dec 2026, on the chat page's address on the Mac, with Cloudflare's search: English, Georgian, Georgian in Latin letters, and a question the pages can't answer. The second search is off)
 
 ## What people get
 The right passage of the shop's pages for a question in either language, even when the shopper's words are not the page's words.
@@ -8,7 +8,9 @@ The right passage of the shop's pages for a question in either language, even wh
 1. The pages and products become passages.
 2. A keyword search (BM25, our own few lines) and a meaning search (embeddings) each rank the passages.
 3. The two rankings are merged by rank (reciprocal rank fusion).
-4. A reranker reads the question with each of the best passages and orders them again. The best few go to the answer.
+4. The best five go to the answer. When no page is close to the question in meaning, no model is asked.
+
+Until 22 Dec 2026 two models on the computer did the meaning search and a last reranking. Now the live chat's search is the only one, with Cloudflare's bge-m3 and no reranker.
 
 **Georgian in Latin letters** ("ra girs mitana"). Many Georgians type this way, each a little differently: წ is "w" or "ts", ხ is "x" or "kh". Before the search, a question in Latin letters is checked: does it look more like the shop's Georgian pages written in Latin letters, or like its English ones? If Georgian, it is turned into Georgian letters. One Latin letter can stand for two Georgian ones, so the spelling that looks most like the shop's Georgian wins. Names such as Trail Club stay as they are. The answer comes in Georgian letters.
 
@@ -16,10 +18,10 @@ The right passage of the shop's pages for a question in either language, even wh
 
 A Georgian question searches the Georgian passages, plus the English ones that have no Georgian version. An English question searches the English ones.
 
-Vectors are kept in memory and cached on disk, without a vector database ([ADR 0011](../adr/0011-search-in-memory.md)).
+The pages' vectors are saved in the repo and compared in memory, without a vector database ([ADR 0011](../adr/0011-search-in-memory.md)).
 
 ## Rules it must follow
-Models load only in the services layer. Everything here runs on the Mac, so a question isn't sent anywhere to be searched.
+No model runs on the computer. The question goes to Cloudflare to be searched, and nothing else does.
 
 ## Compared on the test set, each at least two ways
 | Choice | Options |

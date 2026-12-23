@@ -30,7 +30,14 @@ from chatbot.core.limits import DAY, DemoLimits, network_of
 from chatbot.core.passages import Lang, Passage, for_language
 from chatbot.core.ranking import best_first, fuse
 from chatbot.services.assistant import Answer, Assistant, NotFoundHereError, Search
-from chatbot.services.chat_models import NO_THINKING, PRICES, ChatModel, ModelError
+from chatbot.services.chat_models import (
+    NO_THINKING,
+    OWN_WORDS,
+    PRICES,
+    THINKS,
+    ChatModel,
+    ModelError,
+)
 from chatbot.services.telling import Ask, Refusal, limit_reached, refusal, told
 
 LOG = logging.getLogger("chatbot")
@@ -42,7 +49,12 @@ PER_DAY = 300  # about 2,100 of the 10,000 free neurons a day
 DOLLARS_A_DAY = 0.30  # the chat's share of the demo's $0.50; the order agent has the rest
 _MOST_WRITTEN = 1_000  # tokens, for a call that names no limit
 _LETTERS_A_TOKEN = 3  # Georgian takes more tokens than English: counting high is the safe side
-MODELS = ("@cf/google/gemma-4-26b-a4b-it", "@cf/zai-org/glm-4.7-flash")
+# Asked in this order, by the rule and the tables of 22 Dec 2026 (docs/decisions.md).
+MODELS = (
+    "@cf/thinkingmachines/inkling-2-small",
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "@cf/google/gemma-4-26b-a4b-it",
+)
 EMBEDDER = "@cf/baai/bge-m3"
 _CANDIDATES = 10
 _PASSAGES = 5
@@ -157,8 +169,9 @@ def host_models(run: RunModel) -> list[ChatModel]:
             name,
             "https://the-host",
             timeout=12,
-            options=NO_THINKING,
+            options=OWN_WORDS.get(name, NO_THINKING),
             price=PRICES.get(name),
+            thinks=THINKS.get(name, 0),
             transport=HostTransport(run),
         )
         for name in MODELS
@@ -346,14 +359,15 @@ class LiveChat:
     spending: Spending
     tally: Tally
 
-    def ask(self, body: str, address: str, now: float) -> Response:
+    def ask(self, body: str, address: str, now: float, *, owner: bool = False) -> Response:
+        """The owner's own questions count against the day's dollars only."""
         try:
             asked = Ask.model_validate_json(body)
         except ValidationError:
             return _refused(Refusal(HTTPStatus.UNPROCESSABLE_ENTITY, "not a question"))
         if self.spending.today(now) >= DOLLARS_A_DAY:
             return _refused(limit_reached(until_the_next_day(datetime.fromtimestamp(now, UTC))))
-        wait = self.limits.take(address, now)
+        wait = None if owner else self.limits.take(address, now)
         if wait is not None:
             return _refused(limit_reached(wait))
         started = time.perf_counter()

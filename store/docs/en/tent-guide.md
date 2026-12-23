@@ -10,7 +10,7 @@ Waterproofing is measured in millimetres of water column. We recommend at least 
 Drops on the inside in the morning are usually condensation from your breath, not a leak. Open the vents, even in cold weather, and don't dry wet clothes inside.
 
 ## Footprint {#footprint}
-A footprint is a sheet that protects the floor from stones. It is sold separately for 70 GEL and must not stick out beyond the tent, or it collects rain.
+A footprint is a sheet that protects the floor from stones. It is sold separately for $29 and must not stick out beyond the tent, or it collects rain.
 
 ## Packing it away {#storage}
 Dry the tent fully before storing it. A tent packed wet grows mould within 2 or 3 days, and the warranty doesn't cover mould.

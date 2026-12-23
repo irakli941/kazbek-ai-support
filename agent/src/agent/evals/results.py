@@ -11,16 +11,15 @@ from pydantic import BaseModel
 from agent.core.shop import Lang
 from agent.evals.cases import HERE, LANGUAGES, Case, Split, load_cases, plays
 from agent.evals.scoring import Outcome, Verdict, interval, judge
+from agent.services import host
 from agent.services.chat_models import Message
 
 RESULTS = HERE / "results"
-# What the paid tier would charge, dollars for a million tokens in and out. We pay nothing.
-# From docs/platforms/gemini.md.
+# List prices, dollars for a million tokens in and out. Google's are from docs/platforms/gemini.md.
 PRICES: Mapping[str, tuple[float, float]] = {
     "gemini-3.5-flash-lite": (0.30, 2.50),
     "gemini-3.1-flash-lite": (0.25, 1.50),
-    # docs/platforms/cloudflare-workers-ai.md: neurons for a million tokens, at $0.011 a thousand.
-    "@cf/google/gemma-4-26b-a4b-it": (9_091 * 0.011 / 1_000, 27_273 * 0.011 / 1_000),
+    **host.PRICES,
 }
 
 

@@ -95,7 +95,7 @@ async def test_nothing_changes_before_the_customer_agrees(database: Database) ->
     before = rows(database, "orders")
     async with desk(database) as tools:
         asked = await tools.call("cancel_order", {"order_id": "NO-1004"}, "1")
-        assert asked == Question("Cancel order NO-1004: Backpack, 45 L x 1. You get 420 GEL back.")
+        assert asked == Question("Cancel order NO-1004: Backpack, 45 L x 1. You get $159 back.")
         other = await tools.call("cancel_order", {"order_id": "NO-1004"}, "1", agreed="Cancel?")
         assert asked == other
     assert rows(database, "orders") == before
@@ -111,7 +111,7 @@ async def test_a_repeated_call_is_one_return(database: Database) -> None:
     assert again.text == first
     assert isinstance(other, Result)
     assert "already being returned" in other.text
-    assert [row["amount"] for row in rows(database, "refunds")] == [480_00]
+    assert [row["amount"] for row in rows(database, "refunds")] == [179_00]
 
 
 async def test_a_refund_waits_for_the_desk_and_is_paid_once(database: Database) -> None:
@@ -124,7 +124,7 @@ async def test_a_refund_waits_for_the_desk_and_is_paid_once(database: Database) 
         order = await tools.call("get_order", {"order_id": "NO-1004"}, "2")
     assert isinstance(order, Result)
     assert json.loads(order.text)["refunds"] == [
-        {"amount": "420 GEL", "status": "paid", "why": "order cancelled"}
+        {"amount": "$159", "status": "paid", "why": "order cancelled"}
     ]
 
 
@@ -136,7 +136,7 @@ async def test_a_discount_changes_the_price_once(database: Database) -> None:
     }
     async with desk(database, "C-102") as tools:
         text = await change(tools, "apply_discount", code, "1")
-        assert json.loads(text)["new_total"] == "921 GEL"  # 890 less 10%, the sale item stays 120
+        assert json.loads(text)["new_total"] == "$359.10"  # 349 less 10%, the sale item stays 45
         again = await tools.call("apply_discount", code, "2")
     assert isinstance(again, Result)
     assert "already has a discount" in again.text
@@ -278,3 +278,15 @@ async def test_any_mcp_client_can_start_the_server(tmp_path: Path) -> None:
         done = await tools.call("cancel_order", {"order_id": "NO-1004"}, "1", agreed=asked.text)
     assert isinstance(done, Result)
     assert json.loads(done.text)["status"] == "cancelled"
+
+
+def test_a_shop_saved_in_an_older_shape_is_refused(
+    database: Database, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with database.change() as db:
+        db.execute("PRAGMA user_version = 0")
+    monkeypatch.setattr(
+        orders, "ServerSettings", lambda: ServerSettings(store_dir=STORE, database=database.path)
+    )
+    with pytest.raises(SystemExit, match="delete it"):
+        orders.main()

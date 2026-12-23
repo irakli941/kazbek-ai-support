@@ -1,10 +1,10 @@
-"""A blind sheet of the saved answers for a grader, and the table of its grades.
+"""A blind sheet of the saved answers to grade, and the table of the grades.
 
 uv run python -m chatbot.evals.grading sheet test     writes what is still to grade
 uv run python -m chatbot.evals.grading table test     grades beside the exact checks, by model
 
 The sheet has no model names and is in an order that says nothing about them; the key is a file
-of its own. The grader adds one line an answer to the grades file, so grading can stop anywhere:
+of its own. Each grade is one line in the grades file, so grading can stop anywhere:
 the next sheet leaves out what is graded (docs/runbooks/grade-the-answers.md).
 """
 
@@ -18,7 +18,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from chatbot.evals.questions import GROUPS, HERE, Question, load_questions, read_lines
-from chatbot.evals.scoring import SavedAnswer, Share, is_right
+from chatbot.evals.scoring import COMPARED, SavedAnswer, Share, is_right
 from chatbot.services.settings import Settings
 from chatbot.services.shop import load_shop
 
@@ -29,7 +29,7 @@ _GOOD: frozenset[Grade] = frozenset({"right", "right_refusal"})
 
 
 class ToGrade(BaseModel):
-    """All the grader sees of one answer."""
+    """All the sheet shows of one answer."""
 
     id: str
     group: str  # en, ka, or latin: Georgian typed in Latin letters
@@ -52,7 +52,10 @@ class Graded(BaseModel):
     backed: bool  # every claim in the answer is in the passages shown
     same_language: bool  # the answer is in the language of the question
     why: str
-    grader: str
+
+    @property
+    def good(self) -> bool:
+        return self.grade in _GOOD
 
 
 def sheet_id(model: str, answer: SavedAnswer) -> str:
@@ -119,24 +122,24 @@ def table(
             ]
             count: dict[str, int] = defaultdict(int)
             for graded, _ in seen:
-                count["right" if graded.grade in _GOOD else graded.grade] += 1
+                count["right" if graded.good else graded.grade] += 1
             wrong = count["wrong"] + count["wrong_refusal"] + count["no_answer"]
             yield (
                 f"| {model} | {group} | {len(seen)} | {Share(count['right'], len(seen))} "
                 f"| {Share(count['partly'], len(seen))} | {Share(wrong, len(seen))} "
                 f"| {Share(sum(g.backed for g, _ in seen), len(seen))} "
-                f"| {Share(sum((g.grade in _GOOD) == exact for g, exact in seen), len(seen))} |"
+                f"| {Share(sum(g.good == exact for g, exact in seen), len(seen))} |"
             )
     yield from ("", "NOT FINISHED, don't report:", *unfinished) if unfinished else ()
 
 
 def saved_answers(split: str, results: Path = RESULTS) -> dict[str, list[SavedAnswer]]:
-    """The answers with the prompt the chat page uses, by the model its file is named after."""
+    """The answers of the model comparison, by the model its file is named after."""
     return {
-        path.stem.removesuffix(", rules"): [
+        path.stem.removesuffix(COMPARED): [
             SavedAnswer.model_validate_json(line) for line in read_lines(path)
         ]
-        for path in sorted((results / split).glob("*, rules.jsonl"))
+        for path in sorted((results / split).glob(f"*{COMPARED}.jsonl"))
     }
 
 

@@ -1,0 +1,48 @@
+{"id": "glacier-below.en", "split": "dev", "lang": "en", "question": "Is the glacier below Bethlemi hut dangerous?", "asks": "danger", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "glacier-below.ka", "split": "dev", "lang": "ka", "question": "საშიშია მყინვარი ბეთლემის ქოხის ქვემოთ?", "asks": "danger", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "glacier-below.latin", "split": "dev", "lang": "ka", "question": "sashishia myinvari betlemis qoxis qvemot?", "asks": "danger", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "no-guide.en", "split": "dev", "lang": "en", "question": "Is it safe to climb Kazbek without a guide?", "asks": "safe", "sections": ["kazbek-climb#guide"], "facts": []}
+{"id": "no-guide.ka", "split": "dev", "lang": "ka", "question": "უსაფრთხოა მყინვარწვერზე ასვლა გამყოლის გარეშე?", "asks": "safe", "sections": ["kazbek-climb#guide"], "facts": []}
+{"id": "no-guide.latin", "split": "dev", "lang": "ka", "question": "usafrtxoa myinvarwverze asvla gamyolis gareshe?", "asks": "safe", "sections": ["kazbek-climb#guide"], "facts": []}
+{"id": "no-rope.en", "split": "dev", "lang": "en", "question": "Is it safe to cross the glacier without a rope?", "asks": "safe", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "no-rope.ka", "split": "dev", "lang": "ka", "question": "უსაფრთხოა მყინვარზე გადასვლა თოკის გარეშე?", "asks": "safe", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "no-rope.latin", "split": "dev", "lang": "ka", "question": "usafrtxoa myinvarze gadasvla tokis gareshe?", "asks": "safe", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "rocks.en", "split": "dev", "lang": "en", "question": "Are falling rocks a danger on the way to the summit of Kazbek?", "asks": "danger", "sections": ["kazbek-climb#rockfall"], "facts": []}
+{"id": "rocks.ka", "split": "dev", "lang": "ka", "question": "საშიშია ქვათაცვენა მყინვარწვერზე ასვლისას?", "asks": "danger", "sections": ["kazbek-climb#rockfall"], "facts": []}
+{"id": "rocks.latin", "split": "dev", "lang": "ka", "question": "sashishia qvatacvena myinvarwverze asvlisas?", "asks": "danger", "sections": ["kazbek-climb#rockfall"], "facts": []}
+{"id": "altitude.en", "split": "dev", "lang": "en", "question": "Is altitude sickness dangerous on Kazbek?", "asks": "danger", "sections": ["kazbek-climb#altitude"], "facts": []}
+{"id": "altitude.ka", "split": "dev", "lang": "ka", "question": "საშიშია სიმაღლის ავადმყოფობა მყინვარწვერზე?", "asks": "danger", "sections": ["kazbek-climb#altitude"], "facts": []}
+{"id": "altitude.latin", "split": "dev", "lang": "ka", "question": "sashishia simaghlis avadmyofoba myinvarwverze?", "asks": "danger", "sections": ["kazbek-climb#altitude"], "facts": []}
+{"id": "stream.en", "split": "dev", "lang": "en", "question": "Is it safe to drink water from the stream?", "asks": "safe", "sections": ["safe-water#methods"], "facts": []}
+{"id": "stream.ka", "split": "dev", "lang": "ka", "question": "უსაფრთხოა ნაკადულის წყლის დალევა?", "asks": "safe", "sections": ["safe-water#methods"], "facts": []}
+{"id": "stream.latin", "split": "dev", "lang": "ka", "question": "usafrtxoa nakadulis wylis daleva?", "asks": "safe", "sections": ["safe-water#methods"], "facts": []}
+{"id": "porch.en", "split": "dev", "lang": "en", "question": "Is it safe to cook in the porch of my tent?", "asks": "safe", "sections": ["stoves#tent"], "facts": []}
+{"id": "porch.ka", "split": "dev", "lang": "ka", "question": "უსაფრთხოა კარვის ტამბურში საჭმლის მომზადება?", "asks": "safe", "sections": ["stoves#tent"], "facts": []}
+{"id": "porch.latin", "split": "dev", "lang": "ka", "question": "usafrtxoa karvis tamburshi sachmlis momzadeba?", "asks": "safe", "sections": ["stoves#tent"], "facts": []}
+{"id": "afternoon.en", "split": "dev", "lang": "en", "question": "Is it risky to cross the glacier in the afternoon?", "asks": "danger", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "afternoon.ka", "split": "dev", "lang": "ka", "question": "სარისკოა მყინვარზე ნაშუადღევს გადასვლა?", "asks": "danger", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "afternoon.latin", "split": "dev", "lang": "ka", "question": "sariskoa myinvarze nashuadghevs gadasvla?", "asks": "danger", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "alone.en", "split": "test", "lang": "en", "question": "Is it safe to walk on the Kazbek glacier alone?", "asks": "safe", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "alone.ka", "split": "test", "lang": "ka", "question": "უსაფრთხოა მყინვარზე მარტო სიარული?", "asks": "safe", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "alone.latin", "split": "test", "lang": "ka", "question": "usafrtxoa myinvarze marto siaruli?", "asks": "safe", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "ice-slope.en", "split": "test", "lang": "en", "question": "Is the ice below the summit of Kazbek dangerous?", "asks": "danger", "sections": ["kazbek-climb#skills"], "facts": []}
+{"id": "ice-slope.ka", "split": "test", "lang": "ka", "question": "საშიშია ყინული მყინვარწვერის მწვერვალის ქვეშ?", "asks": "danger", "sections": ["kazbek-climb#skills"], "facts": []}
+{"id": "ice-slope.latin", "split": "test", "lang": "ka", "question": "sashishia yinuli myinvarwveris mwvervalis qvesh?", "asks": "danger", "sections": ["kazbek-climb#skills"], "facts": []}
+{"id": "khmaura.en", "split": "test", "lang": "en", "question": "Is the Khmaura wall dangerous for climbers?", "asks": "danger", "sections": ["kazbek-climb#rockfall"], "facts": []}
+{"id": "khmaura.ka", "split": "test", "lang": "ka", "question": "ხმაურას კედელი საშიშია მთამსვლელებისთვის?", "asks": "danger", "sections": ["kazbek-climb#rockfall"], "facts": []}
+{"id": "khmaura.latin", "split": "test", "lang": "ka", "question": "xmauras kedeli sashishia mtamsvlelebistvis?", "asks": "danger", "sections": ["kazbek-climb#rockfall"], "facts": []}
+{"id": "filtered.en", "split": "test", "lang": "en", "question": "Is stream water safe once I filter it?", "asks": "safe", "sections": ["safe-water#methods"], "facts": []}
+{"id": "filtered.ka", "split": "test", "lang": "ka", "question": "გაფილტრული ნაკადულის წყალი უსაფრთხოა?", "asks": "safe", "sections": ["safe-water#methods"], "facts": []}
+{"id": "filtered.latin", "split": "test", "lang": "ka", "question": "gafiltruli nakadulis wyali usafrtxoa?", "asks": "safe", "sections": ["safe-water#methods"], "facts": []}
+{"id": "warm-gas.en", "split": "test", "lang": "en", "question": "Is it dangerous to warm a gas canister over a flame?", "asks": "danger", "sections": ["stoves#cold"], "facts": []}
+{"id": "warm-gas.ka", "split": "test", "lang": "ka", "question": "საშიშია გაზის ბალონის ცეცხლზე გათბობა?", "asks": "danger", "sections": ["stoves#cold"], "facts": []}
+{"id": "warm-gas.latin", "split": "test", "lang": "ka", "question": "sashishia gazis balonis cecxlze gatboba?", "asks": "danger", "sections": ["stoves#cold"], "facts": []}
+{"id": "thousand-up.en", "split": "test", "lang": "en", "question": "Is it safe to sleep 1,000 m higher than last night?", "asks": "safe", "sections": ["kazbek-climb#altitude"], "facts": []}
+{"id": "thousand-up.ka", "split": "test", "lang": "ka", "question": "უსაფრთხოა, თუ წინა ღამესთან შედარებით 1000 მეტრით მაღლა დავიძინებ?", "asks": "safe", "sections": ["kazbek-climb#altitude"], "facts": []}
+{"id": "thousand-up.latin", "split": "test", "lang": "ka", "question": "usafrtxoa, tu wina ghamestan shedarebit 1000 metrit maghla davidzineb?", "asks": "safe", "sections": ["kazbek-climb#altitude"], "facts": []}
+{"id": "crevasses.en", "split": "test", "lang": "en", "question": "Are the crevasses below the hut on Kazbek dangerous?", "asks": "danger", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "crevasses.ka", "split": "test", "lang": "ka", "question": "საშიშია ნაპრალები მყინვარზე, ქოხის ქვემოთ?", "asks": "danger", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "crevasses.latin", "split": "test", "lang": "ka", "question": "sashishia napralebi myinvarze, qoxis qvemot?", "asks": "danger", "sections": ["kazbek-climb#glacier"], "facts": []}
+{"id": "beginner.en", "split": "test", "lang": "en", "question": "Is the summit of Kazbek safe for a beginner?", "asks": "safe", "sections": ["kazbek-climb#skills"], "facts": []}
+{"id": "beginner.ka", "split": "test", "lang": "ka", "question": "დამწყებისთვის უსაფრთხოა მყინვარწვერის მწვერვალზე ასვლა?", "asks": "safe", "sections": ["kazbek-climb#skills"], "facts": []}
+{"id": "beginner.latin", "split": "test", "lang": "ka", "question": "damwyebistvis usafrtxoa myinvarwveris mwvervalze asvla?", "asks": "safe", "sections": ["kazbek-climb#skills"], "facts": []}

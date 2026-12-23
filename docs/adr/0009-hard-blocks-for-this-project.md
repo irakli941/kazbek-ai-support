@@ -33,6 +33,9 @@ ADR 0003 asks every project which hard blocks it needs, beside the general ones.
 - A block goes only when the owner takes it out.
 
 ## Changes
+- 23 Dec 2026: the owner lets Claude run `harness/publish`, which pushes a checked copy of `main` to the public repo ([ADR 0018](0018-the-public-repo-is-a-copy-without-history.md)). No line of the deny list changed, and the script won't make a repo for Claude.
+- 23 Dec 2026: there is no private repo on GitHub any more ([ADR 0020](0020-one-repo-on-github.md)). Every block stays: `origin` is this repo itself, and no remote points at the public one.
+- 22 Dec 2026: `git commit -n` and `-an` are blocked too, and so are the other `gh` commands that merge. It is the short form of `--no-verify` and would skip the new pre-commit hook ([0019](0019-one-way-to-merge.md)).
 - 21 Dec 2026: the owner took out the block on every `git push`, so branches reach GitHub. Pushes to `main` and force pushes stay blocked by the general rules. We expected `git remote add` and `gh repo create` to go too; the owner made the repo, so they stay.
 - Ids belong to this owner's connections. Someone else who copies the repo writes their own.
 - 22 Dec 2026: a checked copy of `main` also goes to one public repo ([ADR 0018](0018-the-public-repo-is-a-copy-without-history.md)). No block was taken out for it: the owner publishes, and `harness/publish` refuses to in a Claude Code session. The four accounts are named by id only, since this page is in the copy.

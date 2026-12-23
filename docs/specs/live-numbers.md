@@ -1,5 +1,5 @@
 # The live numbers and other visitors' lights
-Status: built, not published: tried on a throwaway Cloudflare copy of the agent with a scripted model on 22 Dec 2026 (one answer and one refund counted, 0 before). The page side is the demo-site thread's, at `?ask`.
+Status: tested live (22 Dec 2026: published. Answers, a refund, lights and the day's real cost came through on the live site)
 
 Step 4 of [the demo site](demo-site.md). It needs [the live chat](live-chat.md) and [the live agent](live-agent.md) to be published to count anything.
 
@@ -23,10 +23,12 @@ Around the mountain, four numbers for today: questions answered, refunds approve
 The site's Worker checks what the two send: a count is a number of zero or more, a light has exactly these six fields, a page name of small letters, a title of at most 80 characters and a score between 0 and 1, or it is dropped. A part that isn't published or doesn't answer adds nothing: its numbers count as zero and the page says nothing about it.
 
 ## Rules it must follow
-- **No made-up numbers.** Every number is a count of something that happened on the live demo, from zero. Our own test runs go through other Workers and never count.
+- **No made-up numbers.** Every number is a count of something that happened on the live demo, from zero. Our own eval runs go through other Workers and never count. A check of the published site itself does count, because it happens on the live demo.
 - **"Stopped by the checks", not "attacks blocked".** On the live page we can't tell an attack from a mistake. A held-back reply or a refused change is a check that worked; calling each one an attack would be a number we made up. The red team's own numbers stay on the dashboard.
 - **No visitor's words on the page, nor anything that points at a visitor.** A light carries the shop's own page name and title, which come from our files, never from what was typed. No address, no visit id, no order number.
 - **The counts can't be pushed up from outside:** only the chat and the agent write them, and `/api/live` only reads.
+- **A reply held back for a made-up amount** is one stop. The hand-over to a person after the second one adds none.
+- **The dollars are the real sum, not whole cents.** An answer costs hundredths of a cent, so whole cents said $0 all day (found live, 22 Dec 2026). The page shows a sum under a cent as "<$0.01".
 - **The day is UTC,** as the limits and the gateway count it.
 
 ## Edge cases

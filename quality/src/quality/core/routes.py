@@ -7,7 +7,16 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Literal
 
-from quality.core.catalog import GEMINI_31, GEMINI_35, GEMMA, GLM, GPT_OSS, MODELS
+from quality.core.catalog import (
+    DEEPSEEK,
+    GEMINI_31,
+    GEMINI_35,
+    GEMMA,
+    GLM,
+    GPT_OSS,
+    INKLING,
+    MODELS,
+)
 
 type RouteName = Literal["chatbot", "agent", "judge", "second-judge"]
 type Lang = Literal["en", "ka", "latin"]
@@ -39,7 +48,7 @@ ROUTES: Mapping[RouteName, Route] = {
     "chatbot": Route(
         models=(GEMMA, GEMINI_35, GLM),
         latin=(GEMINI_35, GEMMA, GLM),
-        demo=(GEMMA, GLM),
+        demo=(INKLING, DEEPSEEK, GEMMA),
         patience=12,
         limit=Limit(2_000, 3_000_000),
         exact=True,
@@ -47,7 +56,7 @@ ROUTES: Mapping[RouteName, Route] = {
     ),
     "agent": Route(
         models=(GEMINI_35, GEMINI_31, GEMMA),
-        demo=(GEMMA, GLM),
+        demo=(DEEPSEEK, INKLING, GEMMA),
         patience=30,
         limit=Limit(2_000, 8_000_000),
     ),

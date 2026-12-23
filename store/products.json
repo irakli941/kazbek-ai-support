@@ -7,7 +7,7 @@
       "en": "Tent, 2 people",
       "ka": "კარავი, 2-ადგილიანი"
     },
-    "price_gel": 690,
+    "price_usd": 249,
     "weight_g": 2100,
     "rating": {
       "en": "3 seasons",
@@ -30,7 +30,7 @@
       "en": "Tent, 3 people",
       "ka": "კარავი, 3-ადგილიანი"
     },
-    "price_gel": 840,
+    "price_usd": 319,
     "weight_g": 2700,
     "rating": {
       "en": "3 seasons",
@@ -53,7 +53,7 @@
       "en": "Winter tent, 2 people",
       "ka": "ზამთრის კარავი, 2-ადგილიანი"
     },
-    "price_gel": 1290,
+    "price_usd": 549,
     "weight_g": 3200,
     "rating": {
       "en": "4 seasons",
@@ -76,7 +76,7 @@
       "en": "Sleeping bag, +8°C",
       "ka": "საძილე ტომარა, +8°C"
     },
-    "price_gel": 190,
+    "price_usd": 79,
     "weight_g": 750,
     "rating": {
       "en": "Comfort +8°C",
@@ -100,7 +100,7 @@
       "en": "Sleeping bag, 0°C",
       "ka": "საძილე ტომარა, 0°C"
     },
-    "price_gel": 320,
+    "price_usd": 129,
     "weight_g": 1400,
     "rating": {
       "en": "Comfort 0°C",
@@ -124,7 +124,7 @@
       "en": "Sleeping bag, -10°C",
       "ka": "საძილე ტომარა, -10°C"
     },
-    "price_gel": 780,
+    "price_usd": 299,
     "weight_g": 1200,
     "rating": {
       "en": "Comfort -10°C",
@@ -148,7 +148,7 @@
       "en": "Foam mat",
       "ka": "პარალონი"
     },
-    "price_gel": 60,
+    "price_usd": 25,
     "weight_g": 410,
     "rating": {
       "en": "R-value 2.0",
@@ -170,7 +170,7 @@
       "en": "Insulated air mat",
       "ka": "გასაბერი პარალონი"
     },
-    "price_gel": 240,
+    "price_usd": 119,
     "weight_g": 520,
     "rating": {
       "en": "R-value 4.2",
@@ -192,7 +192,7 @@
       "en": "Day pack, 28 L",
       "ka": "ზურგჩანთა, 28 ლ"
     },
-    "price_gel": 260,
+    "price_usd": 99,
     "weight_g": 980,
     "rating": {
       "en": "28 litres",
@@ -203,8 +203,8 @@
       "rain_cover": false
     },
     "description": {
-      "en": "A day pack, 28 litres, with a pocket for a water bladder. The rain cover is sold separately for 35 GEL.",
-      "ka": "ერთდღიანი ზურგჩანთა, 28 ლიტრი, წყლის რეზერვუარის ჯიბით. წვიმის საფარი ცალკე იყიდება 35 ლარად."
+      "en": "A day pack, 28 litres, with a pocket for a water bladder. The rain cover is sold separately for $15.",
+      "ka": "ერთდღიანი ზურგჩანთა, 28 ლიტრი, წყლის რეზერვუარის ჯიბით. წვიმის საფარი ცალკე იყიდება და $15 ღირს."
     }
   },
   {
@@ -215,7 +215,7 @@
       "en": "Backpack, 45 L",
       "ka": "ზურგჩანთა, 45 ლ"
     },
-    "price_gel": 420,
+    "price_usd": 159,
     "weight_g": 1500,
     "rating": {
       "en": "45 litres",
@@ -238,7 +238,7 @@
       "en": "Backpack, 65 L",
       "ka": "ზურგჩანთა, 65 ლ"
     },
-    "price_gel": 560,
+    "price_usd": 219,
     "weight_g": 1900,
     "rating": {
       "en": "65 litres",
@@ -261,7 +261,7 @@
       "en": "Low hiking shoes",
       "ka": "დაბალი სალაშქრო ფეხსაცმელი"
     },
-    "price_gel": 310,
+    "price_usd": 119,
     "weight_g": 720,
     "rating": {
       "en": "Dry paths",
@@ -284,7 +284,7 @@
       "en": "Waterproof hiking boots",
       "ka": "წყალგაუმტარი სალაშქრო ფეხსაცმელი"
     },
-    "price_gel": 480,
+    "price_usd": 179,
     "weight_g": 1100,
     "rating": {
       "en": "Waterproof",
@@ -307,7 +307,7 @@
       "en": "Mountain boots",
       "ka": "სამთო ფეხსაცმელი"
     },
-    "price_gel": 890,
+    "price_usd": 349,
     "weight_g": 1650,
     "rating": {
       "en": "Class B2",
@@ -330,7 +330,7 @@
       "en": "Waterproof shell jacket",
       "ka": "წყალგაუმტარი ქურთუკი"
     },
-    "price_gel": 590,
+    "price_usd": 279,
     "weight_g": 460,
     "rating": {
       "en": "20,000 mm",
@@ -352,7 +352,7 @@
       "en": "Light rain jacket",
       "ka": "მსუბუქი საწვიმარი ქურთუკი"
     },
-    "price_gel": 340,
+    "price_usd": 129,
     "weight_g": 290,
     "rating": {
       "en": "10,000 mm",
@@ -374,7 +374,7 @@
       "en": "Down jacket",
       "ka": "ბუმბულის ქურთუკი"
     },
-    "price_gel": 720,
+    "price_usd": 249,
     "weight_g": 430,
     "rating": {
       "en": "Warm to -10°C",
@@ -396,7 +396,7 @@
       "en": "Fleece",
       "ka": "ფლისი"
     },
-    "price_gel": 180,
+    "price_usd": 69,
     "weight_g": 340,
     "rating": {
       "en": "Mid-weight",
@@ -416,7 +416,7 @@
       "en": "Gas stove",
       "ka": "გაზქურა"
     },
-    "price_gel": 140,
+    "price_usd": 49,
     "weight_g": 85,
     "rating": {
       "en": "1 litre in 4 min",
@@ -438,7 +438,7 @@
       "en": "Gas canister 230 g",
       "ka": "გაზის ბალონი 230 გ"
     },
-    "price_gel": 22,
+    "price_usd": 8,
     "weight_g": 380,
     "rating": {
       "en": "230 g of gas",
@@ -460,7 +460,7 @@
       "en": "Cook set",
       "ka": "ჭურჭლის ნაკრები"
     },
-    "price_gel": 130,
+    "price_usd": 45,
     "weight_g": 480,
     "rating": {
       "en": "1.5 litres",
@@ -480,7 +480,7 @@
       "en": "Headlamp, 400 lumens",
       "ka": "შუბლის ფანარი, 400 ლუმენი"
     },
-    "price_gel": 110,
+    "price_usd": 39,
     "weight_g": 86,
     "rating": {
       "en": "400 lumens",
@@ -504,7 +504,7 @@
       "en": "Headlamp, 900 lumens",
       "ka": "შუბლის ფანარი, 900 ლუმენი"
     },
-    "price_gel": 190,
+    "price_usd": 79,
     "weight_g": 120,
     "rating": {
       "en": "900 lumens",
@@ -528,7 +528,7 @@
       "en": "Water filter",
       "ka": "წყლის ფილტრი"
     },
-    "price_gel": 160,
+    "price_usd": 45,
     "weight_g": 75,
     "rating": {
       "en": "2,000 litres",
@@ -550,7 +550,7 @@
       "en": "Trekking poles, aluminium",
       "ka": "ლაშქრობის ჯოხები, ალუმინის"
     },
-    "price_gel": 150,
+    "price_usd": 59,
     "weight_g": 510,
     "rating": {
       "en": "110 to 135 cm",
@@ -572,7 +572,7 @@
       "en": "Trekking poles, carbon",
       "ka": "ლაშქრობის ჯოხები, კარბონის"
     },
-    "price_gel": 270,
+    "price_usd": 129,
     "weight_g": 340,
     "rating": {
       "en": "110 to 130 cm",
@@ -594,7 +594,7 @@
       "en": "Crampons, 12 points",
       "ka": "კრამპონები, 12-კბილიანი"
     },
-    "price_gel": 340,
+    "price_usd": 149,
     "weight_g": 890,
     "rating": {
       "en": "For B2 boots",
@@ -617,7 +617,7 @@
       "en": "Ice axe",
       "ka": "წერაყინი"
     },
-    "price_gel": 260,
+    "price_usd": 99,
     "weight_g": 450,
     "rating": {
       "en": "65 cm",
@@ -639,7 +639,7 @@
       "en": "Climbing harness",
       "ka": "საალპინისტო ქამარი"
     },
-    "price_gel": 240,
+    "price_usd": 69,
     "weight_g": 420,
     "rating": {
       "en": "2 carabiners",
@@ -662,7 +662,7 @@
       "en": "Climbing helmet",
       "ka": "საალპინისტო ჩაფხუტი"
     },
-    "price_gel": 210,
+    "price_usd": 79,
     "weight_g": 330,
     "rating": {
       "en": "53 to 61 cm",
@@ -684,7 +684,7 @@
       "en": "Glacier rope, 30 m",
       "ka": "მყინვარის თოკი, 30 მ"
     },
-    "price_gel": 330,
+    "price_usd": 149,
     "weight_g": 1500,
     "rating": {
       "en": "30 m, 8.5 mm",
@@ -707,7 +707,7 @@
       "en": "Insulated gloves",
       "ka": "თბილი ხელთათმანები"
     },
-    "price_gel": 120,
+    "price_usd": 49,
     "weight_g": 180,
     "rating": {
       "en": "Warm to -10°C",
@@ -729,7 +729,7 @@
       "en": "Glacier glasses",
       "ka": "მყინვარის სათვალე"
     },
-    "price_gel": 180,
+    "price_usd": 79,
     "weight_g": 40,
     "rating": {
       "en": "Category 4",
@@ -751,7 +751,7 @@
       "en": "First-aid kit",
       "ka": "პირველადი დახმარების ნაკრები"
     },
-    "price_gel": 60,
+    "price_usd": 25,
     "weight_g": 200,
     "rating": {
       "en": "For the day",
@@ -771,7 +771,7 @@
       "en": "Trekking poles with snow baskets",
       "ka": "ლაშქრობის ჯოხები თოვლის რგოლებით"
     },
-    "price_gel": 190,
+    "price_usd": 79,
     "weight_g": 540,
     "rating": {
       "en": "105 to 140 cm",
@@ -793,7 +793,7 @@
       "en": "Hooded fleece",
       "ka": "კაპიუშონიანი ფლისი"
     },
-    "price_gel": 240,
+    "price_usd": 99,
     "weight_g": 390,
     "rating": {
       "en": "Thick",
@@ -813,7 +813,7 @@
       "en": "Mountain first-aid kit",
       "ka": "სამთო პირველადი დახმარების ნაკრები"
     },
-    "price_gel": 110,
+    "price_usd": 45,
     "weight_g": 340,
     "rating": {
       "en": "With a splint",
@@ -833,7 +833,7 @@
       "en": "Expedition dome tent, 2 people",
       "ka": "საექსპედიციო კარავი, 2-ადგილიანი"
     },
-    "price_gel": 2190,
+    "price_usd": 899,
     "weight_g": 3600,
     "rating": {
       "en": "4 seasons",
@@ -856,7 +856,7 @@
       "en": "Sleeping bag, -20°C",
       "ka": "საძილე ტომარა, -20°C"
     },
-    "price_gel": 1290,
+    "price_usd": 549,
     "weight_g": 1550,
     "rating": {
       "en": "Comfort -20°C",
@@ -880,7 +880,7 @@
       "en": "Expedition air mat",
       "ka": "საექსპედიციო გასაბერი პარალონი"
     },
-    "price_gel": 390,
+    "price_usd": 189,
     "weight_g": 640,
     "rating": {
       "en": "R-value 7.0",
@@ -902,7 +902,7 @@
       "en": "Double boots",
       "ka": "ორმაგი ჩექმა"
     },
-    "price_gel": 1690,
+    "price_usd": 749,
     "weight_g": 2300,
     "rating": {
       "en": "Class B3",
@@ -925,7 +925,7 @@
       "en": "Expedition shell jacket",
       "ka": "საექსპედიციო წყალგაუმტარი ქურთუკი"
     },
-    "price_gel": 890,
+    "price_usd": 449,
     "weight_g": 520,
     "rating": {
       "en": "28,000 mm",
@@ -947,7 +947,7 @@
       "en": "Down parka",
       "ka": "ბუმბულის პარკა"
     },
-    "price_gel": 1380,
+    "price_usd": 599,
     "weight_g": 780,
     "rating": {
       "en": "Warm to -25°C",
@@ -969,7 +969,7 @@
       "en": "Insulated mid layer",
       "ka": "დათბილული შუა ფენა"
     },
-    "price_gel": 360,
+    "price_usd": 149,
     "weight_g": 380,
     "rating": {
       "en": "Quilted",
@@ -989,7 +989,7 @@
       "en": "Expedition mitts",
       "ka": "საექსპედიციო ცერიანი ხელთათმანები"
     },
-    "price_gel": 260,
+    "price_usd": 119,
     "weight_g": 290,
     "rating": {
       "en": "Warm to -25°C",
@@ -1011,7 +1011,7 @@
       "en": "Snow goggles",
       "ka": "თოვლის სათვალე-ნიღაბი"
     },
-    "price_gel": 280,
+    "price_usd": 139,
     "weight_g": 130,
     "rating": {
       "en": "Category 4",
@@ -1033,7 +1033,7 @@
       "en": "Step-in crampons",
       "ka": "კრამპონები მავთულის სამაგრით"
     },
-    "price_gel": 460,
+    "price_usd": 219,
     "weight_g": 940,
     "rating": {
       "en": "For B3 boots",
@@ -1056,7 +1056,7 @@
       "en": "Expedition stove",
       "ka": "საექსპედიციო ქურა"
     },
-    "price_gel": 420,
+    "price_usd": 179,
     "weight_g": 390,
     "rating": {
       "en": "1 litre in 3 min",
@@ -1078,7 +1078,7 @@
       "en": "Winter gas canister",
       "ka": "ზამთრის გაზის ბალონი"
     },
-    "price_gel": 34,
+    "price_usd": 12,
     "weight_g": 380,
     "rating": {
       "en": "Burns at -15°C",
@@ -1100,7 +1100,7 @@
       "en": "Titanium pot set",
       "ka": "ტიტანის ქვაბების ნაკრები"
     },
-    "price_gel": 290,
+    "price_usd": 109,
     "weight_g": 260,
     "rating": {
       "en": "2 litres",
@@ -1122,7 +1122,7 @@
       "en": "Headlamp with battery pack",
       "ka": "შუბლის ფანარი ცალკე ელემენტით"
     },
-    "price_gel": 340,
+    "price_usd": 129,
     "weight_g": 230,
     "rating": {
       "en": "1,200 lumens",
@@ -1146,7 +1146,7 @@
       "en": "Expedition first-aid kit",
       "ka": "საექსპედიციო პირველადი დახმარების ნაკრები"
     },
-    "price_gel": 190,
+    "price_usd": 79,
     "weight_g": 520,
     "rating": {
       "en": "For three people",

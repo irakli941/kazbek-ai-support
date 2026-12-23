@@ -35,7 +35,7 @@ class Library:
                 ]
         for product in load_shop(store).products.values():
             for lang in _LANGUAGES:
-                facts = f"{product.price_gel} GEL, {product.weight_g} g."
+                facts = f"${product.price_usd}, {product.weight_g} g."
                 text = f"{product.description.in_(lang)} {facts}"
                 rows.append((product.sku, lang, product.name.in_(lang), text))
         self._db.executemany("INSERT INTO page VALUES (?, ?, ?, ?)", rows)

@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from pydantic import JsonValue
 
 from quality.services.judge import Judge
-from quality.services.measured import JudgeRun, Measured, load_measured
+from quality.services.measured import AttackRun, Measured, load_measured
 from quality.services.settings import EXAMPLE_KEY
 from quality.web.app import create_app
 from tests.fakes import SAID, Providers, gateway, settings
@@ -100,16 +100,23 @@ def test_the_parts_reach_it_on_this_computer_whatever_the_page_is_called(
 ) -> None:
     built = gateway(providers)
     judge = Judge(built, built.traces, 1)
-    app = create_app(settings(hosts=["demo.example"]), built, judge, built.traces, Measured())
+    app = create_app(
+        settings(hosts=["demo.example"], gateway_key=EXAMPLE_KEY + "-no-more"),
+        built,
+        judge,
+        built.traces,
+        Measured(),
+    )
     with TestClient(app, base_url="http://127.0.0.1:8330") as client:
-        assert client.get("/v1/about", headers=KEY).status_code == 200
+        own = {"Authorization": f"Bearer {EXAMPLE_KEY}-no-more"}
+        assert client.get("/v1/about", headers=own).status_code == 200
 
 
 def test_a_run_without_rows_is_not_measured(tmp_path: Path) -> None:
     """The page draws from the first row, and would stop at an empty list."""
-    empty = JudgeRun(date="2026-12-21", labeler="x", rows=[])
-    (tmp_path / "judges.json").write_text(empty.model_dump_json(), "utf-8")
-    assert load_measured(tmp_path).judges is None
+    empty = AttackRun(date="2026-12-21", rows=[])
+    (tmp_path / "attacks.json").write_text(empty.model_dump_json(), "utf-8")
+    assert load_measured(tmp_path).attacks is None
 
 
 def test_a_part_can_ask_who_reads_the_text(client: TestClient) -> None:

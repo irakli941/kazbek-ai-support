@@ -18,7 +18,7 @@
   button[aria-pressed="true"] { background: #1d3a2f; color: #fff; }
   button:disabled { opacity: .4; cursor: default; }
   :focus-visible { outline: 3px solid #1d3a2f; outline-offset: 2px; }
-  .claude { margin-top: 20px; padding: 14px 20px; border-left: 4px solid #1d3a2f; }
+  .first { margin-top: 20px; padding: 14px 20px; border-left: 4px solid #1d3a2f; }
   #next { margin-left: auto; }
 </style>
 </head>
@@ -52,9 +52,9 @@ function show() {
     make("p", { className: "answer", lang: item.lang }, item.answer),
     ...item.sources.map((source, i) => make("div", { className: "source" }, make("b", {}, `[${i + 1}] ${source.title}\n`), source.text)),
   );
-  if (item.claude !== null) {
-    const same = item.claude === item.backed ? "Claude said the same" : `Claude said ${item.claude ? "yes" : "no"}`;
-    $("item").append(make("p", { className: "claude" }, `${same}: ${item.why} You can still change yours.`));
+  if (item.first !== null) {
+    const same = item.first === item.backed ? "The first label is the same" : `The first label is ${item.first ? "yes" : "no"}`;
+    $("item").append(make("p", { className: "first" }, `${same}: ${item.why} You can still change yours.`));
   }
   $("yes").setAttribute("aria-pressed", item.backed === true);
   $("no").setAttribute("aria-pressed", item.backed === false);

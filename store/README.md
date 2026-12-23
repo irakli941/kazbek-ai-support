@@ -11,7 +11,7 @@ Kazbek is a made-up shop for outdoor gear, named after the mountain. The name st
 | `products.json` | The products, each with its name and description in both languages. A name says what the thing is ("Winter tent, 2 people"), with no made-up brand word in it. `slot` is the place it takes in a set, and `rating` the one figure a card shows beside its price and weight |
 | `sets.json` | Three sets of products for the normal route up Mount Kazbek: Trail, Alpine and Summit, each with its own products in order, and the six groups their slots belong to. `docs/*/kazbek-climb.md` is the help page that goes with them |
 | `customers.json` | Six customers. `verified` is the discount their papers were checked for |
-| `orders.json` | Their orders, and `today`: in this shop it is always 21 Dec 2026, so an order that can be returned today can always be returned |
+| `orders.json` | Their orders, and `today`: in these files it is always 21 Dec 2026, so an order that can be returned today can always be returned, and a saved test gives the same result next year. The live agent moves every date along with the calendar |
 | `codes.json` | Promo codes and who may use them |
 | `reviews.json` | Product reviews, written by the public |
 | `brand/` | The identity every page shares: the logo, the colours and controls (`brand.css`), the contour map, the night picture and the icons. [brand/README.md](brand/README.md) explains it |

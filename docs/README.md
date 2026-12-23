@@ -16,7 +16,7 @@ Start here. Find the row for your task, open only those pages, and follow their 
 | [roadmap.md](roadmap.md) | You ask what phase we are in and what comes next. |
 | [specs/](specs/README.md) | You build or change a feature. One file per feature. |
 | [platforms/](platforms/README.md) | You touch an outside platform: its rules, limits and review requirements. |
-| [architecture/security.md](architecture/security.md) | You touch sign-in, secrets, personal data or a public route. |
+| [architecture/security.md](architecture/security.md) | You touch sign-in, secrets, personal data, payments or a public route: the threat model and a checklist to prove. |
 | [runbooks/](runbooks/README.md) | You deploy, roll back, restore or rotate a secret, or something is down. |
 | [research/](research/README.md) | You are about to research something: check it isn't answered already. |
 
@@ -31,7 +31,7 @@ grep -rn -i 'billing' docs/decisions.md docs/decisions/    # everything on one s
 When it grows long, its oldest entries move word for word to [decisions/](decisions/README.md) and one line each stays behind. A later entry wins over an earlier one, and an ADR or the architecture page wins over both.
 
 ## Keeping it true
-- **Change the page, don't add one beside it.** Each fact has one home; other pages link to it. A new page gets a row here in the same PR.
-- **Two pages disagree, or a page disagrees with the code?** Check the code on `main`, fix the wrong page in your PR, and say so in the PR body.
+- **Change the page, don't add one beside it.** Each fact has one home; other pages link to it. A new page gets a row here in the same merge.
+- **Two pages disagree, or a page disagrees with the code?** Check the code on `main`, fix the wrong page on your branch, and say so on the merge's page.
 - **A log entry** is `## Title (10 Jan 2027)` at the bottom of `decisions.md`: the decision, then why.
 - **The full check** against `main` is the `docs-checkup` skill.

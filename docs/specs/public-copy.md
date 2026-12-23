@@ -1,12 +1,12 @@
 # The public repo
-Status: built (left: the owner's first `harness/publish`, then GitHub's settings)
+Status: tested live on 22 Dec 2026: the owner published, and the public repo was opened signed out. It showed one commit by the noreply address, neither left-out page, and its pictures. GitHub's settings are on
 
 ## What people get
-A public repo, `irakli941/kazbek-ai-support`, that holds the project as it stands on `main` and none of how it got there: no old commits, branches or pull requests. The workshop repo stays private, and work goes on in it as before.
+A public repo, `irakli941/kazbek-ai-support`, that holds the project as it stands on `main` and none of how it got there: no old commits, branches or pull requests. The workshop, with its history, is the git repo on the owner's Mac ([ADR 0020](../adr/0020-one-repo-on-github.md)).
 
 ```bash
 harness/publish --check     # builds the public copy and runs its rules. Pushes nothing
-harness/publish             # the owner's command: makes the copy the public repo's next commit
+harness/publish             # makes the copy the public repo's next commit
 ```
 
 ## How it works
@@ -16,24 +16,25 @@ harness/publish             # the owner's command: makes the copy the public rep
 
 | Rule | Catches | The fix it names |
 |---|---|---|
-| Private details | The owner's other product and accounts, a real mail address, a home folder, a link into a Claude chat, the job search, a remark about who didn't judge an answer | Say it without the detail, or mark the line private |
-| Dead links | A link into the private repo, and a link to a page that isn't in the copy | Take the link out, or mark the line private |
+| Private details | The owner's other product and accounts, a real mail address, a home folder, a link into a private chat, the job search, a remark about who judged an answer or didn't | Say it without the detail, or mark the line private |
+| Dead links | A link into the private repo, and a link to a page that isn't in the copy, written in the line or as a reference (`[x]: path`). Code blocks are examples and are skipped | Take the link out, or mark the line private |
+| Not UTF-8 | A Markdown page in another encoding, whose private lines could not be taken out. Every other file is read whatever its encoding | Save it as UTF-8 |
 | Keys | The shapes of the common keys, a key-like name with a long value, a `.env` or key file | Take it out and change the key. The match is never printed |
 
-4. **Publishing** fetches `origin`, builds the copy of `origin/main`, runs the rules, replaces the public repo's files with the copy and commits once: "Kazbek, as of 22 Dec 2026", by the owner's GitHub noreply address. Nothing of a private commit's words goes into the message. Nothing changed means no commit.
-5. **Every merge checks it.** `harness/publish --check` is in `harness/checks`, so a private detail or a dead link stops in the pull request that brings it, not on publishing day.
+4. **Publishing** builds the copy of `main`, runs the rules, replaces the public repo's files with the copy and commits once: "Kazbek, as of 22 Dec 2026", by the owner's GitHub noreply address. Nothing of a private commit's words goes into the message. Nothing changed means no commit.
+5. **Every merge checks it.** `harness/publish --check` is in `harness/checks`, so a private detail or a dead link stops the merge that brings it, not on publishing day.
 
 ## Rules it must follow
 - **Idempotent** (rule 1): the same `main` published twice is one commit.
 - **Failures are visible** (rule 5): a finding names its file, line, cause and fix; a failed git or GitHub step ends the run with its error.
 - **No secrets** (rule 9): the key rules run on the exact files that are pushed, and GitHub's push protection stands behind them.
-- **The hard blocks stay** ([ADR 0009](../adr/0009-hard-blocks-for-this-project.md)). Claude may not create a repo or push anywhere but a branch of the workshop, and `harness/publish` refuses to publish from a Claude Code session. Claude runs `--check`.
+- **The hard blocks stay** ([ADR 0009](../adr/0009-hard-blocks-for-this-project.md)). Claude may not create a repo, and pushes to the public one only through `harness/publish`, since 23 Dec 2026 ([ADR 0018](../adr/0018-the-public-repo-is-a-copy-without-history.md)).
 
 ## Edge cases
 - **Run twice, or stopped half-way:** the copy and the clone are temporary. The next run starts over and ends in the same place.
 - **The public repo doesn't exist yet:** the first run creates it, public and empty, then pushes.
 - **Someone changed the public repo by hand,** or merged a pull request there: the next publish replaces its files with the copy, and the change is gone. A correction from a visitor is made in the workshop and arrives with the next publish.
-- **A finding on publishing day:** nothing is pushed. Fix it in the workshop by pull request, then publish.
+- **A finding on publishing day:** nothing is pushed. Fix it on a branch, merge, then publish.
 - **GitHub is down:** nothing is pushed, and nothing is lost. Run it again.
 
 ## Settled while grilling
@@ -53,5 +54,5 @@ harness/publish             # the owner's command: makes the copy the public rep
 ## Done when
 1. `harness/selftest` proves each rule on a bad and an allowed sample, and a publish end to end into a throwaway repo: one commit by the noreply address, no second commit for the same `main`.
 2. `harness/publish --check` passes on `main`.
-3. The owner runs `harness/publish`. The public repo opens signed out, shows one commit, and has neither left-out page.
+3. `harness/publish` has run. The public repo opens signed out, shows one commit, and has neither left-out page.
 4. Secret scanning, push protection, private vulnerability reports and the branch rule are on, and the preview picture is set.

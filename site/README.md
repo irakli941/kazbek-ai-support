@@ -4,7 +4,7 @@
 
 One page for the whole support stack of [Kazbek](../store/README.md), a made-up outdoor shop. Mount Kazbek fills the screen in real 3D, built from open elevation and satellite data, and turns slowly by itself. It is drawn as what it is, a snow mountain: snow and rock in black and white, with contour lines from its real heights. Orange is kept for what is drawn on it: the route to the summit and the lights that questions leave.
 
-**How far it is:** the mountain itself is done and was tried in a real browser on 21 Dec 2026. Asking on it is built: three stops on the real route to the summit with customers' questions at each, a field for your own, and one card for the answer, "Why this answer", the order agent and the refund you sign ([the spec](../docs/specs/demo-site-lights.md)). The public page shows the stops with answers the real chatbot gave on 21 Dec 2026, and says so, and when nobody is asking, saved questions play on it marked "Replay" ([Replay](../docs/specs/demo-site-replay.md)); the field, the order agent and the rest show at `?ask`. Each goes public on its own switch in `src/core/switches.ts` once it is tested live. The live numbers come after ([the plan](../docs/specs/demo-site.md)). The mountain is [online](https://kazbek.iraklishelia941.workers.dev), tried there in a real browser on 21 Dec 2026.
+**How far it is:** the mountain itself is done and was tried in a real browser on 21 Dec 2026. Asking on it is built: three stops on the real route to the summit with customers' questions at each, a field for your own, and one card for the answer, "Why this answer", the order agent and the refund you sign ([the spec](../docs/specs/demo-site-lights.md)). All of it is on the public page since 22 Dec 2026: the stops with answers the real chatbot gave that day, a question of your own, the refund with the live order agent, and today's numbers ([the plan](../docs/specs/demo-site.md)). When nobody is asking, saved questions play on it marked "Replay" ([Replay](../docs/specs/demo-site-replay.md)). Each part has its own switch in `src/core/switches.ts`. The mountain is [online](https://kazbek.iraklishelia941.workers.dev), tried there in a real browser on 21 Dec 2026.
 
 ## Try it
 You need Node 22 or newer.
@@ -24,7 +24,7 @@ To ask on it, start [the chatbot](../chatbot/README.md) and, for the refund, [th
 
 ![An answer in the card](pictures/answer.jpg)
 
-![The refund to sign, with a scripted agent](pictures/refund.jpg)
+![The refund to sign, with the live agent on 22 Dec 2026: English on a desktop, Georgian at phone size](pictures/refund.jpg)
 
 ## Numbers
 Measured on 21 Dec 2026 on a MacBook with an M4 chip, in Chrome.

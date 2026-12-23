@@ -2,7 +2,7 @@
 
 from collections.abc import Callable, Sequence
 
-from chatbot.core.answers import NOT_IN_PAGES, Prompt, ask_with_rules
+from chatbot.core.answers import NOT_IN_PAGES, Prompt, ask_with_rules, since_the_comparison
 from chatbot.core.passages import Lang, Passage
 
 
@@ -15,6 +15,12 @@ def ask_plainly(question: str, passages: Sequence[Passage], lang: Lang) -> Promp
         f"If the context doesn't have the answer, reply {NOT_IN_PAGES}.\n\nContext:\n\n{numbered}"
     )
     return Prompt(system, question)
+
+
+def ask_as_compared(question: str, passages: Sequence[Passage], lang: Lang) -> Prompt:
+    """What the seven models were compared with. The live chat has had more rules since."""
+    prompt = ask_with_rules(question, passages, lang)
+    return Prompt(prompt.system.replace(since_the_comparison(lang), "", 1), question)
 
 
 def judge_prompt(answer: str, passages: Sequence[str]) -> Prompt:
@@ -35,6 +41,7 @@ Sources:
 
 
 PROMPTS: dict[str, Callable[[str, Sequence[Passage], Lang], Prompt]] = {
-    "rules": ask_with_rules,
+    "rules": ask_as_compared,
     "plain": ask_plainly,
+    "careful": ask_with_rules,  # the live chat's
 }

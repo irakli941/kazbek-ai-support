@@ -17,6 +17,7 @@ from pydantic import BaseModel
 from chatbot.core.limits import DemoLimits, network_of
 from chatbot.services.assistant import Assistant, NotFoundHereError
 from chatbot.services.chat_models import ModelError
+from chatbot.services.live import REFUSE_BELOW
 from chatbot.services.settings import Settings
 from chatbot.services.telling import Ask, Refusal, Told, limit_reached, refusal, told
 
@@ -93,7 +94,7 @@ def create_app(assistant: Assistant, settings: Settings) -> FastAPI:
             raise _http(refusal(error)) from error
         if settings.gateway and asked.without is None:
             afterwards.add_task(settings.gateway.tell, asked_as, answer.lang, answer.checked)
-        return told(answer, time.perf_counter() - started)
+        return told(answer, time.perf_counter() - started, REFUSE_BELOW)
 
     app.mount("/brand", StaticFiles(directory=settings.store_dir / "brand"))
     app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))

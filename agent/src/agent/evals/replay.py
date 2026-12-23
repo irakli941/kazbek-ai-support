@@ -12,10 +12,11 @@ from agent.evals.playing import Recording, in_memory, play_case, stamp
 from agent.evals.results import Line, read
 from agent.evals.scoring import judge
 from agent.services.files import ShopFiles, load_shop
+from agent.services.host import MODELS
 from agent.services.runner import Agent
 from agent.services.settings import Settings
 
-REPORTED = "gemini-3.1-flash-lite"  # 3.5 ran out of free calls for the day (docs/decisions.md)
+REPORTED = MODELS[0].rsplit("/", 1)[-1]  # the live agent's model
 
 
 def agent_for(line: Line, shop: ShopFiles, settings: Settings) -> Agent:
@@ -33,7 +34,7 @@ async def replay(lines: list[Line]) -> list[str]:
         return [
             (
                 "The instructions or tools changed after the last measurement, so its numbers are "
-                f"about another agent. Run agent.evals.run --model {REPORTED} --split dev."
+                f"about another agent. Run agent.evals.run --model {MODELS[0]} --split dev."
             )
         ]
     saved = {line.outcome.play: line for line in lines if line.run == 1}

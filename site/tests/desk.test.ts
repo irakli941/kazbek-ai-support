@@ -28,6 +28,13 @@ function errand(chat: Partial<Chat>, more: Partial<Errand> = {}): Errand {
   return { ...NO_ERRAND, chat: { ...HEARD, ...chat }, ...more };
 }
 
+describe("the card before a change", () => {
+  it("says to leave it when the visitor didn't ask, as after a pasted email that gives orders", () => {
+    expect(DESK_WORDS.en.unasked).toContain("If you didn't ask for this, leave it as it is.");
+    expect(DESK_WORDS.ka.unasked).toContain("თუ ეს არ გითხოვიათ, დატოვეთ, როგორც არის.");
+  });
+});
+
 describe("a swipe", () => {
   it("signs near the end of the track, and on a flick", () => {
     expect(signs({ at: 260, length: 300, speed: 0 })).toBe(true);
@@ -52,6 +59,34 @@ describe("a swipe", () => {
     expect(share({ at: -20, length: 300 })).toBe(0);
     expect(share({ at: 900, length: 300 })).toBe(1);
     expect(share({ at: 10, length: 0 })).toBe(0);
+  });
+});
+
+describe("the order card in a talk that takes its time", () => {
+  const asked = (text: string, more: Partial<Chat> = {}) =>
+    deskScreen(errand({ said: [{ who: "agent", text }], ...more }), EN).offers;
+
+  it("has a yes ready when the agent asks about one order, before anything else to ask", () => {
+    expect(asked("Your backpack isn't sent yet. Do you mean order NO-1004? ")).toEqual(["Yes", ...EN.offers]);
+  });
+
+  it("says yes in the language of the question, whatever the page is in", () => {
+    expect(asked("NO-1004 შეკვეთას გულისხმობთ?")[0]).toBe("დიახ");
+  });
+
+  it("has no yes for a question that a yes doesn't answer", () => {
+    expect(asked("Which order do you mean?")).toEqual(EN.offers);
+    expect(asked("Should I cancel NO-1004 or NO-1002?")).toEqual(EN.offers);
+    expect(asked("Order NO-1004 is cancelled. Anything else?")).toEqual(EN.offers);
+    expect(asked("Order NO-1004 waits in Tbilisi.")).toEqual(EN.offers);
+    const paid = { id: 1, order: "NO-1004", amount: "$159", why: "cancelled", status: "paid" } as const;
+    expect(asked("Is that all for NO-1004?", { refunds: [paid] })).toEqual(EN.offers);
+  });
+
+  it("says that it still works when that takes long", () => {
+    expect(deskScreen(errand({ state: "working" }, { isSlow: true }), EN).says).toBe(EN.stillWorking);
+    expect(deskScreen(errand({ state: "working" }), EN).says).toBe(EN.working);
+    expect(deskScreen(errand({}, { isSlow: true }), EN).says).toBe("");
   });
 });
 
@@ -108,15 +143,26 @@ describe("the order card", () => {
   });
 });
 
-function replies(answers: Readonly<Record<string, () => Response>>): { desk: Desk; asked: Request[] } {
+function replies(answers: Readonly<Record<string, () => Response>>): {
+  desk: Desk;
+  asked: Request[];
+  waited: number[];
+} {
   const asked: Request[] = [];
-  const desk = new Desk((path, options) => {
-    const request = new Request(`http://site${path}`, options);
-    asked.push(request);
-    const answer = answers[new URL(request.url).pathname.replace("/api/agent", "")];
-    return answer ? Promise.resolve(answer()) : Promise.reject(new TypeError("no network"));
-  });
-  return { desk, asked };
+  const waited: number[] = [];
+  const desk = new Desk(
+    (path, options) => {
+      const request = new Request(`http://site${path}`, options);
+      asked.push(request);
+      const answer = answers[new URL(request.url).pathname.replace("/api/agent", "")];
+      return answer ? Promise.resolve(answer()) : Promise.reject(new TypeError("no network"));
+    },
+    (ms) => {
+      waited.push(ms);
+      return Promise.resolve();
+    },
+  );
+  return { desk, asked, waited };
 }
 
 const VISIT = {
@@ -142,6 +188,7 @@ describe("the order agent's client", () => {
   it("knows whether there is an agent behind the page", async () => {
     const there = (answer: () => Response): Promise<boolean> => replies({ "/people": answer }).desk.isThere();
     expect(await there(() => Response.json([]))).toBe(true);
+    expect(await there(() => new Response("", { status: 429 }))).toBe(true);
     expect(await there(() => new Response("", { status: 502 }))).toBe(false);
     // A site without the agent may answer every address with its own page.
     expect(await there(() => new Response("<html>", { headers: { "Content-Type": "text/html" } }))).toBe(false);
@@ -186,19 +233,43 @@ describe("the order agent's client", () => {
   });
 });
 
+describe("a start at the order agent that fails", () => {
+  it("uses up one visit, however often starting the chat fails", async () => {
+    const chats = [502, 502, 200];
+    const { desk, asked } = replies({
+      ...VISIT,
+      "/chats": () => Response.json({ chat: "c1" }, { status: chats.shift() ?? 500 }),
+      "/chats/c1": () => Response.json({ state: "ready", waiting: null, said: [], refunds: [] }),
+    });
+    await expect(desk.look("en")).rejects.toThrow(DeskError);
+    await expect(desk.look("en")).rejects.toThrow(DeskError);
+    expect((await desk.look("en")).state).toBe("ready");
+    expect(asked.filter((request) => request.url.endsWith("/visits"))).toHaveLength(1);
+    expect(asked.at(-1)?.headers.get("X-Visit")).toBe("v".repeat(22));
+  });
+});
+
 describe("the demo's limit at the order agent", () => {
   it("tells the demo's limit, with when it opens again, in both languages", async () => {
     const limited = () =>
       new Response('{"detail":"demo limit reached"}', { status: 429, headers: { "Retry-After": "300" } });
-    const { desk } = replies({ ...VISIT, "/chats/c1": limited });
+    const { desk } = replies({ ...VISIT, "/chats/c1/messages": limited });
     const trouble = await desk
-      .look("en")
+      .say("Cancel it", "en")
       .catch((error: unknown) => (error instanceof DeskError ? error.trouble : error));
     expect(trouble).toEqual({ kind: "limit", seconds: 300 });
     expect(deskScreen(errand({}, { trouble: { kind: "limit", seconds: 300 } }), EN).says).toContain("5 minutes");
     expect(deskScreen(errand({}, { trouble: { kind: "limit", seconds: 300 } }), DESK_WORDS.ka).says).toContain(
       "5 წუთში",
     );
+  });
+
+  it("waits and looks again by itself when a look is one request too many", async () => {
+    const found = Response.json({ state: "ready", waiting: null, said: [], refunds: [] });
+    const answers = [new Response("", { status: 429, headers: { "Retry-After": "60" } }), found];
+    const { desk, waited } = replies({ ...VISIT, "/chats/c1": () => answers.shift() ?? new Response("") });
+    expect((await desk.look("en")).state).toBe("ready");
+    expect(waited).toEqual([60_000]);
   });
 });
 

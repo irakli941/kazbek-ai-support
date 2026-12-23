@@ -41,7 +41,7 @@ class Visits:
         return Database(self.path(visit))
 
     def existing(self, visit: str) -> Database:
-        if not self.path(visit).exists():
+        if not self.path(visit).exists() or not self.database(visit).is_current():
             message = "this visit has ended"
             raise LookupError(message)
         return self.database(visit)

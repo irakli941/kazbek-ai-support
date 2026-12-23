@@ -25,7 +25,13 @@ def ruff(code: str, path: str) -> str:
 
 @pytest.mark.parametrize(
     "line",
-    ["import httpx", "import requests", "import urllib.request", "import sentence_transformers"],
+    [
+        "import httpx",
+        "import requests",
+        "import urllib.request",
+        "import sentence_transformers",
+        "import torch",
+    ],
 )
 def test_outside_services_are_reached_only_from_services(line: str) -> None:
     assert "TID251" in ruff(f"{line}\n", "src/chatbot/core/x.py")

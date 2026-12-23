@@ -1,7 +1,7 @@
 # Exchanges
 
 ## Changing size or colour {#size}
-The first exchange for another size or colour is free, courier included, within 30 days of delivery. Any further exchange of the same order costs 8 GEL.
+The first exchange for another size or colour is free, courier included, within 30 days of delivery. Any further exchange of the same order costs $3.
 
 ## How long it takes {#time}
 We send the new item on the working day after the old one reaches us. In a shop you can swap at once if the size is there.

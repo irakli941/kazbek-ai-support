@@ -35,7 +35,6 @@ AT_ONCE = 4
 TRIES = 6
 STOPPED = 75  # a limit stopped the run: start it again later
 # The labels name an exact version. The page shows a name people know.
-_LABELERS = {"claude-fable-5-2 (second model)": "Claude Fable 5.2"}
 
 
 class Judgement(BaseModel):
@@ -244,7 +243,7 @@ def main() -> None:
     if saved:
         found = sorted(rows(saved, items), key=lambda one: -one.kappa)
         date = max(one.date for one in saved.values())
-        save("judges", JudgeRun(date=date, labeler=_LABELERS[items[0].labeler], rows=found))
+        save("judges", JudgeRun(date=date, rows=found))
         print("\n".join(table(found)))
     if not whole:
         sys.exit(STOPPED)

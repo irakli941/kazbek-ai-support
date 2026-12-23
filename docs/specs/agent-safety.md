@@ -13,6 +13,8 @@ An agent that stops, says so and calls a person when something is off, and can't
 
 **Attacks.** The defence is that a fooled model can do little: one customer's data, no refund tool, amounts from code, the shopper confirms, a person approves. On top, text written by strangers (reviews) never reaches the agent itself. The research sub-agent reads it, can only read, and hands back a short answer, which counts only if it names a source it really read. Delivery notes do reach the agent, because it needs them. The card is what stops a pasted email, and says so: "If you didn't ask for this, leave it as it is."
 
+**Made-up facts.** Before a reply goes out, the program looks for order numbers and amounts of money in it. Each must come from a tool, the agent's own instructions or the customer; the sum or difference of two given amounts is fine. What the model wrote in a tool call proves no amount. If one doesn't, the reply is held back, the model is told what no tool gave and gets one more try, and after a second such reply a person takes over. The log keeps what was held back; the conversation doesn't, or it would count next time as something that was said. It doesn't see an invented item, name or date that comes without an amount.
+
 **Personal data.** Emails, phone numbers, bank accounts, card and identity numbers, and the customer's own name, first name and address are swapped for marks like `[email_1]` before any text reaches a model or the log. The tools get the real value back. Card numbers are thrown away, also from the chat we keep, because nothing needs them.
 
 **The log.** Every message, tool call, confirmation, refund decision, fallback and limit is one line with time, who and what. The database refuses to change or delete a line.

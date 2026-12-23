@@ -17,6 +17,7 @@ from quality.services.traces import Asked, Traces, Try
 from tests.fakes import SAID, Providers, ask, gateway, reply, settings
 
 DAY_OVER = httpx2.Response(429, text="Quota exceeded: GenerateRequestsPerDayPerProjectPerModel")
+FIRST, SECOND = ROUTES["chatbot"].demo[:2]
 NOON = 1_800_000_000 - 1_800_000_000 % 86_400 + 43_200.0
 
 
@@ -87,18 +88,21 @@ def test_a_used_up_model_rests_until_its_day_starts_and_its_siblings_with_it(
     providers: Providers,
 ) -> None:
     clock = [NOON]
-    providers.says[GEMMA] = [DAY_OVER, reply()]
+    providers.says[FIRST] = [DAY_OVER, reply()]
     built = gateway(providers, clock, public_demo=True, gateway_key="own")
-    with pytest.raises(NoAnswerError) as error:  # GLM is on the same Cloudflare account
+    with pytest.raises(NoAnswerError) as error:  # the next is on the same Cloudflare account
         say(built, ask())
     assert error.value.retry_after > 60
-    assert providers.asked == [GEMMA]
+    assert providers.asked == [FIRST]
     clock[0] += 86_401
     assert say(built, ask()) == "Yes. [1]"
 
 
 def test_a_model_rests_as_long_as_its_whole_allowance(providers: Providers) -> None:
-    providers.says = {GEMMA: [httpx2.Response(429, headers={"retry-after": "9"})], GLM: [DAY_OVER]}
+    providers.says = {
+        FIRST: [httpx2.Response(429, headers={"retry-after": "9"})],
+        SECOND: [DAY_OVER],
+    }
     built = gateway(providers, [NOON], public_demo=True, gateway_key="own")
     for _ in range(2):
         with pytest.raises(NoAnswerError) as error:
@@ -144,6 +148,12 @@ def test_the_demo_never_asks_google(providers: Providers) -> None:
             assert not {GEMINI_35, GEMINI_31} & set(built.order(route, lang))
     with pytest.raises(ValidationError, match="GATEWAY_KEY"):
         settings(public_demo=True)
+
+
+def test_a_name_others_can_open_needs_a_key_of_its_own() -> None:
+    with pytest.raises(ValidationError, match="GATEWAY_KEY"):
+        settings(hosts=["localhost", "demo.example"])
+    assert settings(hosts=["demo.example"], gateway_key="own").hosts == ["demo.example"]
 
 
 # The cache
@@ -362,21 +372,35 @@ def test_extra_fields_fit_the_provider_that_is_asked(providers: Providers) -> No
 
 def test_every_call_to_cloudflare_goes_through_the_spending_stop(providers: Providers) -> None:
     providers.says[GEMMA] = [httpx2.Response(500)]
-    say(gateway(providers), ask())
+    say(gateway(providers, cloudflare_gateway="ours"), ask())
     assert providers.asked[:2] == [GEMMA, GEMINI_35]
-    assert providers.gateways[:2] == ["kazbek-dev", None]
+    assert providers.gateways[:2] == ["ours", None]
+
+
+def test_an_account_without_a_gateway_is_not_asked_for_one(providers: Providers) -> None:
+    """Cloudflare refuses the call when the account has no gateway of that name."""
+    say(gateway(providers), ask())
+    assert (providers.asked[0], providers.gateways[0]) == (GEMMA, None)
+
+
+def test_a_model_that_thinks_has_its_room_set_aside(providers: Providers) -> None:
+    built = gateway(providers, limits={"chatbot": (9, 5_000)}, public_demo=True, gateway_key="own")
+    with pytest.raises(NoAnswerError) as error:  # it may write 5,500, whatever the request says
+        say(built, ask(max_tokens=100))
+    assert error.value.limit
+    assert providers.asked == []
 
 
 def test_the_spending_stop_rests_cloudflare_until_its_day_starts(providers: Providers) -> None:
     stopped = httpx2.Response(
         429, json={"success": False, "error": {"message": "Spending limit exceeded"}}
     )
-    providers.says[GEMMA] = [stopped]
+    providers.says[FIRST] = [stopped]
     built = gateway(providers, [NOON], public_demo=True, gateway_key="own")
     with pytest.raises(NoAnswerError) as error:
         say(built, ask())
     assert error.value.retry_after > 60
-    assert providers.asked == [GEMMA]
+    assert providers.asked == [FIRST]
 
 
 def test_empty_fields_of_another_model_are_left_out(providers: Providers) -> None:

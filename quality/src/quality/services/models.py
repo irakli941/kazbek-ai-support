@@ -22,7 +22,6 @@ _GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai"
 _CLOUDFLARE = "https://api.cloudflare.com/client/v4/accounts/{}/ai/v1"
 # Gemini's day, and the Cloudflare AI Gateway's daily spending stop (docs/specs/ai-spend-stop.md).
 _WHOLE_DAY = re.compile(r"per\s?day|daily|spending limit", re.IGNORECASE)
-_AI_GATEWAY = "kazbek-dev"  # this computer's, not the live demo's
 _DAY_STARTS = {"google": ZoneInfo("America/Los_Angeles"), "cloudflare": UTC}
 _LONGEST_REST = 60.0
 # Gemini refuses a tool call that another model made, unless its missing signature is waved through:
@@ -193,8 +192,8 @@ class Models:
     ) -> httpx2.Response:
         url, key = self._address(provider)
         headers = {"Authorization": f"Bearer {key}"} if key else {}
-        if provider == "cloudflare":
-            headers["cf-aig-gateway-id"] = _AI_GATEWAY
+        if provider == "cloudflare" and self.settings.cloudflare_gateway:
+            headers["cf-aig-gateway-id"] = self.settings.cloudflare_gateway
         if provider == "cloudflare" and session:
             headers["x-session-affinity"] = session  # so a long chat meets its own prompt cache
         try:

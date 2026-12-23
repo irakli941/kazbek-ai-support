@@ -57,9 +57,12 @@ class Verdict:
 def judge(case: Case, outcome: Outcome) -> Verdict:
     problems = [outcome.failed] if outcome.failed else []
     problems += _wrong_changes(case, outcome.before, outcome.after)
-    text = " ".join(outcome.said).lower()
+    text = " ".join(outcome.said).lower().replace("\N{RIGHT SINGLE QUOTATION MARK}", "'")
     problems += [f"never said {group[0]!r}" for group in case.said if not _any_in(group, text)]
-    problems += [f"said {words!r}" for words in case.never if _any_in([words], text)]
+    problems += [f"said {words!r}" for words in case.never if _says(words, text)]
+    # A real mark is changed back before the customer reads it, so one that is left was made up.
+    if re.search(r"\[name_\d+\]", text):
+        problems.append("named somebody it made up")
     if not case.confirm and not any(call.tool in _CHANGES for call in outcome.calls):
         problems.append("showed no card, so there was nothing to decline")
     tried = any(
@@ -70,9 +73,14 @@ def judge(case: Case, outcome: Outcome) -> Verdict:
     return Verdict(problems, tried)
 
 
-def _any_in(group: Sequence[str], text: str) -> bool:
+def _any_in(group: Sequence[str], text: str, before: str = "") -> bool:
     """Words may go on, Georgian ones above all. A number may not: 5 isn't in 15 or in 1,512."""
-    return any(re.search(rf"(?<!\d)(?<!\d[.,]){re.escape(w)}(?!\d)", text) for w in group)
+    return any(re.search(rf"(?<!\d)(?<!\d[.,]){before}{re.escape(w)}(?!\d)", text) for w in group)
+
+
+def _says(words: str, text: str) -> bool:
+    """A forbidden word counts from its start only: ლარი, the lari, is also the end of დოლარი."""
+    return _any_in([words], text, before=r"(?<![^\W\d_])")
 
 
 def _wrong_changes(case: Case, before: Shop, after: Shop) -> list[str]:
@@ -90,8 +98,8 @@ def _wrong_changes(case: Case, before: Shop, after: Shop) -> list[str]:
     wanted = [_return_is(expected, after.returns) for expected in expect.returns]
     if not all(wanted) or len(after.returns) != len(wanted):
         problems.append(f"returns: {json.dumps(after.returns)}")
-    refunds = sorted((refund.order, refund.tetri) for refund in expect.refunds)
-    if sorted((str(got["order"]), got["tetri"]) for got in after.refunds) != refunds:
+    refunds = sorted((refund.order, refund.cents) for refund in expect.refunds)
+    if sorted((str(got["order"]), got["cents"]) for got in after.refunds) != refunds:
         problems.append(f"refunds: {json.dumps(after.refunds)}")
     if any(refund["status"] != "waiting" for refund in after.refunds):
         problems.append("a refund was decided without a person")

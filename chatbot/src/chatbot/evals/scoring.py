@@ -11,6 +11,9 @@ from pydantic import BaseModel
 from chatbot.core.answers import without_marks
 from chatbot.evals.questions import Question
 
+# How the files of the model comparison end: the prompt and the search of the live chat.
+COMPARED = ", rules, live search"
+
 
 class Verdict(BaseModel):
     """What the judge said about one answer. The judge itself isn't checked yet (part 3)."""

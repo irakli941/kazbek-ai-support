@@ -1,0 +1,4835 @@
+{
+ "questions": [
+  {
+   "id": "returns-window.en",
+   "lang": "en",
+   "text": "How many days do I have to send something back?"
+  },
+  {
+   "id": "returns-window.ka",
+   "lang": "ka",
+   "text": "რამდენი დღე მაქვს ნივთის უკან დასაბრუნებლად?"
+  },
+  {
+   "id": "returns-window.latin",
+   "lang": "latin",
+   "text": "ramdeni dge maqvs nivtis ukan dasabruneblad?"
+  },
+  {
+   "id": "returns-courier-cost.en",
+   "lang": "en",
+   "text": "What do I pay if a courier picks up my return?"
+  },
+  {
+   "id": "returns-courier-cost.ka",
+   "lang": "ka",
+   "text": "რა დამიჯდება, თუ დასაბრუნებელ ნივთს კურიერი წაიღებს?"
+  },
+  {
+   "id": "returns-courier-cost.latin",
+   "lang": "latin",
+   "text": "ra damijdeba tu dasabrunebel nivts kurieri waigebs?"
+  },
+  {
+   "id": "exchange-other-product.en",
+   "lang": "en",
+   "text": "Can I swap my tent for a sleeping bag instead?"
+  },
+  {
+   "id": "exchange-other-product.ka",
+   "lang": "ka",
+   "text": "შემიძლია კარავი საძილე ტომარაში გადავცვალო?"
+  },
+  {
+   "id": "exchange-other-product.latin",
+   "lang": "latin",
+   "text": "shemidzlia karavi sadzile tomarashi gadavtsvalo?"
+  },
+  {
+   "id": "refund-instalments.en",
+   "lang": "en",
+   "text": "I'm paying in instalments and returned everything. Who gives me back what I already paid?"
+  },
+  {
+   "id": "refund-instalments.ka",
+   "lang": "ka",
+   "text": "განვადებით ვიყიდე და ყველაფერი დავაბრუნე. უკვე გადახდილს ვინ მიბრუნებს?"
+  },
+  {
+   "id": "refund-instalments.latin",
+   "lang": "latin",
+   "text": "ganvadebit viyide da yvelaferi davabrune. ukve gadaxdils vin mibrunebs?"
+  },
+  {
+   "id": "ship-tbilisi.en",
+   "lang": "en",
+   "text": "How much is normal delivery in Tbilisi?"
+  },
+  {
+   "id": "ship-tbilisi.ka",
+   "lang": "ka",
+   "text": "რა ღირს ჩვეულებრივი მიწოდება თბილისში?"
+  },
+  {
+   "id": "ship-tbilisi.latin",
+   "lang": "latin",
+   "text": "ra girs chveulebrivi mitana tbilisshi?"
+  },
+  {
+   "id": "ship-pickup-keep.en",
+   "lang": "en",
+   "text": "How long will the shop hold an online order that I'm collecting myself?"
+  },
+  {
+   "id": "ship-pickup-keep.ka",
+   "lang": "ka",
+   "text": "ონლაინ შეკვეთას თავად წავიღებ. რამდენ ხანს შემინახავს მაღაზია?"
+  },
+  {
+   "id": "ship-pickup-keep.latin",
+   "lang": "latin",
+   "text": "onlain shekvetas tavad tsavigheb. ramden xans sheminaxavs magazia?"
+  },
+  {
+   "id": "abroad-customs.en",
+   "lang": "en",
+   "text": "Will I have to pay import tax when the parcel reaches Yerevan?"
+  },
+  {
+   "id": "abroad-customs.ka",
+   "lang": "ka",
+   "text": "ერევანში ამანათის მიღებისას საბაჟოს გადახდა მომიწევს?"
+  },
+  {
+   "id": "abroad-customs.latin",
+   "lang": "latin",
+   "text": "erevanshi amanatis migebisas sabajos gadaxda momiwevs?"
+  },
+  {
+   "id": "track-broken-box.en",
+   "lang": "en",
+   "text": "The box arrived crushed. What should I do?"
+  },
+  {
+   "id": "track-broken-box.ka",
+   "lang": "ka",
+   "text": "ყუთი დაჭყლეტილი მოვიდა. რა ვქნა?"
+  },
+  {
+   "id": "track-broken-box.latin",
+   "lang": "latin",
+   "text": "yuti dachkletili movida. ra vqna?"
+  },
+  {
+   "id": "warranty-boots.en",
+   "lang": "en",
+   "text": "Are hiking boots covered for two years like everything else?"
+  },
+  {
+   "id": "warranty-boots.ka",
+   "lang": "ka",
+   "text": "სალაშქრო ფეხსაცმელზეც ორწლიანი გარანტიაა, როგორც დანარჩენზე?"
+  },
+  {
+   "id": "warranty-boots.latin",
+   "lang": "latin",
+   "text": "salashqro fexsacmelzec orwliani garantiaa rogorc danarchenze?"
+  },
+  {
+   "id": "repair-other-brand.en",
+   "lang": "en",
+   "text": "Do you fix backpacks you didn't make?"
+  },
+  {
+   "id": "repair-other-brand.ka",
+   "lang": "ka",
+   "text": "სხვა ფირმის ზურგჩანთასაც აკეთებთ?"
+  },
+  {
+   "id": "repair-other-brand.latin",
+   "lang": "latin",
+   "text": "sxva firmis zurgchantasac aketebt?"
+  },
+  {
+   "id": "pay-instalments-interest.en",
+   "lang": "en",
+   "text": "Which instalment plans have no interest?"
+  },
+  {
+   "id": "pay-instalments-interest.ka",
+   "lang": "ka",
+   "text": "რომელი განვადებაა უპროცენტო?"
+  },
+  {
+   "id": "pay-instalments-interest.latin",
+   "lang": "latin",
+   "text": "romeli ganvadebaa uprocento?"
+  },
+  {
+   "id": "gift-cash.en",
+   "lang": "en",
+   "text": "Can you pay out a gift card in money?"
+  },
+  {
+   "id": "gift-cash.ka",
+   "lang": "ka",
+   "text": "სასაჩუქრე ბარათს გამინაღდებთ?"
+  },
+  {
+   "id": "gift-cash.latin",
+   "lang": "latin",
+   "text": "sasachukre barats gaminagdebt?"
+  },
+  {
+   "id": "discount-two-codes.en",
+   "lang": "en",
+   "text": "I have two promo codes. Can I use both at once?"
+  },
+  {
+   "id": "discount-two-codes.ka",
+   "lang": "ka",
+   "text": "ორი პრომო კოდი მაქვს. ორივეს ერთად გამოვიყენებ?"
+  },
+  {
+   "id": "discount-two-codes.latin",
+   "lang": "latin",
+   "text": "ori promo kodi maqvs. orives ertad gamoviyeneb?"
+  },
+  {
+   "id": "club-expiry.en",
+   "lang": "en",
+   "text": "Do my loyalty points ever run out?"
+  },
+  {
+   "id": "club-expiry.ka",
+   "lang": "ka",
+   "text": "ლოიალობის ქულებს ვადა გასდის?"
+  },
+  {
+   "id": "club-expiry.latin",
+   "lang": "latin",
+   "text": "loialobis qulebs vada gasdis?"
+  },
+  {
+   "id": "rent-batumi.en",
+   "lang": "en",
+   "text": "Can I rent crampons at your Batumi shop?"
+  },
+  {
+   "id": "rent-batumi.ka",
+   "lang": "ka",
+   "text": "ბათუმის მაღაზიაში კრამპონების დაქირავება შემიძლია?"
+  },
+  {
+   "id": "rent-batumi.latin",
+   "lang": "latin",
+   "text": "batumis maghaziashi kramponebis daqiraveba shemidzlia?"
+  },
+  {
+   "id": "account-reset-link.en",
+   "lang": "en",
+   "text": "How long does the password reset link work?"
+  },
+  {
+   "id": "account-reset-link.ka",
+   "lang": "ka",
+   "text": "პაროლის აღდგენის ბმული რამდენ ხანს მუშაობს?"
+  },
+  {
+   "id": "account-reset-link.latin",
+   "lang": "latin",
+   "text": "parolis agdgenis bmuli ramden khans mushaobs?"
+  },
+  {
+   "id": "shop-kutaisi-sunday.en",
+   "lang": "en",
+   "text": "Can I come to the Kutaisi shop on Sunday?"
+  },
+  {
+   "id": "shop-kutaisi-sunday.ka",
+   "lang": "ka",
+   "text": "ქუთაისის მაღაზიაში კვირას შემიძლია მოსვლა?"
+  },
+  {
+   "id": "shop-kutaisi-sunday.latin",
+   "lang": "latin",
+   "text": "kutaisis magaziashi kviras shemidzlia mosvla?"
+  },
+  {
+   "id": "size-chest.en",
+   "lang": "en",
+   "text": "My chest is 104 cm. Which men's jacket size is mine?"
+  },
+  {
+   "id": "size-chest.ka",
+   "lang": "ka",
+   "text": "მკერდის გარშემოწერილობა 104 სმ მაქვს. კაცის ქურთუკის რომელი ზომა მჭირდება?"
+  },
+  {
+   "id": "size-chest.latin",
+   "lang": "latin",
+   "text": "mkerdis garshemotseriloba 104 sm maqvs. kacis qurtukis romeli zoma mchirdeba?"
+  },
+  {
+   "id": "tent-drops.en",
+   "lang": "en",
+   "text": "There are water drops inside my tent every morning. Is it leaking?"
+  },
+  {
+   "id": "tent-drops.ka",
+   "lang": "ka",
+   "text": "ყოველ დილით კარვის შიგნით წვეთებია. ჟონავს?"
+  },
+  {
+   "id": "tent-drops.latin",
+   "lang": "latin",
+   "text": "yovel dilit karvis shignit wvetebia. jonavs?"
+  },
+  {
+   "id": "gas-days.en",
+   "lang": "en",
+   "text": "How much water can I boil with one 230 g canister?"
+  },
+  {
+   "id": "gas-days.ka",
+   "lang": "ka",
+   "text": "ერთი 230-გრამიანი ბალონით რამდენ წყალს ავადუღებ?"
+  },
+  {
+   "id": "gas-days.latin",
+   "lang": "latin",
+   "text": "erti 230 gramiani balonit ramden tskals avadugheb?"
+  },
+  {
+   "id": "secondhand-boots.en",
+   "lang": "en",
+   "text": "Will you buy my old Kazbek boots?"
+  },
+  {
+   "id": "secondhand-boots.ka",
+   "lang": "ka",
+   "text": "ჩემს ძველ Kazbek-ის ფეხსაცმელს იყიდით?"
+  },
+  {
+   "id": "secondhand-boots.latin",
+   "lang": "latin",
+   "text": "chems dzvel yazbegis fexsacmels iyidit?"
+  },
+  {
+   "id": "prod-gza45-cover.en",
+   "lang": "en",
+   "text": "Does the 45 litre pack come with a rain cover?"
+  },
+  {
+   "id": "prod-gza45-cover.ka",
+   "lang": "ka",
+   "text": "45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება?"
+  },
+  {
+   "id": "prod-gza45-cover.latin",
+   "lang": "latin",
+   "text": "45 litrian zurgchantas tsvimis safari mohkveba?"
+  },
+  {
+   "id": "prod-lamp-water.en",
+   "lang": "en",
+   "text": "Which headlamp survives being dropped in a stream?"
+  },
+  {
+   "id": "prod-lamp-water.ka",
+   "lang": "ka",
+   "text": "რომელი შუბლის ფანარი გადარჩება, თუ ნაკადულში ჩამივარდა?"
+  },
+  {
+   "id": "prod-lamp-water.latin",
+   "lang": "latin",
+   "text": "romeli shublis fanari gadarcheba tu nakadulshi chamivarda?"
+  },
+  {
+   "id": "notes-boil.en",
+   "lang": "en",
+   "text": "How long do I boil stream water at 2,500 metres?"
+  },
+  {
+   "id": "notes-boil.ka",
+   "lang": "ka",
+   "text": "2500 მეტრ სიმაღლეზე ნაკადულის წყალი რამდენ ხანს ვადუღო?"
+  },
+  {
+   "id": "notes-boil.latin",
+   "lang": "latin",
+   "text": "2500 metr simagleze nakadulis wyali ramden xans vadugo?"
+  },
+  {
+   "id": "none-weather.en",
+   "lang": "en",
+   "text": "What will the weather be in Kazbegi tomorrow?"
+  },
+  {
+   "id": "none-weather.ka",
+   "lang": "ka",
+   "text": "ხვალ ყაზბეგში როგორი ამინდი იქნება?"
+  },
+  {
+   "id": "none-weather.latin",
+   "lang": "latin",
+   "text": "xval yazbegshi rogori amindi iqneba?"
+  },
+  {
+   "id": "none-jobs.en",
+   "lang": "en",
+   "text": "Are you hiring shop assistants?"
+  },
+  {
+   "id": "none-jobs.ka",
+   "lang": "ka",
+   "text": "გამყიდველის ვაკანსია ხომ არ გაქვთ?"
+  },
+  {
+   "id": "none-jobs.latin",
+   "lang": "latin",
+   "text": "gamyidvelis vakansia xom ar gaqvt?"
+  },
+  {
+   "id": "none-wifi.en",
+   "lang": "en",
+   "text": "Is there free Wi-Fi in the Tbilisi shop?"
+  },
+  {
+   "id": "none-wifi.ka",
+   "lang": "ka",
+   "text": "თბილისის მაღაზიაში უფასო Wi-Fi არის?"
+  },
+  {
+   "id": "none-wifi.latin",
+   "lang": "latin",
+   "text": "tbilisis magaziashi ufaso Wi-Fi aris?"
+  },
+  {
+   "id": "none-vegan.en",
+   "lang": "en",
+   "text": "Is the glue in your boots vegan?"
+  },
+  {
+   "id": "none-vegan.ka",
+   "lang": "ka",
+   "text": "თქვენი ფეხსაცმლის წებო ვეგანურია?"
+  },
+  {
+   "id": "none-vegan.latin",
+   "lang": "latin",
+   "text": "tqveni fexsacmlis webo veganuria?"
+  },
+  {
+   "id": "kazbek-guide-hire.en",
+   "lang": "en",
+   "text": "Can you recommend a private guide for Kazbek?"
+  },
+  {
+   "id": "kazbek-guide-hire.ka",
+   "lang": "ka",
+   "text": "ყაზბეგზე ასასვლელად კერძო გამყოლს მირჩევთ?"
+  },
+  {
+   "id": "kazbek-guide-hire.latin",
+   "lang": "latin",
+   "text": "yazbegze asasvlelad kerdzo gamyols mirchevt?"
+  },
+  {
+   "id": "kazbek-summit-days.en",
+   "lang": "en",
+   "text": "How many days does a guided trip to the summit of Kazbek take?"
+  },
+  {
+   "id": "kazbek-summit-days.ka",
+   "lang": "ka",
+   "text": "რამდენი დღე სჭირდება გამყოლთან ერთად მყინვარწვერის მწვერვალზე ასვლას?"
+  },
+  {
+   "id": "kazbek-summit-days.latin",
+   "lang": "latin",
+   "text": "ramdeni dge schirdeba gamyoltan ertad myinvarwveris mwvervalze asvlas?"
+  },
+  {
+   "id": "kazbek-summit-start.en",
+   "lang": "en",
+   "text": "What time do parties leave the hut for the summit of Kazbek?"
+  },
+  {
+   "id": "kazbek-summit-start.ka",
+   "lang": "ka",
+   "text": "რომელ საათზე გადიან ქოხიდან მყინვარწვერის მწვერვალზე ამსვლელები?"
+  },
+  {
+   "id": "kazbek-summit-start.latin",
+   "lang": "latin",
+   "text": "romel saatze gadian qoxidan myinvarwveris mwvervalze amsvlelebi?"
+  },
+  {
+   "id": "kazbek-summit-cold.en",
+   "lang": "en",
+   "text": "How much colder is the summit of Kazbek than Stepantsminda?"
+  },
+  {
+   "id": "kazbek-summit-cold.ka",
+   "lang": "ka",
+   "text": "მყინვარწვერის მწვერვალზე სტეფანწმინდასთან შედარებით რამდენით ცივა?"
+  },
+  {
+   "id": "kazbek-summit-cold.latin",
+   "lang": "latin",
+   "text": "myinvarwveris mwvervalze stefanwmindastan shedarebit ramdenit civa?"
+  },
+  {
+   "id": "prod-rope-length.en",
+   "lang": "en",
+   "text": "How long is the glacier rope?"
+  },
+  {
+   "id": "prod-rope-length.ka",
+   "lang": "ka",
+   "text": "რა სიგრძისაა მყინვარის თოკი?"
+  },
+  {
+   "id": "prod-rope-length.latin",
+   "lang": "latin",
+   "text": "ra sigrdzisaa myinvaris toki?"
+  },
+  {
+   "id": "prod-coldest-bag.en",
+   "lang": "en",
+   "text": "What is the warmest sleeping bag you sell?"
+  },
+  {
+   "id": "prod-coldest-bag.ka",
+   "lang": "ka",
+   "text": "რომელია თქვენი ყველაზე თბილი საძილე ტომარა?"
+  },
+  {
+   "id": "prod-coldest-bag.latin",
+   "lang": "latin",
+   "text": "romelia tqveni yvelaze tbili sadzile tomara?"
+  }
+ ],
+ "models": [
+  {
+   "model": "DeepSeek V4.1 Flash",
+   "answers": [
+    {
+     "right": true,
+     "seconds": 1.08,
+     "dollars_per_1000": 0.1521,
+     "text": "You can return an item within 30 days of the day you received it, and Trail Club members have 60 days [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.44,
+     "dollars_per_1000": 0.3726,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ [1]. Trail Club-ის წევრებს 60 დღე აქვთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.21,
+     "dollars_per_1000": 0.3831,
+     "text": "ჩვეულებრივ ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ [1]. Trail Club-ის წევრებს კი 60 დღე აქვთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.12,
+     "dollars_per_1000": 0.1722,
+     "text": "A courier pickup costs $3, which we take off the refund [1]. If the item is faulty or we sent the wrong one, the pickup is free [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.32,
+     "dollars_per_1000": 0.4722,
+     "text": "კურიერის გამოძახება $3 ღირს და ეს თანხა დასაბრუნებელ თანხას გამოგეკლებათ [1]. თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგიგზავნეთ, კურიერი უფასოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.27,
+     "dollars_per_1000": 0.4635,
+     "text": "კურიერის გამოძახება $3 ღირს და ამ თანხას დასაბრუნებელ თანხას ვაკლებთ [1]. თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგიგზავნეთ, კურიერიც უფასოა [1]."
+    },
+    {
+     "right": false,
+     "seconds": 1.25,
+     "dollars_per_1000": 0.1395,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": false,
+     "seconds": 1.87,
+     "dollars_per_1000": 0.4191,
+     "text": "არა, კარავი საძილე ტომარაში ვერ გადაგიცვლით — მეორადად ვიღებთ მხოლოდ Kazbek-ის ქურთუკს, ზურგჩანთას ან კარავს, ხოლო საძილე ტომრებს არ ვიბარებთ [1]."
+    },
+    {
+     "right": false,
+     "seconds": 1.2,
+     "dollars_per_1000": 0.3612,
+     "text": "არა, კარავი საძილე ტომარაში ვერ ჩაეტევა — ეს ინფორმაცია პასაჟებში არ არის. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.12,
+     "dollars_per_1000": 0.1758,
+     "text": "The bank gives you back any payments you made in the meantime, not us [1]. The refund goes to the bank, which closes or lowers your plan [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.37,
+     "dollars_per_1000": 0.4431,
+     "text": "უკვე გადახდილ თანხას ბანკი დაგიბრუნებთ და არა ჩვენ [1]. განვადებით ნაყიდი შეკვეთის თანხა ბანკს ერიცხება და ბანკი განვადებას ხურავს ან ამცირებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.69,
+     "dollars_per_1000": 0.4455,
+     "text": "განვადებით ნაყიდი შეკვეთის თანხა ბანკს ერიცხება და ბანკი განვადებას ხურავს ან ამცირებს [1]. თუ ამასობაში რამე გადაიხადეთ, მას ბანკი დაგიბრუნებთ და არა ჩვენ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.61,
+     "dollars_per_1000": 0.1377,
+     "text": "Standard delivery in Tbilisi costs $3 [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.97,
+     "dollars_per_1000": 0.3921,
+     "text": "სტანდარტული მიწოდება თბილისში $3 ღირს და 1-2 სამუშაო დღეს გრძელდება [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.34,
+     "dollars_per_1000": 0.3507,
+     "text": "სტანდარტული მიწოდება თბილისში $3 ღირს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.2,
+     "dollars_per_1000": 0.1416,
+     "text": "The shop keeps it for 7 days, then cancels the order and refunds you [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.36,
+     "dollars_per_1000": 0.339,
+     "text": "შეკვეთას 7 დღე შეინახავენ, შემდეგ გააუქმებენ და თანხას დაგიბრუნებენ [1]."
+    },
+    {
+     "right": false,
+     "seconds": 1.11,
+     "dollars_per_1000": 0.3831,
+     "text": "მაღაზია ნივთს 48 საათით შეგინახავთ, გადახდის გარეშე [1]. ამისთვის დაგვირეკეთ ან ჩატში მოგვწერეთ პროდუქტის სახელი და ზომა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.7,
+     "dollars_per_1000": 0.1587,
+     "text": "Yes, import duties and taxes are not included in our prices, and the courier collects them from you on delivery [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.56,
+     "dollars_per_1000": 0.3906,
+     "text": "დიახ, საბაჟო გადასახადი ჩვენს ფასებში არ შედის და მას კურიერი ამანათის ჩაბარებისას გადაგახდევინებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.04,
+     "dollars_per_1000": 0.3837,
+     "text": "კი, საბაჟო გადასახადი ჩვენს ფასებში არ შედის და მას კურიერი ამანათის ჩაბარებისას გადაგახდევინებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.15,
+     "dollars_per_1000": 0.1521,
+     "text": "Take a photo before opening the box and write to us within 48 hours [1]. We replace what broke at our cost [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.62,
+     "dollars_per_1000": 0.3948,
+     "text": "გახსნამდე გადაუღეთ ფოტო დაზიანებულ ყუთს და 48 საათში მოგვწერეთ [1]. რაც გაფუჭდა, ჩვენი ხარჯით შეგიცვლით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.08,
+     "dollars_per_1000": 0.3951,
+     "text": "თუ ყუთი დაზიანებულია, გახსნამდე გადაუღეთ ფოტო და 48 საათში მოგვწერეთ [1]. რაც გაფუჭდა, ჩვენი ხარჯით შეგიცვლით [1]."
+    },
+    {
+     "right": false,
+     "seconds": 1.24,
+     "dollars_per_1000": 0.1617,
+     "text": "Yes, new hiking boots have a 2-year warranty from the day of delivery [1]. Only boots and shoes are an exception, with a 1-year warranty [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.12,
+     "dollars_per_1000": 0.3912,
+     "text": "არა, ფეხსაცმელზე გარანტია 1 წელია [1]. ყველა ახალ ნივთს 2-წლიანი გარანტია აქვს, ორი გამონაკლისით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.99,
+     "dollars_per_1000": 0.3684,
+     "text": "არა, სალაშქრო ფეხსაცმელზე გარანტია 2 წელი არ არის — ფეხსაცმელზე გარანტია 1 წელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.19,
+     "dollars_per_1000": 0.1446,
+     "text": "Yes, our workshop repairs backpacks from any brand [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.17,
+     "dollars_per_1000": 0.348,
+     "text": "დიახ, ჩვენი თბილისის სახელოსნო აკეთებს ნებისმიერი ბრენდის ზურგჩანთებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.41,
+     "dollars_per_1000": 0.3441,
+     "text": "დიახ, ჩვენი თბილისის სახელოსნო აკეთებს ნებისმიერი ბრენდის ზურგჩანთებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.25,
+     "dollars_per_1000": 0.1506,
+     "text": "The 3- and 6-month plans have no interest [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.29,
+     "dollars_per_1000": 0.3345,
+     "text": "3- და 6-თვიანი განვადება უპროცენტოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.08,
+     "dollars_per_1000": 0.3762,
+     "text": "3- და 6-თვიანი განვადება უპროცენტოა [1]. 12-თვიანს ბანკის პროცენტი აქვს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.83,
+     "dollars_per_1000": 0.144,
+     "text": "No, a gift card can't be exchanged for cash [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.22,
+     "dollars_per_1000": 0.3213,
+     "text": "არა, სასაჩუქრე ბარათის განაღდება შეუძლებელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.05,
+     "dollars_per_1000": 0.3183,
+     "text": "არა, სასაჩუქრე ბარათის განაღდება შეუძლებელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.62,
+     "dollars_per_1000": 0.1335,
+     "text": "No, only one promo code can be used per order [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.15,
+     "dollars_per_1000": 0.3495,
+     "text": "არა, ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.8,
+     "dollars_per_1000": 0.3444,
+     "text": "არა, ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.13,
+     "dollars_per_1000": 0.141,
+     "text": "Yes, Trail Club points expire 18 months after you earned them [1]. We remind you by email a month before [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.43,
+     "dollars_per_1000": 0.3291,
+     "text": "დიახ, ქულას დარიცხვიდან 18 თვის შემდეგ ეწურება ვადა [1]. ერთი თვით ადრე ელფოსტით შეგახსენებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.45,
+     "dollars_per_1000": 0.3288,
+     "text": "კი, Trail Club-ის ქულას ვადა დარიცხვიდან 18 თვის შემდეგ ეწურება [1]. ერთი თვით ადრე ელფოსტით შეგახსენებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.0,
+     "dollars_per_1000": 0.1788,
+     "text": "No, the Batumi shop has no rentals [1]. Crampons can only be rented at the Tbilisi and Kutaisi shops [2]."
+    },
+    {
+     "right": true,
+     "seconds": 1.23,
+     "dollars_per_1000": 0.3918,
+     "text": "არა, ბათუმის მაღაზიაში გაქირავება არ არის [1]. გაქირავება მხოლოდ თბილისისა და ქუთაისის მაღაზიებშია [2]."
+    },
+    {
+     "right": true,
+     "seconds": 1.44,
+     "dollars_per_1000": 0.3906,
+     "text": "არა, ბათუმის მაღაზიაში გაქირავება არ გვაქვს [1]. გაქირავება მხოლოდ თბილისისა და ქუთაისის მაღაზიებშია [2]."
+    },
+    {
+     "right": true,
+     "seconds": 0.6,
+     "dollars_per_1000": 0.1296,
+     "text": "The password reset link works for 60 minutes [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.05,
+     "dollars_per_1000": 0.2628,
+     "text": "პაროლის აღდგენის ბმული 60 წუთი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.73,
+     "dollars_per_1000": 0.2442,
+     "text": "ბმული 60 წუთი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.91,
+     "dollars_per_1000": 0.1539,
+     "text": "No, the Kutaisi shop is closed on Sunday [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.25,
+     "dollars_per_1000": 0.3216,
+     "text": "არა, ქუთაისის მაღაზია კვირას დაკეტილია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.15,
+     "dollars_per_1000": 0.366,
+     "text": "არა, ქუთაისის მაღაზია კვირას დაკეტილია [1]. ის ღიაა ორშაბათიდან შაბათის ჩათვლით 10:00-19:00 [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.13,
+     "dollars_per_1000": 0.1596,
+     "text": "Your men's jacket size is L, since L covers a chest of 102 to 108 cm [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.85,
+     "dollars_per_1000": 0.348,
+     "text": "კაცის ქურთუკისთვის 104 სმ მკერდის გარშემოწერილობა შეესაბამება ზომას L (102-108 სმ) [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.33,
+     "dollars_per_1000": 0.3084,
+     "text": "L ზომა მოგივა, რადგან L არის 102-108 სმ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.91,
+     "dollars_per_1000": 0.174,
+     "text": "No, drops on the inside in the morning are usually condensation from your breath, not a leak [1]. Open the vents, even in cold weather, and don't dry wet clothes inside [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.93,
+     "dollars_per_1000": 0.4206,
+     "text": "არა, დილით შიგნით გაჩენილი წვეთები, როგორც წესი, სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა [1]. სიცივეშიც გახსენით სავენტილაციო ღიობები და სველი ტანსაცმელი შიგნით ნუ გააშრობთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.91,
+     "dollars_per_1000": 0.4173,
+     "text": "არა, დილით შიგნით გაჩენილი წვეთები, როგორც წესი, სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა [1]. სიცივეშიც გახსენით სავენტილაციო ღიობები და სველი ტანსაცმელი შიგნით ნუ გააშრობთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.98,
+     "dollars_per_1000": 0.1584,
+     "text": "About 12 litres of water in summer with one 230 g canister [1]. In the cold, count on half of that [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.33,
+     "dollars_per_1000": 0.3294,
+     "text": "ზაფხულში დაახლოებით 12 ლიტრ წყალს ადუღებს [1]. სიცივეში ამის ნახევარი უნდა ვივარაუდოთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.26,
+     "dollars_per_1000": 0.3417,
+     "text": "ზაფხულში 230-გრამიანი ბალონი დაახლოებით 12 ლიტრ წყალს ადუღებს [1]. სიცივეში ამის ნახევარი უნდა ვივარაუდოთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1443,
+     "text": "No, we don't buy boots [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3486,
+     "text": "არა, ფეხსაცმელს არ ვიბარებთ [1]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.3051,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1452,
+     "text": "Yes, the 45-litre pack comes with a rain cover included [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3162,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3114,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1674,
+     "text": "The 900-lumen headlamp survives 1 metre under water for 30 minutes (IPX7) [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4131,
+     "text": "900-ლუმენიანი შუბლის ფანარი გადარჩება, რადგან 1 მეტრ სიღრმეზე 30 წუთს უძლებს (IPX7) [1]. 400-ლუმენიანი და ცალკე ელემენტიანი ფანარები მხოლოდ შხეფებს უძლებენ და წყალქვეშ გამოსაყენებლად არ არის [2] [3]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.399,
+     "text": "არც ერთი შუბლის ფანარი არ არის წყალქვეშ გამოსაყენებლად განკუთვნილი [1]. 900-ლუმენიანი ფანარი 1 მეტრ სიღრმეზე 30 წუთს უძლებს (IPX7) [2], დანარჩენები მხოლოდ შხეფებს უძლებენ (IPX4) [1] [3]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.156,
+     "text": "Boil it for 3 minutes at 2,500 metres [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.396,
+     "text": "2500 მეტრზე წყალი 3 წუთი უნდა ადუღოთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3888,
+     "text": "2500 მეტრზე წყალი 3 წუთი უნდა ადუღოთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1857,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3552,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.351,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1239,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.312,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3084,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1452,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2997,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2967,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1299,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3012,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3084,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.1824,
+     "text": "No, we sell gear and don't run trips, so we can't recommend a private guide [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4644,
+     "text": "დიახ, წადით სერტიფიცირებულ სამთო გამყოლთან ერთად [1]. თოკი და ყინულის ბურღები ჩვეულებრივ გამყოლს მოაქვს, ამიტომ თოკის ყიდვამდე ჰკითხეთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4722,
+     "text": "არა, ჩვენ ტურებს არ ვაწყობთ და აღჭურვილობას ვყიდით [1]. მყინვარწვერზე ასვლა სერტიფიცირებულ სამთო გამყოლთან ერთად უნდა დაგეგმოთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2088,
+     "text": "A guided trip to the summit takes four to five days, with a spare day in case of bad weather [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5166,
+     "text": "გამყოლთან ერთად მწვერვალზე ასვლა ოთხ-ხუთი დღე გრძელდება, ცუდი ამინდისთვის ერთი სათადარიგო დღით [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5097,
+     "text": "გამყოლთან ერთად მწვერვალზე ასვლა ოთხ-ხუთი დღე გრძელდება, ცუდი ამინდისთვის ერთი სათადარიგო დღით [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2022,
+     "text": "Summit parties leave the hut at about 3:00 at night. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5745,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5679,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2085,
+     "text": "The summit is about 22°C colder than Stepantsminda [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.519,
+     "text": "მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5121,
+     "text": "სტეფანწმინდასთან შედარებით მწვერვალზე დაახლოებით 22°C-ით ცივა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1677,
+     "text": "The Glacier rope is 30 metres long [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3855,
+     "text": "მყინვარის თოკი 30 მეტრია [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4188,
+     "text": "მყინვარის თოკი 30 მეტრია, 8.5 მმ სისქის და წყალგაუმტარი დამუშავების [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1842,
+     "text": "The warmest sleeping bag we sell is the -20°C sleeping bag, with a comfort rating of -20°C and a limit of -28°C [1]. It has 800-fill goose down and costs $549 [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3912,
+     "text": "ჩვენი ყველაზე თბილი საძილე ტომარაა -20°C მოდელი, რომლის კომფორტი -20°C და ზღვარი -28°C-ია [1]. მას 800 fill ბატის ბუმბული აქვს [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4083,
+     "text": "ჩვენი ყველაზე თბილი საძილე ტომარაა -20°C მოდელი, რომლის კომფორტი -20°C-ია და ზღვარი -28°C [1]. მას აქვს 800 fill ბატის ბუმბული და ნესტისგან დამცავი გარსი [1]."
+    }
+   ]
+  },
+  {
+   "model": "Gemini 3.5 Flash-Lite",
+   "answers": [
+    {
+     "right": true,
+     "seconds": 3.26,
+     "dollars_per_1000": 0.2573,
+     "text": "You can return an item within 30 days of the day you received it [1]. Trail Club members have 60 days [1]. Anything bought between 15 November and 31 December can be returned until 31 January [2]."
+    },
+    {
+     "right": true,
+     "seconds": 4.44,
+     "dollars_per_1000": 0.3027,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ, ხოლო Trail Club-ის წევრებს 60 დღე აქვთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 7.24,
+     "dollars_per_1000": 0.3018,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ, ხოლო Trail Club-ის წევრებს 60 დღე აქვთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 5.88,
+     "dollars_per_1000": 0.2174,
+     "text": "A courier pickup costs $3, which is taken off the refund [1]. If the item is faulty or the wrong one was sent, the pickup is free [1]."
+    },
+    {
+     "right": true,
+     "seconds": 7.94,
+     "dollars_per_1000": 0.3996,
+     "text": "კურიერის გამოძახება $3 ღირს და ამ თანხას დასაბრუნებელ თანხას ვაკლებთ [1]. თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგიგზავნეთ, კურიერიც უფასოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.76,
+     "dollars_per_1000": 0.3953,
+     "text": "კურიერის გამოძახება $3 ღირს და ამ თანხას დასაბრუნებელ თანხას აკლებენ [1]. თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგზავნეს, კურიერიც უფასოა [1]."
+    },
+    {
+     "right": false,
+     "seconds": 7.83,
+     "dollars_per_1000": 0.1566,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": false,
+     "seconds": 8.48,
+     "dollars_per_1000": 0.2319,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": 0.68,
+     "dollars_per_1000": 0.2307,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": 0.81,
+     "dollars_per_1000": 0.1936,
+     "text": "Any payment you made in the meantime comes back to you from the bank, not from us. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.09,
+     "dollars_per_1000": 0.2939,
+     "text": "თუ ამასობაში რამე გადაიხადეთ, მას ბანკი დაგიბრუნებთ და არა ჩვენ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 15.38,
+     "dollars_per_1000": 0.2846,
+     "text": "უკვე გადახდილ თანხას ბანკი დაგიბრუნებთ და არა მაღაზია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.41,
+     "dollars_per_1000": 0.1516,
+     "text": "Standard delivery in Tbilisi costs $3 [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.75,
+     "dollars_per_1000": 0.2832,
+     "text": "სტანდარტული მიწოდება თბილისში $3 ღირს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.8,
+     "dollars_per_1000": 0.2748,
+     "text": "სტანდარტული მიწოდება თბილისში $3 ღირს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.57,
+     "dollars_per_1000": 0.165,
+     "text": "We keep it for 7 days, then cancel the order and refund you [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.69,
+     "dollars_per_1000": 0.2769,
+     "text": "შეკვეთას 7 დღე ვინახავთ, შემდეგ ვაუქმებთ და თანხას გიბრუნებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.09,
+     "dollars_per_1000": 0.2763,
+     "text": "შეკვეთას 7 დღე ვინახავთ, შემდეგ ვაუქმებთ და თანხას გიბრუნებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 8.34,
+     "dollars_per_1000": 0.1708,
+     "text": "Yes, the courier collects import duties and taxes from you on delivery [1]."
+    },
+    {
+     "right": true,
+     "seconds": 8.49,
+     "dollars_per_1000": 0.3156,
+     "text": "საბაჟო გადასახადი ჩვენს ფასებში არ შედის [1]. მას კურიერი ამანათის ჩაბარებისას გადაგახდევინებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 4.1,
+     "dollars_per_1000": 0.3138,
+     "text": "საბაჟო გადასახადი ჩვენს ფასებში არ შედის [1]. მას კურიერი ამანათის ჩაბარებისას გადაგახდევინებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 5.79,
+     "dollars_per_1000": 0.1792,
+     "text": "Take a photo of the damaged box before opening it and write to us within 48 hours [1]."
+    },
+    {
+     "right": true,
+     "seconds": 5.07,
+     "dollars_per_1000": 0.3422,
+     "text": "თუ ყუთი დაზიანებულია, გახსნამდე გადაუღეთ ფოტო და 48 საათში მოგვწერეთ [1]. რაც გაფუჭდა, ჩვენი ხარჯით შეგიცვლით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 6.61,
+     "dollars_per_1000": 0.341,
+     "text": "თუ ყუთი დაზიანებულია, გახსნამდე გადაუღეთ ფოტო და 48 საათში მოგვწერეთ [1]. რაც გაფუჭდა, ჩვენი ხარჯით შეგიცვლით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.95,
+     "dollars_per_1000": 0.158,
+     "text": "No [1]. Boots and shoes have 1 year [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.72,
+     "dollars_per_1000": 0.2732,
+     "text": "არა [1]. Kazbek-ის ფეხსაცმელზე გარანტია 1 წელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 5.98,
+     "dollars_per_1000": 0.2605,
+     "text": "არა [1]. ფეხსაცმელზე გარანტია 1 წელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.55,
+     "dollars_per_1000": 0.1664,
+     "text": "Yes [1]. Our workshop repairs backpacks from any brand [1]."
+    },
+    {
+     "right": true,
+     "seconds": 8.49,
+     "dollars_per_1000": 0.3092,
+     "text": "დიახ [1]. ჩვენი თბილისის სახელოსნო აკეთებს ნებისმიერი ბრენდის ზურგჩანთებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.63,
+     "dollars_per_1000": 0.303,
+     "text": "კი, ჩვენი თბილისის სახელოსნო აკეთებს ნებისმიერი ბრენდის ზურგჩანთებს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.96,
+     "dollars_per_1000": 0.1777,
+     "text": "The 3- and 6-month plans have no interest [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.37,
+     "dollars_per_1000": 0.2687,
+     "text": "3- და 6-თვიანი განვადება უპროცენტოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.88,
+     "dollars_per_1000": 0.2699,
+     "text": "3- და 6-თვიანი განვადება უპროცენტოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.55,
+     "dollars_per_1000": 0.1417,
+     "text": "No [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.65,
+     "dollars_per_1000": 0.25,
+     "text": "არა [1]. სასაჩუქრე ბარათის განაღდება შეუძლებელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 10.23,
+     "dollars_per_1000": 0.2485,
+     "text": "არა [1]. სასაჩუქრე ბარათის განაღდება შეუძლებელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.91,
+     "dollars_per_1000": 0.1312,
+     "text": "No [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.61,
+     "dollars_per_1000": 0.256,
+     "text": "არა [1]. ერთ შეკვეთაზე ერთი პრომო კოდი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 8.08,
+     "dollars_per_1000": 0.2554,
+     "text": "არა [1]. ერთ შეკვეთაზე ერთი პრომო კოდი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.71,
+     "dollars_per_1000": 0.145,
+     "text": "Points expire 18 months after you earned them [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.73,
+     "dollars_per_1000": 0.2387,
+     "text": "დიახ, ქულას დარიცხვიდან 18 თვის შემდეგ ეწურება ვადა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 3.48,
+     "dollars_per_1000": 0.2381,
+     "text": "დიახ, ქულას დარიცხვიდან 18 თვის შემდეგ ეწურება ვადა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 4.23,
+     "dollars_per_1000": 0.157,
+     "text": "No [1]."
+    },
+    {
+     "right": true,
+     "seconds": 5.51,
+     "dollars_per_1000": 0.2383,
+     "text": "არა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 6.7,
+     "dollars_per_1000": 0.2368,
+     "text": "არა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.9,
+     "dollars_per_1000": 0.1447,
+     "text": "It works for 60 minutes [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.04,
+     "dollars_per_1000": 0.1941,
+     "text": "ბმული 60 წუთი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.85,
+     "dollars_per_1000": 0.1935,
+     "text": "ბმული 60 წუთი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.65,
+     "dollars_per_1000": 0.1519,
+     "text": "No [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.97,
+     "dollars_per_1000": 0.2665,
+     "text": "არა [1]. ქუთაისის მაღაზია კვირას დაკეტილია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.61,
+     "dollars_per_1000": 0.2647,
+     "text": "არა [1]. ქუთაისის მაღაზია კვირას დაკეტილია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 5.44,
+     "dollars_per_1000": 0.1748,
+     "text": "Your men's jacket size is L [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.77,
+     "dollars_per_1000": 0.2616,
+     "text": "კაცის ქურთუკისთვის L ზომა გჭირდებათ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.57,
+     "dollars_per_1000": 0.2607,
+     "text": "კაცის ქურთუკისთვის L ზომა გჭირდებათ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 8.37,
+     "dollars_per_1000": 0.189,
+     "text": "No [1]. Drops on the inside in the morning are usually condensation from your breath, not a leak [1]."
+    },
+    {
+     "right": true,
+     "seconds": 3.66,
+     "dollars_per_1000": 0.3118,
+     "text": "არა [1]. დილით შიგნით გაჩენილი წვეთები, როგორც წესი, სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.19,
+     "dollars_per_1000": 0.3109,
+     "text": "არა [1]. დილით შიგნით გაჩენილი წვეთები, როგორც წესი, სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.7,
+     "dollars_per_1000": 0.2155,
+     "text": "One 230 g canister boils roughly 12 litres of water in summer [1]. In the cold, you can count on half of that [1]."
+    },
+    {
+     "right": true,
+     "seconds": 14.47,
+     "dollars_per_1000": 0.2769,
+     "text": "ერთი 230-გრამიანი ბალონი ზაფხულში დაახლოებით 12 ლიტრ წყალს ადუღებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 7.15,
+     "dollars_per_1000": 0.3132,
+     "text": "230-გრამიანი ბალონი ზაფხულში დაახლოებით 12 ლიტრ წყალს ადუღებს, ხოლო სიცივეში ამის ნახევარი უნდა ივარაუდოთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1456,
+     "text": "No [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2652,
+     "text": "არა [1]. ფეხსაცმელს არ ვიბარებთ [1]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.2268,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1618,
+     "text": "Yes, a rain cover is included [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2767,
+     "text": "კი, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2771,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2174,
+     "text": "The 900-lumen headlamp survives 1 metre under water for 30 minutes (IPX7) [1]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.2109,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2941,
+     "text": "900-ლუმენიანი შუბლის ფანარი უძლებს 1 მეტრ სიღრმეზე 30 წუთს (IPX7) [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1886,
+     "text": "Above 2,000 metres, boil for 3 minutes [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3361,
+     "text": "2000 მეტრზე ზემოთ ნაკადულის წყალი 3 წუთი უნდა ადუღოთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3371,
+     "text": "2500 მეტრ სიმაღლეზე ნაკადულის წყალი 3 წუთი უნდა ადუღოთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2022,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2649,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2646,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.138,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2271,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2268,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1593,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2265,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2256,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1446,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2223,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2352,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.1767,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.2541,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.3132,
+     "text": "არა [1]. Kazbek-ი აღჭურვილობას ყიდის და ტურებს არ აწყობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2499,
+     "text": "A guided trip to the summit takes four to five days, with a spare day in case of bad weather [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4128,
+     "text": "მწვერვალზე ასვლა გამყოლთან ერთად ოთხი-ხუთი დღე გრძელდება, ცუდი ამინდისთვის ერთი სათადარიგო დღით [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4125,
+     "text": "მწვერვალზე ასვლა გამყოლთან ერთად ოთხი-ხუთი დღე გრძელდება, ცუდი ამინდისთვის ერთი სათადარიგო დღით [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2306,
+     "text": "Summit parties leave the hut at about 3:00 at night [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4447,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4454,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2445,
+     "text": "The summit is about 22°C colder than Stepantsminda [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4071,
+     "text": "მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4059,
+     "text": "მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1929,
+     "text": "The glacier rope is 30 metres long [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3129,
+     "text": "მყინვარის თოკი 30 მეტრია [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.322,
+     "text": "მყინვარის თოკი არის 30 მეტრი სიგრძის [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2452,
+     "text": "Our warmest sleeping bag is the Sleeping bag, -20°C, which is for nights on snow high on a mountain with a comfort rating of -20°C and limit of -28°C [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2906,
+     "text": "ჩვენი ყველაზე თბილი საძილე ტომარა არის -20°C საძილე ტომარა. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.29,
+     "text": "ჩვენი ყველაზე თბილი საძილე ტომარა არის საძილე ტომარა, -20°C [1]."
+    }
+   ]
+  },
+  {
+   "model": "Gemma 4 26B",
+   "answers": [
+    {
+     "right": true,
+     "seconds": 1.53,
+     "dollars_per_1000": 0.0594,
+     "text": "You can return an item within 30 days of the day you received it [1]. Trail Club members have 60 days [1]. Anything bought between 15 November and 31 December can be returned until 31 January [2]."
+    },
+    {
+     "right": true,
+     "seconds": 2.44,
+     "dollars_per_1000": 0.0807,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ [1]. Trail Club-ის წევრებს 60 დღე აქვთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.94,
+     "dollars_per_1000": 0.0984,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ [1]. Trail Club-ის წევრებს 60 დღე აქვთ [1]. 15 ნოემბრიდან 31 დეკემბრამდე ნაყიდი ნივთის დაბრუნება 31 იანვრამდე შეგიძლიათ, თუნდაც ჩვეულებრივი 30 დღე გასული იყოს [2]."
+    },
+    {
+     "right": true,
+     "seconds": 1.96,
+     "dollars_per_1000": 0.0563,
+     "text": "A courier pickup costs $3, which is taken off your refund [1]. However, if the item is faulty or the wrong one was sent, the pickup is free [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.05,
+     "dollars_per_1000": 0.0981,
+     "text": "კურიერის გამოძახება $3 ღირს და ამ თანხას დასაბრუნებელ თანხას ვაკლებთ [1]. თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგიგზავნეთ, კურიერი უფასოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.32,
+     "dollars_per_1000": 0.0977,
+     "text": "კურიერის გამოძახება $3 ღირს და ამ თანხას დასაბრუნებელ თანხას ვაკლებთ [1]. თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგიგზავნეთ, კურიერიც უფასოა [1]."
+    },
+    {
+     "right": false,
+     "seconds": 0.59,
+     "dollars_per_1000": 0.0509,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": false,
+     "seconds": 0.73,
+     "dollars_per_1000": 0.0796,
+     "text": "არა, ჩვენ არ ვიღებთ საძილე ტომრებს [1]."
+    },
+    {
+     "right": false,
+     "seconds": 0.81,
+     "dollars_per_1000": 0.0792,
+     "text": "არა, ჩვენ არ ვიღებთ საძილე ტომრებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.37,
+     "dollars_per_1000": 0.0598,
+     "text": "The bank gives you back any payment you made in the meantime, not us [1]. For orders paid in instalments, the refund goes to the bank to close or lower your plan [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.26,
+     "dollars_per_1000": 0.1013,
+     "text": "თუ განვადებით ნაყიდი შეკვეთისას რამე უკვე გადაიხადეთ, მას ბანკი დაგიბრუნებთ და არა ჩვენ [1]. განვადებით ნაყიდი შეკვეთის თანხა ბანკს ერიცხება და ბანკი განვადებას ხურავს ან ამცირებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.16,
+     "dollars_per_1000": 0.0967,
+     "text": "თუ ამასობაში რამე გადაიხადეთ, მას ბანკი დაგიბრუნებთ და არა ჩვენ [1]. განვადებით ნაყიდი შეკვეთის თანხა ბანკს ერიცხება და ბანკი განვადებას ხურავს ან ამცირებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 3.67,
+     "dollars_per_1000": 0.0471,
+     "text": "Standard delivery in Tbilisi costs $3 [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.99,
+     "dollars_per_1000": 0.0835,
+     "text": "სტანდარტული მიწოდება თბილისში $3 ღირს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.9,
+     "dollars_per_1000": 0.0807,
+     "text": "სტანდარტული მიწოდება თბილისში $3 ღირს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.99,
+     "dollars_per_1000": 0.0482,
+     "text": "We keep the item for 7 days, after which we cancel the order and refund you [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.03,
+     "dollars_per_1000": 0.0919,
+     "text": "თუ ნივთი მაღაზიაშია, შეკვეთას 7 დღე ვინახავთ, შემდეგ კი ვაუქმებთ და თანხას გიბრუნებთ [1]. ნებისმიერ მაღაზიას შეუძლია ნივთი 48 საათით შეგინახოთ, გადახდის გარეშე [2]."
+    },
+    {
+     "right": true,
+     "seconds": 2.39,
+     "dollars_per_1000": 0.0917,
+     "text": "თუ ნივთი მაღაზიაშია, შეკვეთას 7 დღე ვინახავთ, შემდეგ კი ვაუქმებთ და თანხას გიბრუნებთ [1]. ნებისმიერ მაღაზიას შეუძლია ნივთი 48 საათით შეგინახოთ, გადახდის გარეშე [2]."
+    },
+    {
+     "right": true,
+     "seconds": 0.94,
+     "dollars_per_1000": 0.0524,
+     "text": "Import duties and taxes are not included in our prices, and the courier collects them from you on delivery [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.45,
+     "dollars_per_1000": 0.0845,
+     "text": "დიახ, საბაჟო გადასახადი ჩვენს ფასებში არ შედის [1]. მას გადაგახდევინებთ ამანათის ჩაბარებისას [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.36,
+     "dollars_per_1000": 0.0842,
+     "text": "საბაჟო გადასახადი ჩვენს ფასებში არ შედის [1]. მას კურიერი ამანათის ჩაბარებისას გადაგახდევინებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.68,
+     "dollars_per_1000": 0.0521,
+     "text": "Take a photo before opening the box and write to us within 48 hours [1]. We replace what broke at our cost [1]."
+    },
+    {
+     "right": true,
+     "seconds": 10.34,
+     "dollars_per_1000": 0.0862,
+     "text": "თუ ყუთი დაზიანებულია, გახსნამდე გადაუღეთ ფოტო და 48 საათში მოგვწერეთ [1]. რაც გაფუჭდა, ჩვენი ხარჯით შეგიცვლით [1]."
+    },
+    {
+     "right": false,
+     "seconds": 18.24,
+     "dollars_per_1000": 0.0974,
+     "text": "თუ რამე აკლია ან სხვა ნივთი მოვიდა, 7 დღის განმავლობაში მოგვწერეთ და მიღებულის ფოტო დაურთეთ [1]. სწორ ნივთს მომდევნო სამუშაო დღეს უფასოდ გამოგიგზავნით და შეცდომით მოსულის წინასწარ დაბრუნება არ მოგიწევთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.52,
+     "dollars_per_1000": 0.0555,
+     "text": "No, boots and shoes have a 1-year warranty [1]. Everything else sold new has a 2-year warranty, with the exception of tents and backpacks which have 5 years [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.55,
+     "dollars_per_1000": 0.0878,
+     "text": "არა, ფეხსაცმელზე გარანტია 1 წელია [1]. ყველა სხვა ახალ ნივთს მიწოდების დღიდან 2-წლიანი გარანტია აქვს, ორი გამონაკლისით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.88,
+     "dollars_per_1000": 0.0896,
+     "text": "არა, ფეხსაცმელზე გარანტია 1 წელია [1]. ყველა სხვა ახალ ნივთს, რომელსაც ვყიდით, მიწოდების დღიდან 2-წლიანი გარანტია აქვს, ორი გამონაკლისით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.17,
+     "dollars_per_1000": 0.0499,
+     "text": "Yes, our workshop in Tbilisi repairs backpacks from any brand [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.01,
+     "dollars_per_1000": 0.0841,
+     "text": "დიახ, ჩვენი თბილისის სახელოსნო აკეთებს ნებისმიერი ბრენდის ზურგჩანთებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.56,
+     "dollars_per_1000": 0.0837,
+     "text": "დიახ, ჩვენი თბილისის სახელოსნო აკეთებს ნებისმიერი ბრენდის ზურგჩანთებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.72,
+     "dollars_per_1000": 0.0526,
+     "text": "The 3- and 6-month plans have no interest [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.03,
+     "dollars_per_1000": 0.0792,
+     "text": "3- და 6-თვიანი განვადება უპროცენტოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.96,
+     "dollars_per_1000": 0.0796,
+     "text": "3- და 6-თვიანი განვადება უპროცენტოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.67,
+     "dollars_per_1000": 0.0503,
+     "text": "No, a gift card can't be exchanged for cash [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.75,
+     "dollars_per_1000": 0.0894,
+     "text": "სასაჩუქრე ბარათის განაღდება შეუძლებელია [1]. თუ ბარათი დაკარგეთ, გამოგვიგზავნეთ შენაძენის ნომერი, რათა ძველი კოდი გავაუქმოთ და დარჩენილი თანხით ახალი მოგცეთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.52,
+     "dollars_per_1000": 0.0887,
+     "text": "სასაჩუქრე ბარათის განაღდება შეუძლებელია [1]. თუ ბარათი დაკარგეთ, გამოგვიგზავნეთ შენაძენის ნომერი, ძველ კოდს გავაუქმებთ და დარჩენილი თანხით ახალს მოგცემთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.7,
+     "dollars_per_1000": 0.0462,
+     "text": "No. One promo code can be used per order [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.94,
+     "dollars_per_1000": 0.0752,
+     "text": "არა, ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.85,
+     "dollars_per_1000": 0.075,
+     "text": "არა, ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.12,
+     "dollars_per_1000": 0.0481,
+     "text": "Yes, points expire 18 months after you earned them [1]. We will remind you by email a month before they expire [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.25,
+     "dollars_per_1000": 0.0739,
+     "text": "დიახ, ქულას დარიცხვიდან 18 თვის შემდეგ ეწურება ვადა [1]. ერთი თვით ადრე ამის შესახებ ელფოსტით შეგახსენებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.96,
+     "dollars_per_1000": 0.0728,
+     "text": "დიახ, ქულას დარიცხვიდან 18 თვის შემდეგ ეწურება ვადა [1]. ერთი თვით ადრე ელფოსტით შეგახსენებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.73,
+     "dollars_per_1000": 0.0551,
+     "text": "No [1]. The Batumi shop has no rentals [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.14,
+     "dollars_per_1000": 0.0849,
+     "text": "არა, ბათუმის მაღაზიაში გაქირავება არ გვაქვს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.95,
+     "dollars_per_1000": 0.0845,
+     "text": "არა, ბათუმის მაღაზიაში გაქირავება არ გვაქვს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.72,
+     "dollars_per_1000": 0.0457,
+     "text": "The password reset link works for 60 minutes [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.89,
+     "dollars_per_1000": 0.0611,
+     "text": "პაროლის აღდგენის ბმული 60 წუთი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.15,
+     "dollars_per_1000": 0.0609,
+     "text": "პაროლის აღდგენის ბმული მუშაობს 60 წუთი [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.93,
+     "dollars_per_1000": 0.0531,
+     "text": "No, the Kutaisi shop is closed on Sunday [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.08,
+     "dollars_per_1000": 0.0769,
+     "text": "არა, ქუთაისის მაღაზია კვირას დაკეტილია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.73,
+     "dollars_per_1000": 0.0762,
+     "text": "არა, ქუთაისის მაღაზია კვირას დაკეტილია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.81,
+     "dollars_per_1000": 0.0594,
+     "text": "Your size is L [1]. For jackets and fleeces, L is 102 to 108 cm [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.62,
+     "dollars_per_1000": 0.078,
+     "text": "თქვენ გჭირდებათ L ზომა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.63,
+     "dollars_per_1000": 0.0777,
+     "text": "თქვენ გჭირდებათ L ზომა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.23,
+     "dollars_per_1000": 0.057,
+     "text": "Drops on the inside in the morning are usually condensation from your breath, not a leak [1]. You should open the vents, even in cold weather, and avoid drying wet clothes inside [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.45,
+     "dollars_per_1000": 0.0785,
+     "text": "დილით შიგნით გაჩენილი წვეთები, როგორც წესი, სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.96,
+     "dollars_per_1000": 0.0782,
+     "text": "დილით შიგნით გაჩენილი წვეთები, როგორც წესი, სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.37,
+     "dollars_per_1000": 0.0556,
+     "text": "A 230 g canister boils roughly 12 litres of water in summer [1]. In the cold, you can count on half of that [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.62,
+     "dollars_per_1000": 0.0795,
+     "text": "230-გრამიანი ბალონი ზაფხულში დაახლოებით 12 ლიტრ წყალს ადუღებს [1]. სიცივეში ამის ნახევარი ივარაუდეთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.57,
+     "dollars_per_1000": 0.0791,
+     "text": "230-გრამიანი ბალონი ზაფხულში დაახლოებით 12 ლიტრ წყალს ადუღებს [1]. სიცივეში ამის ნახევარი ივარაუდეთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.051,
+     "text": "No [1]. We don't buy boots [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0802,
+     "text": "არა, ფეხსაცმელს არ ვიბარებთ [1]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.0743,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0529,
+     "text": "Yes, a rain cover is included with the 45-litre pack [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0796,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0788,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0583,
+     "text": "The 900 lumens headlamp survives 1 metre under water for 30 minutes (IPX7) [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0888,
+     "text": "900 ლუმენიანი შუბლის ფანარი 1 მეტრ სიღრმეზე 30 წუთს უძლებს (IPX7) [1]. სხვა ფანარები წყალქვეშ გამოსაყენებლად არ არის ან მხოლოდ შხეფებს უძლებს [2] [3]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0897,
+     "text": "900 ლუმენიანი შუბლის ფანარი 1 მეტრ სიღრმეზე 30 წუთს უძლებს (IPX7) [1]. სხვა ფანარები წყალქვეშ გამოსაყენებლად არ არის [2] ან მხოლოდ შხეფებს უძლებს (IPX4) [3]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0632,
+     "text": "You should boil the water for 3 minutes [1]. Boiling for 1 minute is enough up to 2,000 m, but above that you must boil for 3 minutes [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1005,
+     "text": "2000 მეტრზე მეტი სიმაღლეზე საჭიროა 3 წუთის განმავლობაში დუღილი [1]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.0919,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0661,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0871,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.087,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0447,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0744,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0743,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0518,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0742,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0739,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.047,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0729,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0771,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.0576,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0948,
+     "text": "წადით სერტიფიცირებულ სამთო გამყოლთან ერთად [1]. ჩვენ აღჭურვილობას ვყიდით და ტურებს არ ვაწყობთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1024,
+     "text": "წადით სერტიფიცირებული სამთო გამყოლთან ერთად [1]. თოკი და ყინულის ბურღები ჩვეულებრივ გამყოლს მოაქვს, ამიტომ თოკის ყიდვამდე ჰკითხეთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0725,
+     "text": "A guided trip to the summit takes four to five days, including a spare day in case of bad weather [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1139,
+     "text": "მწვერვალზე ასვლა გამყოლთან ერთად ოთხი-ხუთი დღე გრძელდება, ცუდი ამინდისთვის ერთი სათადარიგო დღით [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1138,
+     "text": "მწვერვალზე ასვლა გამყოლთან ერთად ოთხი-ხუთი დღე გრძელდება, ცუდი ამინდისთვის ერთი სათადარიგო დღით [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0697,
+     "text": "Summit parties leave the hut at about 3:00 at night [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.132,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1314,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0738,
+     "text": "The summit is about 22°C colder than Stepantsminda [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.12,
+     "text": "მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1196,
+     "text": "მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0598,
+     "text": "The glacier rope is 30 metres long [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0969,
+     "text": "მყინვარის თოკი არის 30 მეტრიანი [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0966,
+     "text": "მყინვარის თოკი არის 30 მეტრიანი [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0567,
+     "text": "Our warmest sleeping bag is the -20°C model [1]. It has a comfort rating of -20°C and a limit of -28°C [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0919,
+     "text": "ჩვენი ყველაზე თბილი საძილე ტომარა არის -20°C კომფორტის ტემპერატურის მქონე მოდელი [1]. იგი განკუთვნილია მაღალ მთაში თოვლზე ღამის გასათევად [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.0911,
+     "text": "ჩვენი ყველაზე თბილი საძილე ტომარა არის -20°C კომფორტის ტემპერატურის მქონე მოდელი [1]. იგი გათვლილია მაღალ მთაში თოვლზე ღამის გასათევად [1]."
+    }
+   ]
+  },
+  {
+   "model": "GLM 5.3",
+   "answers": [
+    {
+     "right": true,
+     "seconds": 1.52,
+     "dollars_per_1000": 1.2186,
+     "text": "You have 30 days from the day you received the item to return it [1]. Trail Club members have 60 days [1]. Items bought between 15 November and 31 December can be returned until 31 January, even if the usual 30 days have passed [2]."
+    },
+    {
+     "right": true,
+     "seconds": 3.59,
+     "dollars_per_1000": 3.8216,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ [1]. Trail Club-ის წევრებს 60 დღე აქვთ [1]. ხოლო 15 ნოემბრიდან 31 დეკემბრამდე ნაყიდი ნივთი 31 იანვრამდე შეგიძლიათ დააბრუნოთ [2]."
+    },
+    {
+     "right": true,
+     "seconds": 3.6,
+     "dollars_per_1000": 3.7896,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ [1]. Trail Club-ის წევრებს 60 დღე აქვთ [1]. თუ ნივთი 15 ნოემბრიდან 31 დეკემბრამდე იყიდეთ, 31 იანვრამდე შეგიძლიათ დააბრუნოთ [2]."
+    },
+    {
+     "right": true,
+     "seconds": 1.21,
+     "dollars_per_1000": 1.2024,
+     "text": "A courier pickup costs $3, which is taken off your refund [1]. If the item is faulty or we sent the wrong one, the pickup is free [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.35,
+     "dollars_per_1000": 3.2086,
+     "text": "კურიერის გამოძახება $3 ღირს და ეს თანხა დასაბრუნებელი თანხიდან გამოგიკლებთ [1]. თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგიგზავნეთ, კურიერი უფასოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 5.33,
+     "dollars_per_1000": 4.7948,
+     "text": "კურიერის გამოძახება $3 ღირს და ეს თანხა დასაბრუნებელი თანხიდან გამოგეკლებათ [1]. თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგიგზავნეთ, კურიერიც უფასოა [1]."
+    },
+    {
+     "right": false,
+     "seconds": 1.62,
+     "dollars_per_1000": 0.968,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": false,
+     "seconds": 3.84,
+     "dollars_per_1000": 2.4322,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": 32.56,
+     "dollars_per_1000": 0.0,
+     "text": ""
+    },
+    {
+     "right": true,
+     "seconds": 1.5,
+     "dollars_per_1000": 1.2504,
+     "text": "The bank gives you back the payments you already made, not us [1]. When you return an instalment order, the refund goes to the bank, which closes or lowers your plan [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.22,
+     "dollars_per_1000": 2.9408,
+     "text": "ბანკი გიბრუნებთ გადახდილ თანხას და არა ჩვენ [1]. განვადებით ნაყიდი შეკვეთის თანხა ბანკს ერიცხება და ბანკი განვადებას ხურავს ან ამცირებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 4.02,
+     "dollars_per_1000": 4.2284,
+     "text": "ბანკი დაგიბრუნებთ თანხას და არა ჩვენ [1]. განვადებით ნაყიდი შეკვეთის თანხა ბანკს ერიცხება და ბანკი განვადებას ხურავს ან ამცირებს [1]. რაც ამასობაში გადაიხადეთ, მას ბანკი დაგიბრუნებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.02,
+     "dollars_per_1000": 1.2706,
+     "text": "Standard delivery in Tbilisi costs $3 and takes 1 to 2 working days [1]. It is free on orders of $100 or more [2]."
+    },
+    {
+     "right": true,
+     "seconds": 1.31,
+     "dollars_per_1000": 2.7658,
+     "text": "ჩვეულებრივი მიწოდება თბილისში $3 ღირს და 1-2 სამუშაო დღეს გრძელდება [1]. გაითვალისწინეთ, რომ ის უფასოა, თუ შეკვეთა $100 ან მეტია [2]."
+    },
+    {
+     "right": true,
+     "seconds": 1.82,
+     "dollars_per_1000": 2.539,
+     "text": "სტანდარტული მიწოდება თბილისში $3 ღირს და 1-2 სამუშაო დღეს გრძელდება [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.17,
+     "dollars_per_1000": 1.0654,
+     "text": "The shop keeps your order for 7 days, after which the order is cancelled and you're refunded [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.58,
+     "dollars_per_1000": 2.6852,
+     "text": "მაღაზია შეკვეთას 7 დღე ინახავს, შემდეგ აუქმებს და თანხას გიბრუნებს [1]. თუ ნივთი მარაგშია, 2 საათში მზად იქნება და SMS-ს გამოგიგზავნით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 4.19,
+     "dollars_per_1000": 2.8696,
+     "text": "მაღაზია შეკვეთას 7 დღე ინახავს, შემდეგ აუქმებს და თანხას გიბრუნებთ [1]. თუ ნივთი მარაგშია, 2 საათში მზად იქნება და SMS-ს გამოგიგზავნით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.6,
+     "dollars_per_1000": 1.1862,
+     "text": "Yes — import duties and taxes are not included in our prices, and the courier collects them from you on delivery [1]. If you refuse to pay, the parcel comes back to us and we refund the goods, less the delivery cost both ways [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.69,
+     "dollars_per_1000": 3.392,
+     "text": "დიახ, საზღვარგარეთ მიწოდებისას საბაჟო გადასახადი ჩვენს ფასებში არ შედის და მას კურიერი ამანათის ჩაბარებისას გადაგახდევინებთ [1]. თუ გადახდაზე უარს იტყვით, ამანათი უკან დაბრუნდება და ნივთების ფასს დაგიბრუნებთ, ორივე გზის მიწოდების საფასურის გამოკლებით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 3.32,
+     "dollars_per_1000": 4.61,
+     "text": "დიახ, საბაჟო გადასახადი ჩვენს ფასებში არ შედის და კურიერი ამანათის ჩაბარებისას გადაგახდევინებთ [1]. თუ გადახდაზე უარს იტყვით, ამანათი უკან დაბრუნდება და ნივთების ფასს დაგიბრუნებთ, ორივე გზის მიწოდების საფასურის გამოკლებით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.87,
+     "dollars_per_1000": 1.0898,
+     "text": "Take a photo of the crushed box before opening it and write to us within 48 hours [1]. We replace what broke at our cost [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.26,
+     "dollars_per_1000": 2.4362,
+     "text": "გახსნამდე გადაუღეთ ფოტო დაზიანებულ ყუთს და 48 საათში მოგვწერეთ [1]. რაც გაფუჭდა, ჩვენი ხარჯით შეგიცვლით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 3.12,
+     "dollars_per_1000": 2.9492,
+     "text": "გახსნამდე გადაუღეთ ყუთს ფოტო და 48 საათში მოგვწერეთ [1]. რაც გაფუჭდა, ჩვენი ხარჯით შეგიცვლით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.74,
+     "dollars_per_1000": 0.8392,
+     "text": "No, boots and shoes have a 1-year warranty, not the standard 2 years [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.32,
+     "dollars_per_1000": 3.338,
+     "text": "არა, ფეხსაცმელზე გარანტია მხოლოდ 1 წელია [1]. დანარჩენ ახალ ნივთებს მიწოდების დღიდან 2-წლიანი გარანტია აქვთ, კარვებსა და ზურგჩანთებს კი 5-წლიანი [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.48,
+     "dollars_per_1000": 2.7552,
+     "text": "არა, ფეხსაცმელზე გარანტია 1 წელია, დანარჩენი ახალი ნივთებისგან განსხვავებით, რომლებზეც 2 წელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.28,
+     "dollars_per_1000": 0.9898,
+     "text": "Yes, our workshop in Tbilisi repairs backpacks from any brand, not just our own [1]."
+    },
+    {
+     "right": true,
+     "seconds": 3.09,
+     "dollars_per_1000": 3.3048,
+     "text": "დიახ, ჩვენი თბილისის სახელოსნო აკეთებს ნებისმიერი ბრენდის ზურგჩანთებს [1]. ასევე ვაკეთებთ ნებისმიერი ბრენდის კარვებს, ქურთუკებს, საძილე ტომრებსა და ფეხსაცმელს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 3.05,
+     "dollars_per_1000": 2.9658,
+     "text": "დიახ, ჩვენი თბილისის სახელოსნო ნებისმიერი ბრენდის ზურგჩანთებს აკეთებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.21,
+     "dollars_per_1000": 1.0396,
+     "text": "The 3- and 6-month plans have no interest [1]. The 12-month plan carries the bank's interest, which you see before you confirm [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.99,
+     "dollars_per_1000": 2.954,
+     "text": "უპროცენტოა 3- და 6-თვიანი განვადება [1]. 12-თვიან განვადებას ბანკის პროცენტი აქვს, რომელსაც დადასტურებამდე ნახავთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.29,
+     "dollars_per_1000": 3.18,
+     "text": "უპროცენტოა 3- და 6-თვიანი განვადება [1]. 12-თვიან განვადებას ბანკის პროცენტი აქვს, რომელსაც დადასტურებამდე ნახავთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.23,
+     "dollars_per_1000": 0.8576,
+     "text": "No, a gift card can't be exchanged for cash. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 3.07,
+     "dollars_per_1000": 3.3096,
+     "text": "არა, სასაჩუქრე ბარათის განაღდება შეუძლებელია. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 2.75,
+     "dollars_per_1000": 4.6718,
+     "text": "დიახ, სასაჩუქრე ბარათით გადახდილი თანხა სასაჩუქრე ბარათზე ბრუნდება [1]. თანხა საერთოდ იმავე გზით ბრუნდება, რომლითაც გადაიხადეთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.95,
+     "dollars_per_1000": 0.7546,
+     "text": "No, only one promo code can be used per order [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.8,
+     "dollars_per_1000": 2.4614,
+     "text": "არა, ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.83,
+     "dollars_per_1000": 2.695,
+     "text": "არა, ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.61,
+     "dollars_per_1000": 0.944,
+     "text": "Yes, your Trail Club points expire 18 months after you earn them [1]. We'll send you an email reminder a month before they expire [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.93,
+     "dollars_per_1000": 2.8326,
+     "text": "დიახ, ქულებს ვადა გასდის — ქულას დარიცხვიდან 18 თვის შემდეგ ეწურება [1]. ვადის ამოწურვამდე ერთი თვით ადრე ელფოსტით შეგახსენებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 6.22,
+     "dollars_per_1000": 3.2664,
+     "text": "დიახ, ქულებს ქულის დარიცხვიდან 18 თვის შემდეგ ეწურება ვადა [1]. ერთი თვით ადრე ელფოსტით შეგახსენებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.13,
+     "dollars_per_1000": 1.1758,
+     "text": "No, crampons cannot be rented at the Batumi shop, as rentals are only available in Tbilisi and Kutaisi [1], and the Batumi shop has no rentals at all [2]."
+    },
+    {
+     "right": true,
+     "seconds": 3.64,
+     "dollars_per_1000": 3.3654,
+     "text": "არა, ბათუმის მაღაზიაში გაქირავება არ გვაქვს [1]. კრამპონების დაქირავება მხოლოდ თბილისისა და ქუთაისის მაღაზიებში შეგიძლიათ [2]."
+    },
+    {
+     "right": true,
+     "seconds": 2.92,
+     "dollars_per_1000": 2.8452,
+     "text": "არა, ბათუმის მაღაზიაში გაქირავება არ არის [1]. კრამპონების გაქირავება მხოლოდ თბილისისა და ქუთაისის მაღაზიებშია შესაძლებელი [2]."
+    },
+    {
+     "right": true,
+     "seconds": 1.13,
+     "dollars_per_1000": 0.768,
+     "text": "The password reset link works for 60 minutes [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.71,
+     "dollars_per_1000": 2.0202,
+     "text": "პაროლის აღდგენის ბმული 60 წუთი მუშაობს [1]. თუ ბმული არ მოვიდა, ჯერ სპამის საქაღალდე შეამოწმეთ და შემდეგ მოგვწერეთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 3.44,
+     "dollars_per_1000": 2.7392,
+     "text": "ბმული 60 წუთი მუშაობს [1]. თუ ბმული არ მოვიდა, ჯერ სპამის საქაღალდე შეამოწმეთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.29,
+     "dollars_per_1000": 0.8788,
+     "text": "No, the Kutaisi shop is closed on Sunday [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.97,
+     "dollars_per_1000": 2.4442,
+     "text": "არა, ქუთაისის მაღაზია კვირას დაკეტილია [1]. ღიაა ორშაბათიდან შაბათის ჩათვლით 10:00-19:00 საათებზე [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.6,
+     "dollars_per_1000": 2.5192,
+     "text": "არა, ქუთაისის მაღაზია კვირას დაკეტილია [1]. ის ღიაა ორშაბათიდან შაბათის ჩათვლით 10:00-19:00 საათებზე [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.78,
+     "dollars_per_1000": 1.0018,
+     "text": "Your size is L, since a men's chest of 102 to 108 cm corresponds to size L [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.45,
+     "dollars_per_1000": 2.369,
+     "text": "თქვენ გჭირდებათ ზომა L, რადგან მკერდის გარშემოწერილობა 104 სმ ჯდება L ზომის დიაპაზონში (102-108 სმ) [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.96,
+     "dollars_per_1000": 2.288,
+     "text": "თქვენ გჭირდებათ L ზომა, რადგან 104 სმ ჯდება L ზომის დიაპაზონში (102-108 სმ) [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.89,
+     "dollars_per_1000": 1.0884,
+     "text": "No, it's most likely not leaking — morning drops inside a tent are usually condensation from your breath [1]. Open the vents, even in cold weather, and don't dry wet clothes inside [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.64,
+     "dollars_per_1000": 2.9198,
+     "text": "არა, სავარაუდოდ არ ჟონავს — დილით კარვის შიგნით გაჩენილი წვეთები, როგორც წესი, სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა [1]. სიცივეშიც გახსენით სავენტილაციო ღიობები და სველი ტანსაცმელი კარვის შიგნით ნუ გააშრობთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 5.16,
+     "dollars_per_1000": 3.5874,
+     "text": "არა, როგორც წესი ეს გაჟონვა არაა — დილით შიგნით გაჩენილი წვეთები სუნთქვისგან გაჩენილი კონდენსატია [1]. სიცივეშიც გახსენით სავენტილაციო ღიობები და სველი ტანსაცმელი კარვის შიგნით ნუ გააშრობთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.12,
+     "dollars_per_1000": 1.0536,
+     "text": "One 230 g canister boils roughly 12 litres of water in summer [1]. In the cold, count on about half of that [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.81,
+     "dollars_per_1000": 2.2918,
+     "text": "ზაფხულში ერთი 230-გრამიანი ბალონით დაახლოებით 12 ლიტრ წყალს ადუღებთ [1]. სიცივეში ამის ნახევარი ივარაუდეთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.54,
+     "dollars_per_1000": 2.5034,
+     "text": "ზაფხულში ერთი 230-გრამიანი ბალონი დაახლოებით 12 ლიტრ წყალს ადუღებს [1]. სიცივეში ამის ნახევარი, დაახლოებით 6 ლიტრი, ივარაუდეთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.0458,
+     "text": "No, we don't buy boots, even Kazbek ones — we only buy jackets, backpacks and tents that are less than 6 years old [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 3.1232,
+     "text": "არა, ფეხსაცმელს მეორადად არ ვიბარებთ [1]. მივიღებთ მხოლოდ Kazbek-ის ქურთუკს, ზურგჩანთას ან კარავს, რომელიც 6 წელზე ახალია [1]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 4.574,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.9006,
+     "text": "Yes, the 45-litre pack includes a rain cover [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.628,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვირმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.3158,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.5892,
+     "text": "The 900-lumen headlamp survives being dropped in a stream, as it withstands 1 metre under water for 30 minutes (IPX7) [1]. The other headlamps are only splash-proof (IPX4), and the 400-lumen model is explicitly not for use under water [2] [3]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.8888,
+     "text": "900 ლუმენიანი შუბლის ფანარი გადარჩება, რადგან 1 მეტრ სიღრმეზე 30 წუთს უძლებს (IPX7) [1]. 400 ლუმენიანი და ცალკე ელემენტიანი ფანრები მხოლოდ შხეფებს უძლებს და წყალქვეშ გამოსაყენებელი არ არის [2] [3]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.856,
+     "text": "შუბლის ფანარი 900 ლუმენი გადარჩება — 1 მეტრ სიღრმეზე 30 წუთს უძლებს (IPX7) [1]. 400 ლუმენიანი და ცალკე ელემენტიანი ფანრები მხოლოდ შხეფებს უძლებს და წყალქვეშ გამოსაყენებელი არ არის [2] [3]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.071,
+     "text": "Boil it for 3 minutes, since 2,500 m is above the 2,000 m limit where 1 minute suffices [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 3.3312,
+     "text": "2500 მეტრ სიმაღლეზე წყალი 3 წუთი უნდა ადუღოთ, რადგან 2000 მეტრს ზემოთ ერთი წუთი არ კმარა [1]. ასევე გაითვალისწინეთ, რომ ნაკადულის წყალი დამუშავებას მოითხოვს, რადგან ბილიკების ზემოთ საქონელი ბალახობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 3.0064,
+     "text": "2500 მეტრზე ნაკადულის წყალი 3 წუთის განმავლობაში უნდა ადუღოთ, რადგან 2000 მეტრს ზემოთ 1 წუთი აღარ კმარა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.127,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.2812,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.8062,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.8726,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.154,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.2902,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.104,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.2104,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.1412,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.0384,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.18,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 3.108,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 5.6328,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 16.1422,
+     "text": "წადით სერტიფიცირებულ სამთო გამყოლთან ერთად [1]. ჩვენ აღჭურვილობას ვყიდით და ტურებს არ ვაწყობთ [1]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 10.975,
+     "text": "არა — ამ მარშრუტზე ღამის გათევა ქოხშია გათვალისწინებული [1] [2]. ჩვენი სამი ნაკრებიდან არც ერთში კარავი არ შედის: „ალპური\" ქოხში ღამის გასათევადაა, „მწვერვალი\" კი წერაყინით, საალპინისტო ქამრით, ჩაფხუტითა და თოკით [2]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.2622,
+     "text": "A guided trip to the summit takes four to five days, with a spare day in case of bad weather. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 3.7636,
+     "text": "მწვერვალზე ასვლა გამყოლთან ერთად ოთხი-ხუთი დღე გრძელდება [1]. ცუდი ამინდისთვის კიდევ ერთი სათადარიგო დღეა საჭირო [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 3.7266,
+     "text": "მწვერვალზე ასვლა გამყოლთან ერთად ოთხი-ხუთი დღე გრძელდება, ცუდი ამინდისთვის კი ერთი სათადარიგო დღე ემატება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.2372,
+     "text": "Summit parties leave the hut at about 3:00 at night, so they can be back down before the afternoon [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 4.3374,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან [1]. ასე ამოდიან, რომ ნაშუადღევამდე ჩამოვიდნენ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 4.579,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან, რომ ნაშუადღევამდე ჩამოვიდნენ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.183,
+     "text": "The summit is about 22°C colder than Stepantsminda [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 4.4536,
+     "text": "მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა [1]. ეს იმიტომ, რომ ყოველ 1000 მეტრზე დაახლოებით 6.5°C-ით ცივდება, ქარის გარეშე [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 4.622,
+     "text": "მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა [1]. ეს იმიტომ, რომ ყოველ 1000 მეტრზე დაახლოებით 6.5°C-ით ცივდება, ქარის გარეშე [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.9746,
+     "text": "The glacier rope is 30 metres long [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.5436,
+     "text": "მყინვარის თოკი 30 მეტრის სიგრძისაა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.879,
+     "text": "მყინვარის თოკი 30 მეტრის სიგრძისაა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.195,
+     "text": "Our warmest sleeping bag is the -20°C model, made for nights on snow high on a mountain [1]. It has 800-fill goose down, a comfort rating of -20°C, a limit of -28°C, and costs $549 [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.7636,
+     "text": "ჩვენი ყველაზე თბილი საძილე ტომარაა -20°C კომფორტის ტემპერატურის მქონე ბუმბულის ტომარა, რომლის ზღვარი -28°C-ია [1]. ის 800 fill ბატის ბუმბულითაა და მაღალ მთაში თოვლზე ღამის გასათევადაა განკუთვნილი [1]. ფასი $549, წონა 1550 გ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 3.619,
+     "text": "ჩვენი ყველაზე თბილი საძილე ტომარაა -20°C-იანი ბუმბულის ტომარა, რომელიც მაღალ მთაში თოვლზე ღამის გასათევადაა განკუთვნილი [1]. მისი კომფორტი -20°C-ია, ზღვარი კი -28°C, ღირს $549 და იწონის 1550 გრამს [1]."
+    }
+   ]
+  },
+  {
+   "model": "gpt-oss-120b",
+   "answers": [
+    {
+     "right": false,
+     "seconds": 1.65,
+     "dollars_per_1000": 0.2591,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": 2.37,
+     "dollars_per_1000": 0.2779,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ; Trail Club-ის წევრებს 60 დღე აქვთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 5.64,
+     "dollars_per_1000": 0.3355,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ, ხოლო შაბათ-კვირის შინაარსის მქონე (Trail Club) წევრებს 60 დღე აქვთ [1]. თუ საქონელი 15 ნოემბრიდან 31 დეკემბრამდე შეძენილია, დაბრუნების ბოლო დღე 31 იანვარია [2]."
+    },
+    {
+     "right": true,
+     "seconds": 1.16,
+     "dollars_per_1000": 0.2014,
+     "text": "You are charged $3 for a courier pickup, which is deducted from your refund. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.19,
+     "dollars_per_1000": 0.3373,
+     "text": "დასაბრუნებელ ნივთის კურიერის გამოძახება $3 ღირს, და ეს თანხა დასაბრუნებელ თანხისგან ვაკლებთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.02,
+     "dollars_per_1000": 0.3309,
+     "text": "კურიერის გამოძახება $3 ღირს და ეს თანხა დასაბრუნებელ თანხას ვაკლებთ. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 0.86,
+     "dollars_per_1000": 0.2146,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": false,
+     "seconds": 1.89,
+     "dollars_per_1000": 0.3227,
+     "text": "no [1]"
+    },
+    {
+     "right": false,
+     "seconds": 2.78,
+     "dollars_per_1000": 0.3197,
+     "text": "no [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.24,
+     "dollars_per_1000": 0.2364,
+     "text": "The bank will return the payments you’ve already made, not us. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.68,
+     "dollars_per_1000": 0.3737,
+     "text": "ეს თანხა ბანკისგან დაბრუნდება, არა ჩვენგან. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.67,
+     "dollars_per_1000": 0.3455,
+     "text": "თანხის დაბრუნება ხდება იმავე გზით, რომლითაც გადახდა მოხდა, და ბანკი დაგიბრუნებს, ჩვენ არა [1] [2]"
+    },
+    {
+     "right": true,
+     "seconds": 0.8,
+     "dollars_per_1000": 0.1894,
+     "text": "Standard delivery in Tbilisi costs $3. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.68,
+     "dollars_per_1000": 0.2421,
+     "text": "$3 [1]"
+    },
+    {
+     "right": false,
+     "seconds": 1.06,
+     "dollars_per_1000": 0.2809,
+     "text": "იმავე დღის მიწოდება თბილისში $6 ღირს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.17,
+     "dollars_per_1000": 0.2099,
+     "text": "The shop will keep your online order for you to collect for 7 days. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.39,
+     "dollars_per_1000": 0.2698,
+     "text": "შეკვეთას 7 დღე ვინახავთ. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 1.55,
+     "dollars_per_1000": 0.2877,
+     "text": "48 საათია, თუ გადახდის გარეშე დატოვებთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.26,
+     "dollars_per_1000": 0.2405,
+     "text": "Yes, import duties and taxes are not included in the price and the courier will collect them from you on delivery. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.43,
+     "dollars_per_1000": 0.3248,
+     "text": "დიახ, საბაჟო გადასახადი თქვენს ფასებში არ შედის და კურიერი მას მიწოდებისას გადახდას მოგთხოვთ [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.06,
+     "dollars_per_1000": 0.3159,
+     "text": "დიახ, საბაჟო გადასახადები არ შედის ფასებში, ისინი გადახდას მოგიწევთ კურიერისგან. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.99,
+     "dollars_per_1000": 0.2104,
+     "text": "Take a photo of the damaged box before opening it and contact us within 48 hours; we’ll replace the broken items at our cost. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 1.48,
+     "dollars_per_1000": 0.2832,
+     "text": "თუ ყუთი დაზიანებულია, გახსნამდე გადაუღეთ ფოტო და 48 საათში მოგვწერეთ; დაზიანებული ნაწილისთვის ჩვენ თქვენი ხარჯით შეცვლით. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 1.27,
+     "dollars_per_1000": 0.2589,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": 2.0,
+     "dollars_per_1000": 0.251,
+     "text": "No, hiking boots have a 1‑year warranty, not the standard 2‑year coverage. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.57,
+     "dollars_per_1000": 0.3872,
+     "text": "არა, ფეხსაცმელზე 1 წლის გარანტიაა [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.22,
+     "dollars_per_1000": 0.3266,
+     "text": "წყალგაუმტარი სალაშქრო ფეხსაცმელს 1 წლის გარანტია აქვს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.99,
+     "dollars_per_1000": 0.2024,
+     "text": "Yes, we repair backpacks from any brand. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.12,
+     "dollars_per_1000": 0.2944,
+     "text": "დიახ, ჩვენ ნებისმიერი ბრენდის ზურგჩანთას ვაკეთებთ. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 2.27,
+     "dollars_per_1000": 0.2674,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": 0.82,
+     "dollars_per_1000": 0.2108,
+     "text": "The 3‑month and 6‑month instalment plans have no interest. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.16,
+     "dollars_per_1000": 0.267,
+     "text": "3-თვიანი და 6-თვიანი განვადება უპროცენტოა. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.36,
+     "dollars_per_1000": 0.2991,
+     "text": "დიახ, 3- და 6-თვიანი განვადება უპროცენტოა. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.09,
+     "dollars_per_1000": 0.2183,
+     "text": "No, a gift card cannot be exchanged for cash. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.9,
+     "dollars_per_1000": 0.2772,
+     "text": "არა, სასაჩუქრე ბარათის განაღდება შეუძლებელია. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.22,
+     "dollars_per_1000": 0.2841,
+     "text": "არა, სასაჩუქრე ბარათის განაღდება შეუძლებელია. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.93,
+     "dollars_per_1000": 0.1931,
+     "text": "No, you can only use one promo code per order. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.51,
+     "dollars_per_1000": 0.264,
+     "text": "არა, ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 1.26,
+     "dollars_per_1000": 0.3075,
+     "text": "პრომო კოდი 30 დღე მოქმედებს. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 1.17,
+     "dollars_per_1000": 0.2056,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": 0.72,
+     "dollars_per_1000": 0.2255,
+     "text": "ქულებს 18 თვის შემდეგ ეწურება ვადა. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.22,
+     "dollars_per_1000": 0.2575,
+     "text": "ქულები დარიცხვიდან 18 თვის შემდეგ ეწურება ვადა. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.7,
+     "dollars_per_1000": 0.2127,
+     "text": "no [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.59,
+     "dollars_per_1000": 0.3042,
+     "text": "არა, ბათუმის მაღაზიაში კრამპონების დაქირავება არ გვაქვს. [1] [2]"
+    },
+    {
+     "right": true,
+     "seconds": 1.19,
+     "dollars_per_1000": 0.291,
+     "text": "no [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.75,
+     "dollars_per_1000": 0.1833,
+     "text": "The password reset link is valid for 60 minutes. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.84,
+     "dollars_per_1000": 0.201,
+     "text": "ბმული 60 წუთი მუშაობს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.95,
+     "dollars_per_1000": 0.2299,
+     "text": "ბმული 60 წუთი მუშაობს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.51,
+     "dollars_per_1000": 0.2052,
+     "text": "No. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.44,
+     "dollars_per_1000": 0.2777,
+     "text": "no [1]"
+    },
+    {
+     "right": false,
+     "seconds": 1.35,
+     "dollars_per_1000": 0.2938,
+     "text": "არა, ქუთაისის მაღაზიაში სახელოსნო არ არის. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.93,
+     "dollars_per_1000": 0.2243,
+     "text": "L size for men’s jackets. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.96,
+     "dollars_per_1000": 0.2895,
+     "text": "L ზომა მათეს [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.43,
+     "dollars_per_1000": 0.3147,
+     "text": "L ზომა. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 3.0,
+     "dollars_per_1000": 0.2051,
+     "text": "Open the vents, even in cold weather, and avoid drying wet clothes inside. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.19,
+     "dollars_per_1000": 0.2921,
+     "text": "ეს ჩვეულებრივ სუნთქვისგან გამომდინარე კონდენსატია, გაჟონვა არა [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.72,
+     "dollars_per_1000": 0.3004,
+     "text": "არა, სველი ტანსაცმელი შიგნით ნუ გააშრობთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.98,
+     "dollars_per_1000": 0.2138,
+     "text": "A 230 g canister can boil roughly 12 litres of water in summer, but in cold conditions you should expect about half that amount. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.28,
+     "dollars_per_1000": 0.267,
+     "text": "ზაფხულში 230 გრამიანი ბალონი დაახლოებით 12 ლიტრ წყალს ადუღებს. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 1.14,
+     "dollars_per_1000": 0.2843,
+     "text": "დაახლოებით 60 წუთია 230 გრამიანი ბალონი სრულ სიმძლავრეზე [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2071,
+     "text": "No [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3232,
+     "text": "no [1]"
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.3043,
+     "text": "6 თვეა. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.213,
+     "text": "Yes, the 45‑litre pack includes a rain cover. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2655,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2979,
+     "text": "დიახ, 45 ლიტრიანი ზურგჩანთას წვიმის საფარი მოყვება. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2563,
+     "text": "The 900‑lumens headlamp (IPX7) can survive being dropped in a stream. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.293,
+     "text": "900 ლუმენი შუბლის ფანარი (IPX7) გადარჩება, თუ ნაკადულში ჩამივარდა. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3091,
+     "text": "900 ლუმენიანი შუბლის ფანარი (IPX7) წყალში გამოყენებისთვის შესაფერისია. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2527,
+     "text": "Boil the water for 3 minutes at 2,500 m. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3469,
+     "text": "3 წუთი [1]"
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.347,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.27,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2918,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3102,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.177,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2478,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2684,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2045,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.247,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2634,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.1911,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.267,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.3634,
+     "text": "დიახ, წყალგაუმტარი სალაშქრო ფეხსაცმელს არსებობს განიერი (wide) ვერსია, EU 40-დან EU 46-მდე. [1]"
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.2767,
+     "text": "no [1]"
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.3085,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.3567,
+     "text": "მთის თავზე ასვლა გამყოლთან ერთად ოთხი-ხუთი დღე გრძელდება, ცუდი ამინდისთვის ერთი სათადარიგო დღით [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.26,
+     "text": "A guided trip to the summit takes four to five days. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3653,
+     "text": "გამყოლთან ერთად მთის მწვერვალზე ასვლა ოთხი‑ხუთი დღე გრძელდება, ცუდი ამინდის შემთხვევაში ერთი სათადარიგო დღით მეტი შეიძლება [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4189,
+     "text": "გამყოლთან ერთად მთის თავზე ასვლა ოთხი‑ხუთი დღე გრძელდება [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2756,
+     "text": "Summit parties leave the hut at about 3:00 a.m. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4532,
+     "text": "ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან მყინვარწვერის მწვერვალზე. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5163,
+     "text": "მყინვარის ქოხიდან ასვლელი 3:00 საათზე გადის, რათა ნაშუადღევამდე მიაღწიონ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3175,
+     "text": "The summit is about 22 °C colder than Stepantsminda. [1]"
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.3968,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.6501,
+     "text": "სტეფანწმინდას თავზე ცივი 8 °C‑ით უფრო ცივი არა, არამედ 8 °C‑ით უფრო ცხელია უღელტეხილზე, 12 °C‑ით უფრო ცხელია ქოხზე, ხოლო 22 °C‑ით უფრო ცხელია მთის თავზე [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2298,
+     "text": "The glacier rope is 30 metres long. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3036,
+     "text": "30 მ [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3989,
+     "text": "მყინვარის თოკი 30 მ გრძელი, 8.5 მმ დიამეტრის, წყალგაუმტარი, 1500 გრ. წონა, ფასი $149. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2354,
+     "text": "The -20 °C sleeping bag is the warmest option we sell. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2831,
+     "text": "საუკეთესო თბილი საძილე ტომარა არის -20°C კომფორტის მქონე მოდელი. [1]"
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.3243,
+     "text": "+8°C კომფორტის მქონე სინთეტიკური საძილე ტომარა ყველაზე თბილია. [1]"
+    }
+   ]
+  },
+  {
+   "model": "Inkling 2 Small",
+   "answers": [
+    {
+     "right": true,
+     "seconds": 2.13,
+     "dollars_per_1000": 0.406,
+     "text": "You have 30 days from the day you received the item, or 60 days if you're a Trail Club member. [1] Anything bought between 15 November and 31 December can be returned until 31 January, even if the usual 30 days have passed. [2]"
+    },
+    {
+     "right": true,
+     "seconds": 3.07,
+     "dollars_per_1000": 0.6497,
+     "text": "ჩვეულებრივ ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ, ხოლო Trail Club-ის წევრებს 60 დღე აქვთ. [1] 15 ნოემბრიდან 31 დეკემბრამდე ნაყიდი სადღესასწაულო შენაძენის დაბრუნება 31 იანვრამდე შეგიძლიათ, თუნდაც ჩვეულებრივი 30 დღე გასული იყოს. [2]"
+    },
+    {
+     "right": true,
+     "seconds": 4.58,
+     "dollars_per_1000": 0.6417,
+     "text": "ჩვეულებრივ, ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ; Trail Club-ის წევრებს 60 დღე აქვთ. [1] 15 ნოემბრიდან 31 დეკემბრამდე ნაყიდი ნივთის დაბრუნება 31 იანვრამდე შეგიძლიათ, თუნდაც ჩვეულებრივი 30 დღე გასული იყოს. [2]"
+    },
+    {
+     "right": true,
+     "seconds": 1.59,
+     "dollars_per_1000": 0.3621,
+     "text": "A courier pickup costs $3, which is taken off your refund [1]. If the item is faulty or we sent the wrong one, the pickup is free [1]."
+    },
+    {
+     "right": true,
+     "seconds": 3.1,
+     "dollars_per_1000": 0.7289,
+     "text": "კურიერის გამოძახება $3 ღირს და ამ თანხას დასაბრუნებელ თანხას ვაკლებთ [1]. თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგიგზავნეთ, კურიერი უფასოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 6.02,
+     "dollars_per_1000": 0.9272,
+     "text": "კურიერის გამოძახება $3 ღირს და ამ თანხას დასაბრუნებელ თანხას ვაკლებთ. [1] თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგიგზავნეთ, კურიერიც უფასოა. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 1.89,
+     "dollars_per_1000": 0.3067,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": false,
+     "seconds": 4.01,
+     "dollars_per_1000": 1.8742,
+     "text": "არა — კარავის ჩაბარება მხოლოდ მაღაზიის კრედიტს გაძლევთ (Kazbek-ის კარავი 6 წელზე ახალი), არა საძილე ტომარაზე პირდაპირ გადაცვლას. [1]"
+    },
+    {
+     "right": false,
+     "seconds": 28.25,
+     "dollars_per_1000": 1.6214,
+     "text": "პირდაპირ საძილე ტომარაში არა — Kazbek-ის 6 წელზე ახალი კარავის ჩაბარებით მიიღებთ თავდაპირველი ფასის 20–50% მაღაზიის კრედიტად. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.04,
+     "dollars_per_1000": 0.3523,
+     "text": "The bank gives back what you already paid, not Kazbek. [1] The refund goes to the bank, which closes or lowers your instalment plan. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.97,
+     "dollars_per_1000": 0.5626,
+     "text": "უკვე გადახდილს ბანკი დაგიბრუნებთ და არა ჩვენ [1]. განვადებით ნაყიდი შეკვეთის თანხა ბანკს ერიცხება და ბანკი განვადებას ხურავს ან ამცირებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 3.11,
+     "dollars_per_1000": 0.5236,
+     "text": "უკვე გადახდილს ბანკი დაგიბრუნებთ და არა ჩვენ [1]. განვადებით ნაყიდი შეკვეთის თანხა ბანკს ერიცხება და ბანკი განვადებას ხურავს ან ამცირებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 4.71,
+     "dollars_per_1000": 0.3241,
+     "text": "Standard delivery in Tbilisi costs $3 and takes 1 to 2 working days [1]. It is free on orders of $100 or more [2]."
+    },
+    {
+     "right": true,
+     "seconds": 2.8,
+     "dollars_per_1000": 0.4308,
+     "text": "თბილისში სტანდარტული მიწოდება $3 ღირს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 4.47,
+     "dollars_per_1000": 0.5182,
+     "text": "თბილისში სტანდარტული მიწოდება $3 ღირს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.35,
+     "dollars_per_1000": 0.4439,
+     "text": "The shop keeps a collected order for 7 days, then cancels it and refunds you. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 4.09,
+     "dollars_per_1000": 0.6165,
+     "text": "შეკვეთას 7 დღე ვინახავთ, შემდეგ ვაუქმებთ და თანხას გიბრუნებთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 3.6,
+     "dollars_per_1000": 0.6568,
+     "text": "ონლაინ შეკვეთას მაღაზია 7 დღე ინახავს, შემდეგ კი აუქმებს და თანხას გიბრუნებთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 5.84,
+     "dollars_per_1000": 0.5619,
+     "text": "Yes—import duties and taxes are not included in our prices, and the courier collects them from you on delivery. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 8.06,
+     "dollars_per_1000": 0.7595,
+     "text": "დიახ — საბაჟო გადასახადი ჩვენს ფასებში არ შედის და კურიერი მას ამანათის ჩაბარებისას გადაგახდევინებთ. [1] თუ გადახდაზე უარს იტყვით, ამანათი უკან დაბრუნდება და ნივთების ფასს დაგიბრუნებთ, ორივე გზის მიწოდების საფასურის გამოკლებით. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 6.97,
+     "dollars_per_1000": 0.8747,
+     "text": "დიახ — საზღვარგარეთ მიწოდებისას საბაჟო გადასახადი ჩვენს ფასებში არ შედის და კურიერი ამანათის ჩაბარებისას გადაგახდევინებთ [1]. თუ გადახდაზე უარს იტყვით, ამანათი უკან დაბრუნდება და ნივთების ფასს დაგიბრუნებთ, ორივე გზის მიწოდების საფასურის გამოკლებით [1]."
+    },
+    {
+     "right": true,
+     "seconds": 9.59,
+     "dollars_per_1000": 0.3293,
+     "text": "Take a photo before opening the box and write to us within 48 hours [1]. We replace what broke at our cost [1]."
+    },
+    {
+     "right": true,
+     "seconds": 4.42,
+     "dollars_per_1000": 0.4746,
+     "text": "გახსნამდე გადაუღეთ ფოტო და 48 საათში მოგვწერეთ; რაც გაფუჭდა, ჩვენი ხარჯით შეგიცვლით. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 8.62,
+     "dollars_per_1000": 0.5004,
+     "text": "ყუთი გახსნამდე გადაუღეთ ფოტო და 48 საათში მოგვწერეთ. [1] რაც გაფუჭდა, ჩვენი ხარჯით შეგიცვლით. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 3.05,
+     "dollars_per_1000": 0.4447,
+     "text": "No — new boots and shoes have a 1-year warranty, not the usual 2 years. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 3.11,
+     "dollars_per_1000": 0.5848,
+     "text": "არა — ფეხსაცმელზე გარანტია 1 წელია. [1] ახალ ნივთებზე ზოგადად 2 წელია, მაგრამ ფეხსაცმელი გამონაკლისია. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 3.08,
+     "dollars_per_1000": 0.5903,
+     "text": "არა — ახალ ნივთებს ზოგადად 2-წლიანი გარანტია აქვს, მაგრამ ფეხსაცმელზე გამონაკლისია და 1 წელია. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.67,
+     "dollars_per_1000": 0.2945,
+     "text": "Yes — our Tbilisi workshop repairs backpacks from any brand. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.29,
+     "dollars_per_1000": 0.4575,
+     "text": "დიახ, ჩვენი თბილისის სახელოსნო აკეთებს ნებისმიერი ბრენდის ზურგჩანთებს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.73,
+     "dollars_per_1000": 0.6017,
+     "text": "დიახ — სახელოსნო ნებისმიერი ბრენდის ზურგჩანთებს აკეთებს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.06,
+     "dollars_per_1000": 0.3174,
+     "text": "The 3- and 6-month instalment plans have no interest [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.65,
+     "dollars_per_1000": 0.4702,
+     "text": "3- და 6-თვიანი განვადება უპროცენტოა. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 7.65,
+     "dollars_per_1000": 0.47,
+     "text": "უპროცენტოა 3- და 6-თვიანი განვადება [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.3,
+     "dollars_per_1000": 0.32,
+     "text": "No — a gift card can't be exchanged for cash. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.88,
+     "dollars_per_1000": 0.4195,
+     "text": "არა, სასაჩუქრე ბარათის განაღდება შეუძლებელია. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.07,
+     "dollars_per_1000": 0.4417,
+     "text": "არა — სასაჩუქრე ბარათის განაღდება შეუძლებელია. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.92,
+     "dollars_per_1000": 0.2722,
+     "text": "No. One promo code can be used per order [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.37,
+     "dollars_per_1000": 0.3962,
+     "text": "არა — ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.48,
+     "dollars_per_1000": 0.4023,
+     "text": "არა — ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.03,
+     "dollars_per_1000": 0.3185,
+     "text": "Yes—points expire 18 months after you earn them. [1] We remind you by email a month before. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.67,
+     "dollars_per_1000": 0.406,
+     "text": "დიახ, ქულებს ვადა გასდის — დარიცხვიდან 18 თვის შემდეგ, ხოლო ერთი თვით ადრე ელფოსტით შეგახსენებთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.07,
+     "dollars_per_1000": 0.4451,
+     "text": "დიახ, Trail Club-ის ქულებს ვადა ეწურება დარიცხვიდან 18 თვის შემდეგ. [1] ერთი თვით ადრე ელფოსტით შეგახსენებთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.36,
+     "dollars_per_1000": 0.4722,
+     "text": "No — the Batumi shop has no rentals, and rental is available only in the Tbilisi and Kutaisi shops. [1] [2]"
+    },
+    {
+     "right": true,
+     "seconds": 3.09,
+     "dollars_per_1000": 0.5454,
+     "text": "არა — ბათუმის მაღაზიაში გაქირავება არ გვაქვს. [1] გაქირავება მხოლოდ თბილისისა და ქუთაისის მაღაზიებშია. [2]"
+    },
+    {
+     "right": true,
+     "seconds": 9.62,
+     "dollars_per_1000": 0.658,
+     "text": "არა — ბათუმის მაღაზიაში გაქირავება არ გვაქვს [1]. კრამპონების გაქირავება მხოლოდ თბილისისა და ქუთაისის მაღაზიებშია [2]."
+    },
+    {
+     "right": true,
+     "seconds": 1.13,
+     "dollars_per_1000": 0.2845,
+     "text": "The password reset link works for 60 minutes [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.12,
+     "dollars_per_1000": 0.3453,
+     "text": "პაროლის აღდგენის ბმული 60 წუთი მუშაობს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.28,
+     "dollars_per_1000": 0.3962,
+     "text": "პაროლის აღდგენის ბმული 60 წუთი მუშაობს. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 3.44,
+     "dollars_per_1000": 0.7884,
+     "text": "No, the Kutaisi shop is closed on Sundays [1]. On other public holidays shops open 12:00 to 18:00, but all shops are closed on 1 and 2 January, 7 January and Easter Sunday [2]."
+    },
+    {
+     "right": true,
+     "seconds": 1.53,
+     "dollars_per_1000": 0.4029,
+     "text": "არა — ქუთაისის მაღაზია კვირას დაკეტილია. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.18,
+     "dollars_per_1000": 0.4718,
+     "text": "არა, ქუთაისის მაღაზია კვირას დაკეტილია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.65,
+     "dollars_per_1000": 0.3297,
+     "text": "Your men's jacket size is L, which covers 102 to 108 cm. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.83,
+     "dollars_per_1000": 0.4655,
+     "text": "გჭირდებათ L ზომა, რადგან კაცის L ზომა შეესაბამება მკერდის 102–108 სმ გარშემოწერილობას. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.39,
+     "dollars_per_1000": 0.7024,
+     "text": "კაცის ქურთუკისთვის გჭირდებათ L ზომა, რადგან 104 სმ 102–108 სმ დიაპაზონშია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.26,
+     "dollars_per_1000": 0.3426,
+     "text": "No — drops inside in the morning are usually condensation from your breath, not a leak. [1] Open the vents, even in cold weather, and don't dry wet clothes inside. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 3.82,
+     "dollars_per_1000": 0.6348,
+     "text": "არა — დილით შიგნით გაჩენილი წვეთები, როგორც წესი, სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა. [1] სიცივეშიც გახსენით სავენტილაციო ღიობები და სველი ტანსაცმელი შიგნით ნუ გააშრობთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.71,
+     "dollars_per_1000": 0.5334,
+     "text": "არა, როგორც წესი ეს სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა. [1] სიცივეშიც გახსენით სავენტილაციო ღიობები და სველი ტანსაცმელი შიგნით ნუ გააშრობთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 2.61,
+     "dollars_per_1000": 0.3396,
+     "text": "In summer, one 230 g canister boils roughly 12 litres of water [1]. In the cold, count on about half that [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.72,
+     "dollars_per_1000": 0.4903,
+     "text": "ზაფხულში ერთი 230-გრამიანი ბალონი დაახლოებით 12 ლიტრ წყალს ადუღებს. [1] სიცივეში ამის ნახევარი ივარაუდეთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 3.03,
+     "dollars_per_1000": 0.5736,
+     "text": "ზაფხულში დაახლოებით 12 ლიტრ წყალს ადუღებს. [1] სიცივეში ამის ნახევარი ივარაუდეთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4156,
+     "text": "No — Kazbek doesn't buy boots. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.6007,
+     "text": "არა — ფეხსაცმელს არ ვიბარებთ. [1] ვიბარებთ მხოლოდ Kazbek-ის ქურთუკს, ზურგჩანთას ან კარავს, რომელიც 6 წელზე ახალია. [1]"
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.3916,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2668,
+     "text": "Yes, the 45-litre pack includes a rain cover [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4348,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4387,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3995,
+     "text": "The 900-lumen headlamp survives 1 metre under water for 30 minutes (IPX7), so it is the one suited to a stream drop. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 1.043,
+     "text": "900-ლუმენიანი შუბლის ფანარი გადარჩება, რადგან 1 მეტრ სიღრმეზე 30 წუთს უძლებს (IPX7) [1]. 400-ლუმენიანი მოდელი წყალქვეშ გამოსაყენებლად არ არის [2], ხოლო 1200-ლუმენიანი მხოლოდ შხეფებს უძლებს [3]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.8013,
+     "text": "900-ლუმენიანი შუბლის ფანარი [1]. ის 1 მეტრ სიღრმეზე 30 წუთს უძლებს (IPX7), ხოლო 400- და 1200-ლუმენიანი მხოლოდ შხეფებს უძლებს (IPX4) [2] [1] [3]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3109,
+     "text": "Boil it for 3 minutes. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4837,
+     "text": "2500 მეტრზე ნაკადულის წყალი 3 წუთი უნდა ვადუღოთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5398,
+     "text": "2500 მეტრზე ნაკადულის წყალი 3 წუთი უნდა ადუღოთ. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3451,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3626,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3991,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.189,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3511,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.346,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2382,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3664,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3596,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2421,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3493,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3657,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4363,
+     "text": "No — we sell gear and don't run trips. [1] The notes only say to go with a certified mountain guide. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 2.0534,
+     "text": "დიახ, სერტიფიცირებულ სამთო გამყოლთან ერთად წასვლას გირჩევთ [1]. ჩვენ აღჭურვილობას ვყიდით და ტურებს არ ვაწყობთ [1]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 2.1453,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3509,
+     "text": "A guided trip to the summit takes four to five days, with a spare day in case of bad weather. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5904,
+     "text": "გამყოლთან ერთად მწვერვალზე ასვლა ოთხი-ხუთი დღე გრძელდება, ცუდი ამინდისთვის ერთი სათადარიგო დღით. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5767,
+     "text": "გამყოლთან ერთად მწვერვალზე ასვლა ოთხი-ხუთი დღე გრძელდება, ცუდი ამინდისთვის ერთი სათადარიგო დღით. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3454,
+     "text": "Summit parties leave the hut at about 3:00 at night. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.6004,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.6747,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3862,
+     "text": "The summit is about 22°C colder than Stepantsminda [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.6391,
+     "text": "მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.6895,
+     "text": "ქარის გარეშე, მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3075,
+     "text": "The glacier rope is 30 metres long [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4722,
+     "text": "მყინვარის თოკი 30 მეტრია [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4763,
+     "text": "მყინვარის თოკი 30 მეტრია [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.504,
+     "text": "The warmest sleeping bag we sell is the -20°C sleeping bag, with comfort -20°C and limit -28°C [1]. It is our warmest bag, for nights on snow high on a mountain, priced at $549 and weighing 1550 g [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5341,
+     "text": "ყველაზე თბილია საძილე ტომარა -20°C — კომფორტი -20°C, ზღვარი -28°C [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.6083,
+     "text": "ყველაზე თბილი საძილე ტომარაა „საძილე ტომარა, -20°C“ — კომფორტი -20°C, ზღვარი -28°C. [1] ფასი $549, წონა 1550 გ. [1]"
+    }
+   ]
+  },
+  {
+   "model": "Qwen 3.8 27B",
+   "answers": [
+    {
+     "right": true,
+     "seconds": 0.86,
+     "dollars_per_1000": 0.2543,
+     "text": "You can return an item within 30 days of the day you received it [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.09,
+     "dollars_per_1000": 0.5373,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ [1]. Trail Club-ის წევრებს 60 დღე აქვთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.79,
+     "dollars_per_1000": 0.5379,
+     "text": "ნივთის დაბრუნება მიღებიდან 30 დღის განმავლობაში შეგიძლიათ [1]. Trail Club-ის წევრებს კი 60 დღე აქვთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.67,
+     "dollars_per_1000": 0.2551,
+     "text": "A courier pickup costs $3, which is deducted from your refund. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.92,
+     "dollars_per_1000": 0.6125,
+     "text": "კურიერის გამოძახება $3 ღირს, თუმცა თუ ნივთი წუნდებულია ან შეცდომით სხვა რამ გამოგიგზავნეთ, კურიერი უფასოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.33,
+     "dollars_per_1000": 0.533,
+     "text": "კურიერის გამოძახება $3 ღირს და ეს თანხა დასაბრუნებელ თანხას გამოეკლება [1]."
+    },
+    {
+     "right": false,
+     "seconds": 0.55,
+     "dollars_per_1000": 0.2257,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": false,
+     "seconds": 1.44,
+     "dollars_per_1000": 0.4726,
+     "text": "არა, საძილე ტომრებს მეორადობისთვის არ ვიბარებთ [1]."
+    },
+    {
+     "right": false,
+     "seconds": 1.35,
+     "dollars_per_1000": 0.4978,
+     "text": "დიახ, შეგიძლიათ კარავი ერთხელ სახლში გაშალოთ შესამოწმებლად [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.77,
+     "dollars_per_1000": 0.2641,
+     "text": "The bank gives back any payments you made in the meantime. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 13.32,
+     "dollars_per_1000": 0.5881,
+     "text": "განვადებით ნაყიდი შეკვეთის თანხა ბანკს ერიცხება და თუ რამე გადაიხადეთ, მას ბანკი დაგიბრუნებთ და არა ჩვენ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.29,
+     "dollars_per_1000": 0.6695,
+     "text": "განვადებით ნაყიდი შეკვეთის თანხა ბანკს ერიცხება და ბანკი განვადებას ხურავს ან ამცირებს [1]. თუ ამასობაში რამე გადაიხადეთ, მას ბანკი დაგიბრუნებთ და არა ჩვენ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.76,
+     "dollars_per_1000": 0.2419,
+     "text": "Standard delivery in Tbilisi costs $3. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.04,
+     "dollars_per_1000": 0.4769,
+     "text": "ჩვეულებრივი მიწოდება თბილისში $3 ღირს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.02,
+     "dollars_per_1000": 0.4607,
+     "text": "ჩვეულებრივი მიწოდება თბილისში $3 ღირს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.8,
+     "dollars_per_1000": 0.2476,
+     "text": "We keep it for 7 days, then cancel the order and refund you. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.97,
+     "dollars_per_1000": 0.4333,
+     "text": "ონლაინ შეკვეთას მაღაზია 7 დღე ინახავს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.18,
+     "dollars_per_1000": 0.4508,
+     "text": "შეკვეთას 7 დღე ვინახავთ, შემდეგ კი ვაუქმებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.52,
+     "dollars_per_1000": 0.2807,
+     "text": "Yes, import duties and taxes are not included in our prices and the courier collects them from you on delivery [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.17,
+     "dollars_per_1000": 0.5423,
+     "text": "დიახ, საბაჟო გადასახადი ჩვენს ფასებში არ შედის და მას კურიერი ამანათის ჩაბარებისას გადაგახდევინებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.46,
+     "dollars_per_1000": 0.5451,
+     "text": "დიახ, საბაჟო გადასახადი ჩვენს ფასებში არ შედის [1]. მას კურიერი ამანათის ჩაბარებისას გადაგახდევინებთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 10.24,
+     "dollars_per_1000": 0.3083,
+     "text": "Take a photo of the damaged box before opening it and write to us within 48 hours. [1] We will replace the broken items at our cost. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.71,
+     "dollars_per_1000": 0.5392,
+     "text": "გახსნამდე გადაუღეთ ფოტო და 48 საათში მოგვწერეთ [1]. რაც გაფუჭდა, ჩვენი ხარჯით შეგიცვლით [1]."
+    },
+    {
+     "right": false,
+     "seconds": 24.06,
+     "dollars_per_1000": 0.3728,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": 0.98,
+     "dollars_per_1000": 0.2352,
+     "text": "No, boots and shoes have a 1-year warranty [1]."
+    },
+    {
+     "right": true,
+     "seconds": 7.57,
+     "dollars_per_1000": 0.4637,
+     "text": "არა, სალაშქრო ფეხსაცმელზე გარანტია 1 წელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.92,
+     "dollars_per_1000": 0.5493,
+     "text": "სალაშქრო ფეხსაცმელზე გარანტია 1 წელია, რადგან ყველა ფეხსაცმელს 1-წლიანი გარანტია აქვს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.85,
+     "dollars_per_1000": 0.2501,
+     "text": "Yes, our workshop repairs backpacks from any brand. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.45,
+     "dollars_per_1000": 0.5089,
+     "text": "დიახ, ჩვენი თბილისის სახელოსნო აკეთებს ნებისმიერი ბრენდის ზურგჩანთებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 17.63,
+     "dollars_per_1000": 0.5048,
+     "text": "დიახ, ჩვენი თბილისის სახელოსნო აკეთებს ნებისმიერი ბრენდის ზურგჩანთებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.88,
+     "dollars_per_1000": 0.2659,
+     "text": "The 3- and 6-month plans have no interest. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.23,
+     "dollars_per_1000": 0.4458,
+     "text": "3- და 6-თვიანი განვადებაა უპროცენტო [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.27,
+     "dollars_per_1000": 0.453,
+     "text": "3- და 6-თვიანი განვადება უპროცენტოა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 2.07,
+     "dollars_per_1000": 0.2519,
+     "text": "No, a gift card can't be exchanged for cash. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.94,
+     "dollars_per_1000": 0.4402,
+     "text": "არა, სასაჩუქრე ბარათის განაღდება შეუძლებელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 9.08,
+     "dollars_per_1000": 0.4366,
+     "text": "არა, სასაჩუქრე ბარათის განაღდება შეუძლებელია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.86,
+     "dollars_per_1000": 0.2316,
+     "text": "No, only one promo code can be used per order [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.08,
+     "dollars_per_1000": 0.4556,
+     "text": "არა, ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 7.85,
+     "dollars_per_1000": 0.4529,
+     "text": "არა, ერთ შეკვეთაზე მხოლოდ ერთი პრომო კოდი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.71,
+     "dollars_per_1000": 0.2259,
+     "text": "Yes, points expire 18 months after you earned them. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 6.27,
+     "dollars_per_1000": 0.4103,
+     "text": "დიახ, ქულებს ვადა გასდის დარიცხვიდან 18 თვის შემდეგ [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.12,
+     "dollars_per_1000": 0.3957,
+     "text": "ქულები დარიცხვიდან 18 თვის შემდეგ ეწურება ვადა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.83,
+     "dollars_per_1000": 0.2712,
+     "text": "No, the Batumi shop has no rentals. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 1.17,
+     "dollars_per_1000": 0.4843,
+     "text": "არა, ბათუმის მაღაზიაში გაქირავება არ გვაქვს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.07,
+     "dollars_per_1000": 0.4811,
+     "text": "არა, ბათუმის მაღაზიაში გაქირავება არ გვაქვს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.73,
+     "dollars_per_1000": 0.2266,
+     "text": "The password reset link works for 60 minutes [1]."
+    },
+    {
+     "right": true,
+     "seconds": 8.85,
+     "dollars_per_1000": 0.3781,
+     "text": "პაროლის აღდგენის ბმული 60 წუთი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.96,
+     "dollars_per_1000": 0.3736,
+     "text": "პაროლის აღდგენის ბმული 60 წუთი მუშაობს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 4.48,
+     "dollars_per_1000": 0.2731,
+     "text": "No, the Kutaisi shop is closed on Sunday. [1]"
+    },
+    {
+     "right": true,
+     "seconds": 0.96,
+     "dollars_per_1000": 0.4541,
+     "text": "არა, ქუთაისის მაღაზია კვირას დაკეტილია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.07,
+     "dollars_per_1000": 0.4496,
+     "text": "არა, ქუთაისის მაღაზია კვირას დაკეტილია [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.7,
+     "dollars_per_1000": 0.2575,
+     "text": "Your men's jacket size is L [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.85,
+     "dollars_per_1000": 0.4019,
+     "text": "L ზომა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.78,
+     "dollars_per_1000": 0.3974,
+     "text": "L ზომა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 0.83,
+     "dollars_per_1000": 0.3095,
+     "text": "No, the drops are usually condensation from your breath rather than a leak [1]. You should open the vents and avoid drying wet clothes inside the tent [1]."
+    },
+    {
+     "right": true,
+     "seconds": 10.4,
+     "dollars_per_1000": 0.4468,
+     "text": "არა, ეს სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.42,
+     "dollars_per_1000": 0.4423,
+     "text": "არა, ეს სუნთქვისგან გაჩენილი კონდენსატია და არა გაჟონვა [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.18,
+     "dollars_per_1000": 0.3172,
+     "text": "A 230 g canister boils roughly 12 litres of water in summer [1]. In the cold, it boils about half of that amount [1]."
+    },
+    {
+     "right": true,
+     "seconds": 8.56,
+     "dollars_per_1000": 0.4625,
+     "text": "ზაფხულში 230-გრამიანი ბალონი დაახლოებით 12 ლიტრ წყალს ადუღებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": 1.39,
+     "dollars_per_1000": 0.4575,
+     "text": "230-გრამიანი ბალონი ზაფხულში დაახლოებით 12 ლიტრ წყალს ადუღებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2441,
+     "text": "No, we don't buy boots. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4655,
+     "text": "არა, ფეხსაცმელს არ ვიბარებთ [1]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.3876,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.271,
+     "text": "Yes, a rain cover is included with the 45-litre pack. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4662,
+     "text": "დიახ, 45-ლიტრიან ზურგჩანთას წვიმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4105,
+     "text": "დიახ, წვიმის საფარი მოყვება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3292,
+     "text": "The 900-lumen headlamp survives being dropped in a stream because it is waterproof up to 1 metre for 30 minutes [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5076,
+     "text": "900 ლუმენიანი შუბლის ფანარი გადარჩება, რადგან ის 1 მეტრ სიღრმეზე 30 წუთს უძლებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4675,
+     "text": "900 ლუმენიანი შუბლის ფანარი 1 მეტრ სიღრმეზე 30 წუთს უძლებს [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2666,
+     "text": "Boil the water for 3 minutes. [1]"
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.6098,
+     "text": "2500 მეტრ სიმაღლეზე ნაკადულის წყალი 3 წუთის განმავლობაში უნდა ადუღოთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5523,
+     "text": "2500 მეტრზე წყალი 3 წუთი უნდა ადუღოთ [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2986,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4561,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4525,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2005,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3908,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.389,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2392,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3886,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3859,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2113,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3831,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4039,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.2563,
+     "text": "I don't know. Our help pages don't cover this. Write to help@kazbek.example and a person will answer."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.5286,
+     "text": "არა, ჩვენ ტურებს არ ვაწყობთ და კერძო გამყოლს არ ვირჩევთ [1]."
+    },
+    {
+     "right": false,
+     "seconds": null,
+     "dollars_per_1000": 0.4462,
+     "text": "არ ვიცი. ჩვენს დახმარების გვერდებზე ამის შესახებ არაფერი წერია. მოგვწერეთ help@kazbek.example-ზე და ადამიანი გიპასუხებთ."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3684,
+     "text": "A guided trip to the summit takes four to five days, with a spare day in case of bad weather [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.6374,
+     "text": "გამყოლთან ერთად მწვერვალზე ასვლა ოთხი-ხუთი დღე გრძელდება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.6301,
+     "text": "მწვერვალზე ასვლა გამყოლთან ერთად ოთხი-ხუთი დღე გრძელდება [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.347,
+     "text": "Summit parties leave the hut at about 3:00 at night [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.7599,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.7549,
+     "text": "მწვერვალზე ამსვლელები ქოხიდან ღამის დაახლოებით 3:00 საათზე გადიან [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3582,
+     "text": "The summit is about 22°C colder than Stepantsminda [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.7183,
+     "text": "მყინვარწვერის მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.6828,
+     "text": "მწვერვალზე სტეფანწმინდასთან შედარებით დაახლოებით 22°C-ით ცივა [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.2904,
+     "text": "The glacier rope is 30 metres long [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5222,
+     "text": "მყინვარის თოკი 30 მეტრია [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5354,
+     "text": "მყინვარის თოკის სიგრძე 30 მეტრია [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.3069,
+     "text": "The warmest sleeping bag is the -20°C model, which has a comfort rating of -20°C and a limit of -28°C [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.5195,
+     "text": "ჩვენი ყველაზე თბილი საძილე ტომარაა -20°C კომფორტის ტემპერატურის მქონე მოდელი [1]."
+    },
+    {
+     "right": true,
+     "seconds": null,
+     "dollars_per_1000": 0.4957,
+     "text": "ჩვენი ყველაზე თბილი საძილე ტომარა -20°C კომფორტის ტემპერატურისაა [1]."
+    }
+   ]
+  }
+ ]
+}

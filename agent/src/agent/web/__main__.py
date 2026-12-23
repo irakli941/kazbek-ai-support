@@ -16,7 +16,7 @@ def main() -> None:
     settings = Settings()
     models = settings.models()
     if not models:
-        message = "No model to ask. Set GEMINI_API_KEY or GATEWAY_URL."
+        message = "No model to ask. Set GEMINI_API_KEY, Cloudflare's two settings or GATEWAY_URL."
         raise SystemExit(message)
     shop = load_shop(settings.store_dir)
     agent = Agent(models, shop, settings.store_dir, settings.gateway, settings.agent_faults)

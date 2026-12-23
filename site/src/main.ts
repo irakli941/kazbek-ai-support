@@ -10,6 +10,7 @@ import { switchesFor } from "./core/switches";
 import { FIRST_VIEW, SWAY } from "./core/view";
 import { GROUND_URL, loadTerrain } from "./services/terrain-files";
 import type { Asking, AskingParts } from "./web/asking";
+import { startLinks } from "./web/links";
 import { createMountain, type Mountain } from "./web/mountain";
 import type { Showing } from "./web/showing";
 import { loadGround } from "./web/textures";
@@ -95,7 +96,23 @@ async function startAsking(parts: Omit<AskingParts, "credit" | "switches">): Pro
   return started({ ...parts, credit: element("credit"), switches: switchesFor(location.search) });
 }
 
+// Each publishing gives the files new names. A page opened just before it asks for a file that is gone,
+// so it is loaded again, once.
+globalThis.addEventListener("vite:preloadError", (event) => {
+  const [visit] = performance.getEntriesByType("navigation");
+  if (visit instanceof PerformanceNavigationTiming && visit.type !== "reload") {
+    event.preventDefault();
+    location.reload();
+  }
+});
+
 async function start(): Promise<void> {
+  const links = startLinks({
+    pages: element("pages"),
+    mountain: element("mountain"),
+    results: element<HTMLAnchorElement>("results"),
+    languages: element("languages"),
+  });
   const stage = element("stage");
   element<HTMLImageElement>("logo").src = logoUrl;
   const phase = moonPhase(new Date());
@@ -131,7 +148,7 @@ async function start(): Promise<void> {
     const { buildTools } = await import("./web/dev");
     buildTools(mountain, showing, relief);
   }
-  asking = await startAsking({ stage, mountain, relief, showing });
+  asking = await startAsking({ links, stage, mountain, relief, showing });
 }
 
 function showFailure(error: unknown): void {

@@ -21,9 +21,9 @@ What happens to one request, in this order:
 
 | Route, step | Who may cache | Models in order (own computer) | On the public demo |
 |---|---|---|---|
-| `chatbot`, English and Georgian | exact and near-same questions | Gemma 4 26B, Gemini 3.5 Flash-Lite, local, GLM 4.7 Flash | Gemma 4 26B, GLM 4.7 Flash |
-| `chatbot`, Georgian in Latin letters | same | Gemini 3.5 Flash-Lite, Gemma 4 26B, local, GLM 4.7 Flash | Gemma 4 26B, GLM 4.7 Flash |
-| `agent`, `agent` research | nothing: answers depend on one customer's orders | Gemini 3.5 Flash-Lite, 3.1 Flash-Lite, Gemma 4 26B, local | Gemma 4 26B, GLM 4.7 Flash |
+| `chatbot`, English and Georgian | exact and near-same questions | Gemma 4 26B, Gemini 3.5 Flash-Lite, local, GLM 4.7 Flash | Inkling 2 Small, DeepSeek V4.1 Flash, Gemma 4 26B |
+| `chatbot`, Georgian in Latin letters | same | Gemini 3.5 Flash-Lite, Gemma 4 26B, local, GLM 4.7 Flash | Inkling 2 Small, DeepSeek V4.1 Flash, Gemma 4 26B |
+| `agent`, `agent` research | nothing: answers depend on one customer's orders | Gemini 3.5 Flash-Lite, 3.1 Flash-Lite, Gemma 4 26B, local | DeepSeek V4.1 Flash, Inkling 2 Small, Gemma 4 26B |
 | `judge`, `second-judge` | exact | one checked model each, GLM 4.7 Flash and gpt-oss-120b, never another ([quality-judges.md](quality-judges.md)) | the same |
 
 **Fallback.** Next model on: no answer in time, 408, 429, 5xx, an empty or cut-off reply, or one the provider stopped. A model that says its day is used up rests until its day starts again; one that is only busy rests as long as it asks, at most a minute. A resting model is skipped, and that is a fallback too: each one shows on the dashboard with its reason. When all rest or fail, the answer is 503 with when to come back. A model on this computer that isn't running sets no such time: nobody knows when it is started.

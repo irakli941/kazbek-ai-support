@@ -1,0 +1,70 @@
+/* The top corner stands where it does on the test results (quality's lights.css), so going from one
+   page to the other the mark slides over and the rest fades. */
+.links {
+  position: fixed;
+  top: 0;
+  right: var(--edge);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 68px;
+}
+
+.places {
+  view-transition-name: places;
+}
+
+.places > [aria-current]::after {
+  view-transition-name: place;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+/* No room beside the logo and the languages: it stands under the logo, and leaves while a card is
+   open, when the view climbs and the summit's name comes up here. */
+@media (max-width: 899px) {
+  .links {
+    height: 60px;
+  }
+
+  .places {
+    position: fixed;
+    top: 58px;
+    left: var(--edge);
+  }
+
+  .has-card .places {
+    display: none;
+  }
+
+  /* The moon may pass behind it. */
+  #languages {
+    background: rgb(13 14 15 / 0.6);
+  }
+}
+
+@media (max-width: 350px) {
+  #languages > * {
+    padding-inline: 10px;
+  }
+}
+
+.bare .links {
+  visibility: hidden;
+}

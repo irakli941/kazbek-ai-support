@@ -5,12 +5,14 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1;
+  z-index: 2;
   width: max-content;
   max-width: 262px;
-  padding: 0 0 var(--pole);
+  padding: 0 0 calc(var(--pole) + var(--further, 0px));
   border: 0;
-  background: linear-gradient(var(--line-strong) 0 0) 50% 100% / 1px calc(var(--pole) - 9px) no-repeat content-box;
+  background:
+    linear-gradient(var(--line-strong) 0 0) 50% 100% / 1px calc(var(--pole) + var(--further, 0px) - 9px) no-repeat
+    content-box;
   background-origin: border-box;
   background-clip: border-box;
   background-position-y: calc(100% - 9px);
@@ -66,6 +68,23 @@
     border-color: var(--line-strong);
   }
 
+  /* The pole of a question that stands over a stop's name passes under that name, and only its words
+     take a press. */
+  &.typed {
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &.typed:is(.pointed, [aria-pressed="true"], :focus-visible, .fresh):not(.away) > span {
+    pointer-events: auto;
+  }
+
+  /* No room beside the page's words. The keyboard still finds it. */
+  &.crowded:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
   &.typed:not(.pointed, [aria-pressed="true"], :focus-visible, .fresh),
   &.away {
     opacity: 0;
@@ -73,19 +92,19 @@
   }
 }
 
-/* The two lower names stand beside their lights, clear of the route and of the snow above them. */
+/* The two lower names stand beside their lights, clear of the route and of the snow above them. One
+   that is pushed further takes its short pole along, or a line would strike out the title. */
 .sign:is(.tier-trail, .tier-alpine) {
   --lead: 34px;
 
   padding: 0 0 0 var(--lead);
   background: linear-gradient(var(--line-strong) 0 0) 12px 50% / calc(var(--lead) - 12px) 1px no-repeat border-box;
-  translate: var(--x) calc(var(--y) - 50%);
+  translate: calc(var(--x) + var(--further, 0px)) calc(var(--y) - 50%);
 }
 
 /* The receipt lies where the names are. */
 .has-order:has(.receipt) .sign {
-  opacity: 0;
-  pointer-events: none;
+  visibility: hidden;
 }
 
 @media (max-width: 899px) {
@@ -129,12 +148,8 @@
   }
 }
 
-/* A replayed question passes under the stops' names, so they stay readable. On a phone there is no
-   room for its words beside them: it is a light only, and the card says "Replay". */
-.sign.replayed:not(.pointed, :focus-visible, [aria-pressed="true"]) {
-  z-index: 0;
-}
-
+/* On a phone there is no room for the words of a replayed question: it is a light only, and the
+   card says "Replay". */
 @media (max-width: 899px) {
   .sign.replayed.fresh:not(.pointed, :focus-visible, [aria-pressed="true"]) {
     opacity: 0;

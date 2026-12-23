@@ -51,6 +51,10 @@ describe("today's numbers", () => {
     expect(await askToday(() => Promise.resolve(new Response("<html>")))).toBeUndefined();
   });
 
+  it("says later when there were too many requests, so the numbers stay", async () => {
+    expect(await askToday(() => Promise.resolve(new Response("", { status: 429 })))).toBe("later");
+  });
+
   it("shows no row while nothing happened today", () => {
     expect(hasNews({ answered: 0, refunds: 0, stopped: 0, dollars: 0, lights: [] })).toBe(false);
     expect(hasNews({ answered: 0, refunds: 0, stopped: 1, dollars: 0, lights: [] })).toBe(true);

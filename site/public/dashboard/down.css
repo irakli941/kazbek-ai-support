@@ -1,0 +1,56 @@
+/* Below the first screen: the way down beside the sections (route.js), and what a row's drawing does
+   when the reader gets to it (arrive.js). */
+
+.route { position: absolute; left: 0; pointer-events: none; }
+.route svg { position: absolute; top: 0; left: 0; overflow: visible; }
+.route path { fill: none; stroke-linejoin: round; }
+.way path { stroke: var(--ember); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .38; }
+.done path { stroke: var(--ember); stroke-width: 2; }
+.walked { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
+.stop, .walker { position: absolute; top: 0; left: 0; }
+.route i::before, .route i::after { box-sizing: border-box; top: 0; left: 0; }
+.stop::before { content: ""; position: absolute; width: 15px; height: 15px; margin: -7.5px; border: 2px solid var(--rock); border-radius: 50%; background: var(--night); transition: border-color 300ms ease; }
+.stop::after { content: ""; position: absolute; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: var(--ember); opacity: 0; transition: opacity 300ms ease; }
+.reached::before { border-color: var(--snow); }
+.reached::after { opacity: 1; }
+.walker { opacity: 0; transition: opacity 300ms ease; }
+.on .walker { opacity: 1; }
+.walker::before { content: ""; position: absolute; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 148 87 / .5), rgb(255 148 87 / 0)); }
+.walker::after { content: ""; position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--glow); }
+
+/* Where there is no pointer the lamp goes with the light, fainter, because it lies under text. */
+.walks > .lamp { opacity: .55; will-change: transform; }
+
+@media (max-width: 1000px) {
+  .stop::before { width: 9px; height: 9px; margin: -4.5px; border-width: 1.5px; }
+  .stop::after { width: 3px; height: 3px; margin: -1.5px; }
+  .walker::before { width: 28px; height: 28px; margin: -14px; }
+  .walker::after { width: 7px; height: 7px; margin: -3.5px; }
+}
+
+.strip i::before { transform-origin: 0 50%; }
+
+/* On paper nobody scrolls, so there nothing waits. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The final: the right answers fill the bar, then each wrong one drops beside it. */
+  .waiting .strip i::before { transform: scaleX(0); }
+  .waiting .strip i::after { opacity: 0; }
+  .came .strip i::before { animation: fill 800ms var(--out) both; }
+  .came .strip i::after { animation: drop 320ms var(--out) 560ms both; }
+
+  /* The judge reads along the row: a caught answer lights up, one that got past stays a ring. */
+  .waiting .dots i { opacity: 0; }
+  .came .dots i { animation: read 260ms var(--out) both; animation-delay: calc(var(--i) * 26ms); }
+
+  /* The attacks: each one strikes in ember and goes out as it is stopped. */
+  .target .cell { position: relative; }
+  .target .cell::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--glow); opacity: 0; }
+  .waiting .cell { opacity: 0; }
+  .came .cell { animation: strike 240ms var(--out) both; animation-delay: calc(var(--i) * 45ms); }
+  .came .cell::before { animation: stopped 620ms ease-in both; animation-delay: calc(var(--i) * 45ms + 160ms); }
+}
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-9px); } }
+@keyframes read { from { opacity: 0; transform: scale(.2); } }
+@keyframes strike { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes stopped { from { opacity: 1; } to { opacity: 0; } }

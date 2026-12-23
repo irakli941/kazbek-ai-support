@@ -10,6 +10,8 @@ from pathlib import Path
 
 from agent.services.files import ShopFiles
 
+# One higher whenever a saved order or amount changes its shape. 1: prices in dollars.
+_SHAPE = 1
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS orders (
   id TEXT PRIMARY KEY, customer TEXT NOT NULL, status TEXT NOT NULL, body TEXT NOT NULL
@@ -59,11 +61,17 @@ class Database:
         with self._open() as db:
             db.execute("PRAGMA journal_mode = WAL")
             db.executescript(_SCHEMA)
+            db.execute(f"PRAGMA user_version = {_SHAPE}")
         with self.change() as db:
             db.executemany(
                 "INSERT OR IGNORE INTO orders VALUES (?, ?, ?, ?)",
                 [(o.id, o.customer, o.status, o.model_dump_json()) for o in shop.orders.orders],
             )
+
+    def is_current(self) -> bool:
+        with self._open() as db:
+            shape: int = db.execute("PRAGMA user_version").fetchone()[0]
+        return shape == _SHAPE
 
     @contextmanager
     def change(self) -> Generator[sqlite3.Connection]:

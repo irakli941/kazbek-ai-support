@@ -1,6 +1,8 @@
 // The talk with the order agent and the refund it asks for, and what the page shows of it.
 
+import type { Lang } from "./answer";
 import type { DeskWords } from "./desk-words";
+import { langOf } from "./stops";
 
 export interface Refund {
   readonly id: number;
@@ -37,12 +39,15 @@ export interface Errand {
   readonly sending: boolean;
   readonly chat: Chat | undefined;
   readonly trouble: Trouble | undefined;
+  // It has been at it for longer than a visitor waits without wondering.
+  readonly isSlow: boolean;
 }
 
 export const NO_ERRAND: Errand = {
   sending: false,
   chat: undefined,
   trouble: undefined,
+  isSlow: false,
 };
 
 export interface RefundRow {
@@ -73,14 +78,20 @@ export function paperFor(errand: Errand, lies: boolean): Refund | undefined {
   return errand.trouble || (errand.sending && !lies) ? undefined : waitingRefund(errand);
 }
 
-function saysNow({ chat, trouble, sending }: Errand, words: DeskWords): Pick<DeskScreen, "says" | "retry"> {
+function isBusy({ chat, sending }: Errand): boolean {
+  return sending || chat?.state === "working";
+}
+
+function saysNow(errand: Errand, words: DeskWords): Pick<DeskScreen, "says" | "retry"> {
+  const { chat, trouble, isSlow } = errand;
   if (trouble) {
     return { says: words.trouble(trouble), retry: trouble.kind === "ended" ? "restart" : "look" };
   }
   if (chat?.state === "failed") {
     return { says: words.failed, retry: "again" };
   }
-  return { says: sending || chat?.state === "working" ? words.working : "", retry: undefined };
+  const working = isSlow ? words.stillWorking : words.working;
+  return { says: isBusy(errand) ? working : "", retry: undefined };
 }
 
 // Whether the visitor's first words still have to be sent: the agent has heard nothing yet.
@@ -93,20 +104,39 @@ export function settled({ chat }: Errand): boolean {
   return chat?.refunds.some((refund) => refund.status !== "waiting") ?? false;
 }
 
+// The visitor's yes, in the language of the question: the agent goes on in the language it hears.
+const YES: Readonly<Record<Lang, string>> = { en: "Yes", ka: "დიახ" };
+
+const BETWEEN_SENTENCES = /(?<=[.!?])\s+/u;
+const ORDER = /NO-\d+/gu;
+
+// The yes to a question about exactly one order. To "Which one?" and "Anything else?" it is no answer.
+function yesTo(last: Said | undefined): string | undefined {
+  const asked = last?.who === "agent" ? last.text.trim().split(BETWEEN_SENTENCES).at(-1) : undefined;
+  const orders = new Set(asked?.match(ORDER));
+  return asked?.endsWith("?") && orders.size === 1 ? YES[langOf(asked)] : undefined;
+}
+
+function offersNow(errand: Errand, words: DeskWords): readonly string[] {
+  const said = errand.chat?.said ?? [];
+  const already = new Set(said.map((line) => line.text));
+  const yes = settled(errand) ? undefined : yesTo(said.at(-1));
+  return [...(yes ? [yes] : []), ...words.offers.filter((offer) => !already.has(offer))];
+}
+
 export function deskScreen(errand: Errand, words: DeskWords): DeskScreen {
   const { chat } = errand;
   const now = saysNow(errand, words);
-  const busy = errand.sending || chat?.state === "working";
+  const busy = isBusy(errand);
   const question = chat?.state === "ready" ? chat.question : undefined;
   const said = chat?.said ?? [];
   const idle = !(busy || now.retry || question || waitingRefund(errand)) && said.length > 0;
-  const already = new Set(said.map((line) => line.text));
   return {
     rows: (chat?.refunds ?? []).map(({ order, amount, status }) => ({ order, amount, status: words.refund[status] })),
     said,
     question,
     ...now,
-    offers: idle ? words.offers.filter((offer) => !already.has(offer)) : [],
+    offers: idle ? offersNow(errand, words) : [],
     busy,
   };
 }

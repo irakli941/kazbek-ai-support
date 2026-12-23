@@ -1,19 +1,37 @@
 # What `istack check` runs before every merge, in order. Any command in any language:
 #   check <name>: <command>
+# Write the command itself, not the name of a script that holds it, such as one in package.json. A
+# PR that changes this file says why, and nobody asks when the script changes.
 # The formatter, given one file at a time. Claude Code runs it after each edit (`istack format-edited`):
 #   format: <command that formats the files named after it>
 # Files people see. A PR that changes one shows the changed screens, or says why not:
 #   screens: <folder or file>
+# Where the tests are. `istack prove` tells the test from the fix by it, and a PR that deletes a
+# test says why:
+#   tests: <folder or pattern>
+# Files that hold a rule, such as the linter's settings. A PR that changes one says why. This file,
+# .claude/settings.json and .githooks/ always count:
+#   guards: <file>
+# A check with nothing to do ends with exit code 77 and says why on its last line.
 
 # The rules this project is checked by. A newer istack still checks it the same way.
-istack: 1
+istack: 2
 
+# `istack merge` tests the newest main, so its packages must be there too. `uv run` installs the
+# Python ones by itself; npm doesn't.
+check packages: cd site && npm ci --loglevel=error --no-audit --no-fund
 check docs: istack docs
 check harness: istack doctor
 # This project's own guards, which istack doesn't know: the extra hard blocks, one heavy job at a time.
 check guards: harness/selftest
+tests: harness/selftest
+guards: harness/selftest
+guards: harness/heavy
+guards: harness/publish
+guards: harness/merge
 # The measurement run, readme and public-copy tools, with the chatbot's ruff and mypy and its own strict settings.
-check harness-lint: cd chatbot && uv run ruff check ../harness/overnight ../harness/readme-numbers ../harness/publish && uv run ruff format --check ../harness/overnight ../harness/readme-numbers ../harness/publish && uv run mypy --strict ../harness/overnight && uv run mypy --strict ../harness/readme-numbers && uv run mypy --strict ../harness/publish
+check harness-lint: cd chatbot && uv run ruff check ../harness/overnight ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py ../harness/readme-film ../harness/publish ../harness/merge && uv run ruff format --check ../harness/overnight ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py ../harness/readme-film ../harness/publish ../harness/merge && uv run mypy --strict ../harness/overnight && uv run mypy --strict ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py && uv run --with playwright==1.60.0 --with pillow mypy --strict ../harness/readme-film && uv run mypy --strict ../harness/publish && uv run mypy --strict ../harness/merge
+guards: harness/ruff.toml
 # Every README's badges, tables and charts are what the saved runs give (rule 8). It reads files only.
 check readme-numbers: harness/readme-numbers --check
 # What the public repo would get has no private detail, dead link or key; it builds in a temp folder and pushes nothing.
@@ -27,23 +45,36 @@ check format: cd chatbot && uv run ruff format --check
 check lint: cd chatbot && uv run ruff check && uv run lint-imports && npx --yes @biomejs/biome@2.6.11 lint --error-on-warnings
 check types: cd chatbot && uv run mypy
 check test: cd chatbot && uv run pytest -q
-# Stops a merge that makes search worse. It loads the search models, so it waits for its turn.
-check search: cd chatbot && ../harness/heavy uv run python -m chatbot.evals.gate
+# Stops a merge that makes search worse. It reads saved vectors, so no model runs and nothing waits.
+check search: cd chatbot && uv run python -m chatbot.evals.gate
 screens: chatbot/src/chatbot/web/static
+tests: chatbot/tests
+# Each pyproject.toml holds that part's ruff, mypy, pytest and import rules.
+guards: chatbot/pyproject.toml
+guards: chatbot/biome.json
+# What the search gate compares with, and how.
+guards: chatbot/evals/baseline.json
+guards: chatbot/evals/question-vectors.json
+guards: chatbot/src/chatbot/evals/gate.py
 
 check agent-format: cd agent && uv run ruff format --check
 check agent-lint: cd agent && uv run ruff check && uv run lint-imports
 check agent-types: cd agent && uv run mypy
 check agent-test: cd agent && uv run pytest -q
 check agent-replay: cd agent && uv run python -m agent.evals.replay
+tests: agent/tests
+guards: agent/pyproject.toml
 
 check quality-format: cd quality && uv run ruff format --check
 check quality-lint: cd quality && uv run ruff check && uv run lint-imports && npx --yes @biomejs/biome@2.6.11 lint --error-on-warnings
 check quality-types: cd quality && uv run mypy
 check quality-test: cd quality && uv run pytest -q
 screens: quality/src/quality/web/static
+tests: quality/tests
+guards: quality/pyproject.toml
+guards: quality/biome.json
 
-# The demo site (`cd site && npm ci` first). Biome checks the format and the lint in one go.
+# The demo site. Biome checks the format and the lint in one go.
 check site-lint: cd site && npm run --silent lint
 check site-types: cd site && npm run --silent types
 check site-test: cd site && npm test --silent
@@ -52,3 +83,10 @@ check site-build: cd site && npx vite build --logLevel error --outDir node_modul
 check site-tools: cd chatbot && uv run ruff check ../site/tools && uv run ruff format --check ../site/tools
 screens: site/src/web
 screens: site/index.html
+tests: site/tests
+guards: site/biome.jsonc
+guards: site/tsconfig.json
+# The site's checks call the commands in package.json, and vite.config.ts says which tests run.
+guards: site/package.json
+guards: site/vite.config.ts
+guards: site/tools/ruff.toml

@@ -16,6 +16,7 @@ def test_the_copy_is_marked_public_and_holds_the_saved_runs(tmp_path: Path) -> N
     write(tmp_path / "dashboard", BRAND)
     index = (tmp_path / "dashboard" / "index.html").read_text("utf-8")
     assert "data-public" in index
+    assert '<link rel="preload" href="measured.json"' in index
     measured = Measured.model_validate_json((tmp_path / "dashboard" / "measured.json").read_bytes())
     assert measured.models is not None
     assert (tmp_path / "dashboard" / "brand" / "brand.css").exists()

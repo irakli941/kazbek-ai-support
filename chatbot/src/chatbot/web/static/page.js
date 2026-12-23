@@ -32,7 +32,7 @@ function make(tag, props = {}, ...children) {
   return node;
 }
 
-// "8 GEL [1]." becomes text with a button for each mark, which opens that source.
+// "$8 [1]." becomes text with a button for each mark, which opens that source.
 function withMarks(text, sources) {
   return text.split(MARKS).map((part) => {
     const n = Number(MARK.exec(part)?.[1]);
@@ -86,9 +86,11 @@ function showWhy(answer, sources, question) {
     make("div", { className: "sheet" },
       make("p", { className: "big", lang: answer.lang }, answer.searched),
       make("p", { className: "small" }, text.searched[answer.how]),
-      make("h2", {}, text.closest(answer.passages.length)),
-      make("p", { className: "small" }, text.fits, cited ? ` ${text.pull}` : ""),
-      make("ol", { className: "fits" }, ...answer.passages.map((passage) => showFit(passage, panel))),
+      ...(answer.passages.length ? [
+        make("h2", {}, text.closest(answer.passages.length)),
+        make("p", { className: "small" }, text.fits, cited ? ` ${text.pull}` : ""),
+        make("ol", { className: "fits" }, ...answer.passages.map((passage) => showFit(passage, panel))),
+      ] : []),
       ...spent(answer)));
 }
 

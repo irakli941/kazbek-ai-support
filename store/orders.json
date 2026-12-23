@@ -9,13 +9,13 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "BOOT-KLDE",
           "quantity": 1,
-          "price_gel": 480,
+          "price_usd": 179,
           "size": "38"
         }
       ],
@@ -45,13 +45,13 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "JKT-BUDE",
           "quantity": 1,
-          "price_gel": 720,
+          "price_usd": 249,
           "size": "M"
         }
       ],
@@ -81,18 +81,18 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 8
+        "price_usd": 3
       },
       "lines": [
         {
           "sku": "LMP-900",
           "quantity": 1,
-          "price_gel": 190
+          "price_usd": 79
         },
         {
           "sku": "GAS-230",
           "quantity": 2,
-          "price_gel": 22
+          "price_usd": 8
         }
       ],
       "discount": null,
@@ -126,13 +126,13 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "PACK-GZA45",
           "quantity": 1,
-          "price_gel": 420
+          "price_usd": 159
         }
       ],
       "discount": null,
@@ -150,13 +150,13 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "TENT-MTA2",
           "quantity": 1,
-          "price_gel": 690
+          "price_usd": 249
         }
       ],
       "discount": null,
@@ -185,18 +185,18 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "MAT-BALIAIR",
           "quantity": 1,
-          "price_gel": 240
+          "price_usd": 119
         },
         {
           "sku": "PACK-GZA28",
           "quantity": 1,
-          "price_gel": 260
+          "price_usd": 99
         }
       ],
       "discount": null,
@@ -225,19 +225,19 @@
       "payment": "transfer",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "BOOT-KLDEALP",
           "quantity": 1,
-          "price_gel": 890,
+          "price_usd": 349,
           "size": "43"
         },
         {
           "sku": "FLC-TBILI",
           "quantity": 1,
-          "price_gel": 120,
+          "price_usd": 45,
           "size": "L",
           "sale": true
         }
@@ -257,13 +257,13 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 12
+        "price_usd": 5
       },
       "lines": [
         {
           "sku": "LMP-400",
           "quantity": 1,
-          "price_gel": 110
+          "price_usd": 39
         }
       ],
       "discount": null,
@@ -281,18 +281,18 @@
       "payment": "transfer",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "BAG-TOV0",
           "quantity": 1,
-          "price_gel": 320
+          "price_usd": 129
         },
         {
           "sku": "MAT-BALI",
           "quantity": 1,
-          "price_gel": 60
+          "price_usd": 25
         }
       ],
       "discount": null,
@@ -310,13 +310,13 @@
       "payment": "cash_on_delivery",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "BOOT-BILIK",
           "quantity": 1,
-          "price_gel": 310,
+          "price_usd": 119,
           "size": "38"
         }
       ],
@@ -346,18 +346,18 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 8
+        "price_usd": 3
       },
       "lines": [
         {
           "sku": "STV-ALO",
           "quantity": 1,
-          "price_gel": 140
+          "price_usd": 49
         },
         {
           "sku": "GAS-230",
           "quantity": 1,
-          "price_gel": 22
+          "price_usd": 8
         }
       ],
       "discount": null,
@@ -381,18 +381,18 @@
       "payment": "card",
       "delivery": {
         "method": "mountain",
-        "price_gel": 20
+        "price_usd": 8
       },
       "lines": [
         {
           "sku": "CRM-TOROLA",
           "quantity": 1,
-          "price_gel": 340
+          "price_usd": 149
         },
         {
           "sku": "POL-JOKHIC",
           "quantity": 1,
-          "price_gel": 270
+          "price_usd": 129
         }
       ],
       "discount": {
@@ -430,18 +430,18 @@
       "payment": "card",
       "delivery": {
         "method": "mountain",
-        "price_gel": 20
+        "price_usd": 8
       },
       "lines": [
         {
           "sku": "POT-SET",
           "quantity": 1,
-          "price_gel": 130
+          "price_usd": 45
         },
         {
           "sku": "GAS-230",
           "quantity": 1,
-          "price_gel": 22
+          "price_usd": 8
         }
       ],
       "discount": null,
@@ -470,13 +470,13 @@
       "payment": "transfer",
       "delivery": {
         "method": "mountain",
-        "price_gel": 20
+        "price_usd": 8
       },
       "lines": [
         {
           "sku": "TENT-MTA2W",
           "quantity": 1,
-          "price_gel": 1290
+          "price_usd": 549
         }
       ],
       "discount": {
@@ -498,19 +498,19 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "JKT-NISLI",
           "quantity": 1,
-          "price_gel": 590,
+          "price_usd": 279,
           "size": "S"
         },
         {
           "sku": "LMP-400",
           "quantity": 1,
-          "price_gel": 110
+          "price_usd": 39
         }
       ],
       "discount": {
@@ -543,13 +543,13 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 8
+        "price_usd": 3
       },
       "lines": [
         {
           "sku": "POT-SET",
           "quantity": 1,
-          "price_gel": 130
+          "price_usd": 45
         }
       ],
       "discount": null,
@@ -578,13 +578,13 @@
       "payment": "instalments",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "TENT-MTA3",
           "quantity": 1,
-          "price_gel": 840
+          "price_usd": 319
         }
       ],
       "discount": null,
@@ -602,18 +602,18 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 12
+        "price_usd": 5
       },
       "lines": [
         {
           "sku": "FLT-TSKARO",
           "quantity": 1,
-          "price_gel": 160
+          "price_usd": 45
         },
         {
           "sku": "GAS-230",
           "quantity": 3,
-          "price_gel": 22
+          "price_usd": 8
         }
       ],
       "discount": null,
@@ -642,13 +642,13 @@
       "payment": "gift_card",
       "delivery": {
         "method": "pickup",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "BAG-TOV10",
           "quantity": 1,
-          "price_gel": 780
+          "price_usd": 299
         }
       ],
       "discount": null,
@@ -672,13 +672,13 @@
       "payment": "card",
       "delivery": {
         "method": "standard",
-        "price_gel": 0
+        "price_usd": 0
       },
       "lines": [
         {
           "sku": "FLC-TBILI",
           "quantity": 2,
-          "price_gel": 180,
+          "price_usd": 69,
           "size": "M"
         }
       ],

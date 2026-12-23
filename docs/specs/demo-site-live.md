@@ -1,5 +1,5 @@
 # The demo site: today's numbers and other visitors' lights
-Status: built, and on the public page since 22 Dec 2026
+Status: tested live on 22 Dec 2026, on the public page in Chrome, all but the dollars, which the reply gave as 0
 
 The page's side of the live numbers (`live-numbers.md`, on the live-chat thread's branch), step 4 of [the demo site](demo-site.md). The live-chat thread builds `GET /api/live`; this page draws it.
 

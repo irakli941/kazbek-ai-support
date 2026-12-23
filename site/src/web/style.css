@@ -1,3 +1,7 @@
+/* Colours and controls come from the brand. */
+@import "../../../store/brand/brand.css";
+@import "./links.css";
+
 @font-face {
   font-family: "Google Sans";
   src: url(/fonts/google-sans-latin.woff2) format("woff2");
@@ -15,15 +19,7 @@
   unicode-range: U+10A0-10FF, U+1C90-1CBA, U+1CBD-1CBF;
 }
 
-/* The brand's colours, from the Look section of docs/product.md, and the night they sit in. */
 :root {
-  --ink: #141516;
-  --stone: #ece8df;
-  --rust: #bd4f18;
-  --night: #0d0e0f;
-  --rock: #7f8388;
-  --ember: #e8703a;
-  --edge: clamp(20px, 3.2vw, 44px);
   color-scheme: dark;
 }
 
@@ -36,7 +32,7 @@ body {
   height: 100%;
   margin: 0;
   background: var(--night);
-  color: var(--stone);
+  color: var(--snow);
   font-family: "Google Sans", system-ui, sans-serif;
   overflow: hidden;
 }
@@ -58,13 +54,20 @@ body {
 
 .brand {
   position: fixed;
-  top: var(--edge);
+  top: 20px;
   left: var(--edge);
   pointer-events: none;
+  view-transition-name: logo;
+}
+@media (max-width: 899px) {
+  .brand {
+    top: 16px;
+  }
 }
 .brand img {
   display: block;
-  height: clamp(20px, 2.1vw, 28px);
+  width: auto;
+  height: 28px;
 }
 
 .foot {
@@ -135,7 +138,7 @@ body.still-picture {
   font-size: 14px;
   font-weight: 600;
   color: var(--night);
-  background: var(--stone);
+  background: var(--snow);
   border: 0;
   border-radius: 999px;
   padding: 9px 18px;
@@ -146,7 +149,7 @@ body.still-picture {
   display: none;
 }
 .retry:focus-visible {
-  outline: 2px solid var(--stone);
+  outline: 2px solid var(--snow);
   outline-offset: 3px;
 }
 
@@ -172,7 +175,7 @@ body.still-picture {
 }
 .credit a:hover,
 .credit a:focus-visible {
-  color: var(--stone);
+  color: var(--snow);
   text-decoration: underline;
   text-underline-offset: 2px;
 }

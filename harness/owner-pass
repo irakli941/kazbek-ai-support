@@ -1,0 +1,36 @@
+#!/bin/sh
+# Lets the owner's browser past the live demo's hourly limits (docs/specs/owner-pass.md).
+#   harness/owner-pass new    makes a new pass and gives it to the site; the old one stops working
+#   harness/owner-pass open   hands it to the default browser, once for each browser
+# The pass is never printed. It is kept in one file that only this user can read.
+set -eu
+umask 077
+folder="$HOME/.config/kazbek"
+pass="$folder/owner-pass"
+page="$folder/owner.html"
+site="https://kazbek.iraklishelia941.workers.dev"
+here=$(cd "$(dirname "$0")/.." && pwd)
+
+case "${1:-}" in
+new)
+  mkdir -p "$folder"
+  openssl rand -hex 32 | tr -d '\n' >"$pass.new"
+  cd "$here/site"
+  WRANGLER_SEND_METRICS=false npx --yes wrangler@4.176.1 secret put ownerPass <"$pass.new"
+  mv "$pass.new" "$pass"
+  # A form posts it: in an address it would stay in the browser's history and in logs.
+  cat >"$page" <<PAGE
+<!doctype html><meta charset="utf-8"><title>Kazbek</title>
+<form method="post" action="$site/api/owner"><input type="hidden" name="pass" value="$(cat "$pass")"></form>
+<script>document.forms[0].submit()</script>
+PAGE
+  ;;
+open)
+  [ -f "$page" ] || { echo "No pass on this computer yet: harness/owner-pass new" >&2; exit 1; }
+  open "$page"
+  ;;
+*)
+  sed -n '2,5p' "$0" >&2
+  exit 2
+  ;;
+esac

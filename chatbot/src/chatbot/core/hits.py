@@ -16,5 +16,5 @@ class Places:
 @dataclass(frozen=True, slots=True)
 class Hit:
     passage: Passage
-    score: float  # the reranker's, from 0 to 1
+    score: float  # how near its meaning is to the question's, from 0 to 1
     places: Places = Places()

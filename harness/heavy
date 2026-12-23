@@ -3,7 +3,7 @@
 # computer never freezes (ADR 0010).
 #   harness/heavy [--needs <GB>] <command...>      waits for its turn and for free memory, then runs
 #   harness/heavy --hook                           for Claude Code: refuses a heavy command without it
-# Heavy: an eval run, building embeddings, a browser test suite. No chat model runs on this Mac.
+# Heavy: a browser test suite, and the measurement run. No AI model runs on this Mac.
 use strict;
 use warnings;
 use IO::Socket::INET;
@@ -91,9 +91,9 @@ sub hook {
   return 0 unless $command =~ m{
     (?:^|[;&|(\n])\s*
     (?:(?:nohup|time|exec|env|timeout\s+\S+|uv\s+run|npx|\w+=\S*|-\S+(?:\s+(?!python|mlx_lm|playwright)[^\s-]\S*)?)\s+)*
-    (?:mlx_lm\.server | (?:\S*/)?python3?\s+-m\s+(?:mlx_lm\b|\w+\.evals\.) | playwright\s+test)
+    (?:mlx_lm\.server | (?:\S*/)?python3?\s+-m\s+mlx_lm\b | playwright\s+test)
   }x;
   print STDERR "This is a heavy job, and two at once freeze the owner's Mac (ADR 0010). Put harness/heavy in front of it:\n"
-    . "  harness/heavy <command>. No chat model runs on this Mac: every one is hosted.\n";
+    . "  harness/heavy <command>. No AI model runs on this Mac: every one is hosted.\n";
   return 2;
 }

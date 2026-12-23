@@ -20,7 +20,7 @@ Two MCP servers, each its own process:
 The page is one screen: the chat, the support desk with waiting refunds, and the list of what the agent did. It is on paper, from the shop's [identity](../../store/brand/README.md).
 
 ## Rules it must follow
-- Money is whole tetri, never fractions.
+- Money is whole cents, never fractions.
 - Idempotent: every change has a unique key, saved with its answer. The same call again gives that answer and changes nothing. Approve twice pays once.
 - All refunds of an order together never exceed what was paid for it, and the delivery price comes back once. A property test proves both.
 - Everything from outside, including the model's arguments, is checked at the edge.

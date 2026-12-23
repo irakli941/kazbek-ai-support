@@ -1,5 +1,6 @@
 """One message of the customer, from the moment it arrives to the reply."""
 
+import json
 from collections.abc import AsyncGenerator, Awaitable, Callable, Mapping, Sequence
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import dataclass, field
@@ -7,13 +8,14 @@ from pathlib import Path
 
 from mcp import StdioServerParameters
 from mcp.server import MCPServer
-from pydantic import JsonValue
+from pydantic import JsonValue, TypeAdapter
 
+from agent.core.facts import NOT_SENT, unfounded
 from agent.core.instructions import Wording, agent_instructions
 from agent.core.privacy import Marks, without_cards
 from agent.core.shop import Customer
 from agent.core.wording import language_of, no_person, over_limit
-from agent.services.chat_models import Message, Model, ModelError, asked_by
+from agent.services.chat_models import Message, Model, ModelError, ToolCall, asked_by
 from agent.services.conversations import (
     Conversation,
     Waiting,
@@ -26,6 +28,7 @@ from agent.services.database import Database, write_log
 from agent.services.files import ShopFiles
 from agent.services.gateway import Gateway
 from agent.services.loop import (
+    MADE_UP,
     Brain,
     Done,
     Limits,
@@ -38,6 +41,7 @@ from agent.services.loop import (
 from agent.services.research import WithLibrary, WithResearch
 from agent.services.toolbox import Question, Result, Toolbox, Tools, open_toolbox, server_command
 
+_CALLS = TypeAdapter(list[ToolCall])
 _BUSY = "still answering the last message"
 _SAID_NO = (
     "The customer pressed no, so nothing was changed. Say that it stays as it is. "
@@ -173,7 +177,7 @@ class Agent:
                 if talk.waiting:  # for the customer's yes, not for us
                     return None
                 messages = [system, *talk.messages]
-                end = await run_loop(brain, messages, tools, self.limits)
+                end = await _founded(brain, messages, tools, self.limits)
             except ModelError as error:
                 talk.messages = _whole(messages[1:])
                 failure = error
@@ -249,6 +253,72 @@ def _whole(messages: list[Message]) -> list[Message]:
     return messages
 
 
+async def _founded(
+    brain: Brain, messages: list[Message], tools: Tools, limits: Limits
+) -> Done | Waiting | OverLimit:
+    """Holds back a reply with an order or amount nobody gave. The model gets one more try, and
+    then a person answers. What was made up is kept in the log only: in the conversation it would
+    count next time as something that was said."""
+    end = await run_loop(brain, messages, tools, limits)
+    made_up = _made_up(messages, tools, end)
+    if not made_up:
+        return end
+    _hold_back(brain, messages, end, made_up)
+    correction: Message = {"role": "user", "content": NOT_SENT.format(facts=", ".join(made_up))}
+    messages.append(correction)
+    try:
+        end = await run_loop(brain, messages, tools, limits)
+    finally:
+        messages.remove(correction)
+    made_up = _made_up(messages, tools, end)
+    if not made_up:
+        return end
+    _hold_back(brain, messages, end, made_up)
+    return OverLimit(MADE_UP)
+
+
+def _made_up(
+    messages: Sequence[Message], tools: Tools, end: Done | Waiting | OverLimit
+) -> list[str]:
+    if not isinstance(end, Done):
+        return []
+
+    def said_by(*roles: str) -> list[str]:
+        return [str(message.get("content")) for message in messages if message["role"] in roles]
+
+    # After the customer's no, the tool's answer names no order: the question to it does. An
+    # amount there proves nothing, because the model wrote it.
+    asked = [
+        call.function.arguments
+        for message in messages
+        for call in _CALLS.validate_python(message.get("tool_calls") or [])
+    ]
+    return unfounded(
+        end.text,
+        shop=[*said_by("system", "tool"), json.dumps(tools.specs, ensure_ascii=False)],
+        customer=said_by("user"),
+        orders=asked,
+    )
+
+
+def _hold_back(
+    brain: Brain, messages: list[Message], end: Done | Waiting | OverLimit, made_up: list[str]
+) -> None:
+    messages.pop()
+    text = end.text if isinstance(end, Done) else ""
+    brain.note("system", "reply held back", {"text": text, "made_up": [*made_up]})
+
+
+def _has_ticket(messages: Sequence[Message]) -> bool:
+    """Whether a person was already called since the customer last wrote."""
+    for message in reversed(messages):
+        if message["role"] == "user":
+            return False
+        if message["role"] == "tool" and '"ticket"' in str(message.get("content")):
+            return True
+    return False
+
+
 async def _do_confirmed(talk: Conversation, waiting: Waiting, tools: Tools, brain: Brain) -> None:
     result = await tools.call(waiting.name, waiting.arguments, waiting.key, agreed=waiting.question)
     if isinstance(result, Question):  # the facts changed since: ask about the new ones
@@ -277,6 +347,10 @@ async def _finish(
             return ""
         case OverLimit(limit):
             brain.note("system", "limit reached", {"limit": limit})
+            if _has_ticket(talk.messages):
+                text = over_limit(talk.lang)
+                talk.messages.append({"role": "assistant", "content": text})
+                return text
             summary = "The assistant reached its limit. Please read the conversation."
             ticket = await tools.call(
                 "ask_a_person", {"topic": "other", "summary": summary}, f"{talk.id}/{talk.turn}"

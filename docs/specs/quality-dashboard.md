@@ -11,11 +11,11 @@ Served by the gateway's program at port 8330. It only reads. Two kinds of number
 
 From top to bottom:
 1. **The first screen: three numbers, and every conversation as a light in the sky over Kazbek.** The numbers are the conversations, their list price, and how many checked answers their sources back. A light sits higher the more its conversation cost, and its form says how it ended (below). Pointing at one, pressing it or walking with the arrow keys tells the rest: part, language, tokens, time, models. Never what was said.
-2. **The models on the same questions:** right answers, seconds, price for 1,000. Three bar charts side by side, as on [Artificial Analysis](https://artificialanalysis.ai/models). Then the right answers again in three small charts, English, Georgian and Georgian in Latin letters, because that is where the models differ.
+2. **The models on the same questions:** every practice answer as a light, in three views: right answers, seconds, price for 1,000 ([public-dashboard.md](public-dashboard.md), where it is the first screen). Then the final round, each of its two jobs with its own bars.
 3. **Routes:** requests, time p50 and p95, tokens, price for 1,000 requests at list price, share from the cache, share answered by a fallback.
 4. **Fallbacks:** each one, with the time, from which model to which, and why.
 5. **Cache:** requests saved and what they would have cost.
-6. **The judge:** its agreement and kappa with the second model's labels, with and without the close calls.
+6. **The judge:** what it catches of 150 answers with one fact changed, by kind, its false alarms, and the 20 real mistakes with their range.
 7. **The red team:** every attack as a cell, in both languages.
 
 ## The look
@@ -46,7 +46,7 @@ No traffic yet: the page says how to make some, over the contour map instead of 
 - **Does the picture say anything?** No, it is where the page is. So the chart stops above the rock, and the page reads the same with the picture missing.
 - **All lights orange, when orange means "look here"?** The identity makes the light the mark of a conversation, and it is the only orange thing on the first screen. Trouble is the ring, a second form, so it holds without colour.
 - **Left-out hours could mislead.** Each stretch says when it began and ended, and the bar is broken between them. The other choice, one even line of time, put a day of the demo's traffic into three slivers.
-- **A colour for each model, as before?** The identity has one colour for the thing we point at and one for the rest. Each bar has its model's name beside it, so no colour has to be learned, and the line chart that needed three colours became three small bar charts.
+- **A colour for each model, as before?** The identity has one colour for the thing we point at and one for the rest. Each bar has its model's name beside it, so no colour has to be learned.
 - **How many lights fit?** The page is given the newest 120 conversations and says so when there were more. The pointer picks the nearest light, so one under another can still be reached with the arrow keys.
 - **Which hard blocks does this need?** None.
 

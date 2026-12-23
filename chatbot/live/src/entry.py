@@ -7,7 +7,7 @@ import asyncio
 import json
 import time
 
-from js import JSON
+from js import JSON, URL
 from pyodide.ffi import JsException, JsProxy, run_sync
 from shop_data import PAGES, VECTORS
 from workers import DurableObject, Response, WorkerEntrypoint
@@ -30,8 +30,8 @@ class Chat(DurableObject):
         vectors = unpack_vectors(VECTORS, len(SHOP))
         self.chat = live_chat(SHOP, vectors, self._embed, self._run, self._sql)
 
-    async def ask(self, body, address):
-        reply = self.chat.ask(body, address, time.time())
+    async def ask(self, body, address, owner):
+        reply = self.chat.ask(body, address, time.time(), owner=owner)
         return json.dumps([reply.status, reply.body, dict(reply.headers)])
 
     async def numbers(self):
@@ -73,6 +73,8 @@ class Default(WorkerEntrypoint):
         if refused:
             return Response("", status=refused)
         address = sent.get("cf-connecting-ip") or ""
-        status, body, headers = json.loads(await chat.ask(await request.text(), address))
+        # Only the site's Worker uses this name, for whoever has the owner's pass.
+        owner = URL.new(request.url).hostname == "kazbek-owner"
+        status, body, headers = json.loads(await chat.ask(await request.text(), address, owner))
         kept = {"Content-Type": "application/json", "Cache-Control": "no-store"}
         return Response(body, status=status, headers=headers | kept)

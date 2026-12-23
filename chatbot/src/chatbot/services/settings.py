@@ -7,7 +7,6 @@ from pydantic import NonNegativeInt, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from chatbot.services.chat_models import (
-    AI_GATEWAY,
     NO_THINKING,
     OWN_WORDS,
     PRICES,
@@ -42,6 +41,9 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr = SecretStr("")
     cloudflare_api_token: SecretStr = SecretStr("")
     cloudflare_account_id: str = ""
+    # An AI Gateway of yours, for its daily spending stop (docs/specs/ai-spend-stop.md). Cloudflare
+    # refuses a name the account doesn't have, so nobody else gets ours.
+    cloudflare_gateway: str = ""
     hosted_model: str = ""  # chosen by the key when empty
     gateway_url: str = ""  # the quality part. When set, it asks every model for us
     gateway_key: SecretStr = SecretStr("kazbek-on-this-computer")
@@ -63,7 +65,7 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _keys_that_fit(self) -> Self:
-        if self._has_cloudflare != bool(self.cloudflare_account_id):
+        if self.has_cloudflare != bool(self.cloudflare_account_id):
             message = "Set both CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, or neither."
             raise ValueError(message)
         if self.hosted_model and not self.hosted().key:
@@ -72,11 +74,20 @@ class Settings(BaseSettings):
         return self
 
     @property
-    def _has_cloudflare(self) -> bool:
+    def has_cloudflare(self) -> bool:
         return bool(self.cloudflare_api_token.get_secret_value())
 
+    @property
+    def _through_the_gateway(self) -> dict[str, str]:
+        return {"cf-aig-gateway-id": self.cloudflare_gateway} if self.cloudflare_gateway else {}
+
+    @property
+    def cloudflare_headers(self) -> dict[str, str]:
+        key = self.cloudflare_api_token.get_secret_value()
+        return {"Authorization": f"Bearer {key}"} | self._through_the_gateway
+
     def _model_for_the_key(self) -> str:
-        only_cloudflare = self._has_cloudflare and not self.gemini_api_key.get_secret_value()
+        only_cloudflare = self.has_cloudflare and not self.gemini_api_key.get_secret_value()
         return _GEMMA if only_cloudflare else _GEMINI_MODEL
 
     def hosted(self, model: str | None = None) -> ChatModel:
@@ -91,7 +102,7 @@ class Settings(BaseSettings):
                 key=key,
                 options=OWN_WORDS.get(name, NO_THINKING),
                 price=PRICES.get(name),
-                headers=AI_GATEWAY,
+                headers=self._through_the_gateway,
                 thinks=THINKS.get(name, 0),
             )
         key = self.gemini_api_key.get_secret_value()

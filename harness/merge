@@ -1,0 +1,182 @@
+#!/usr/bin/env -S uv run --no-project --script
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""Merges this branch into the main of this Mac, without GitHub (ADR 0020).
+
+    harness/merge <page.md>    the page is what a pull request would say: `# Title`, then the
+                               sections of docs/adr/0020-one-repo-on-github.md
+
+It brings main into the branch, holds the page to its rules, runs every check, and merges exactly
+the commit that passed. The page and the checks' summary become the message of the merge.
+"""
+
+import fcntl
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ALWAYS_GUARDS = ("harness/checks", "harness/merge", ".claude/settings.json", ".githooks")
+SECTIONS = ("Why", "What changed", "Proof")
+COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
+REVIEW = re.compile(r"^## Review[ \t]*$(.*?)(?=^## |\Z)", re.DOTALL | re.MULTILINE)
+FINDING = re.compile(r"^[-*+][ \t]+.*", re.MULTILINE)
+ANSWERED = re.compile(r"[-*+][ \t]+(fixed|later|dismissed): *[^\s<]", re.IGNORECASE)
+NONE_FOUND = re.compile(r"^([-*+][ \t]+)?no findings\b", re.IGNORECASE | re.MULTILINE)
+FIX = re.compile(r"(bug ?)?fix(es|ed)?\b", re.IGNORECASE)
+
+
+class RefusalError(Exception):
+    pass
+
+
+def git(*args: str, cwd: Path) -> str:
+    done = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=False)
+    if done.returncode != 0:
+        msg = f"git {args[0]}: {(done.stderr or done.stdout).strip()}"
+        raise RefusalError(msg)
+    return done.stdout.strip()
+
+
+def listed(root: Path, kind: str) -> list[str]:
+    """The paths after `guards:`, `screens:` or `tests:` in harness/checks."""
+    lines = (root / "harness/checks").read_text(encoding="utf-8").splitlines()
+    return [line.split(":", 1)[1].strip() for line in lines if line.startswith(f"{kind}:")]
+
+
+def changed(root: Path, *paths: str, only: str = "ACDMRT") -> list[str]:
+    diff = ("diff", "--name-only", f"--diff-filter={only}", "main...HEAD", "--")
+    return git(*diff, *paths, cwd=root).splitlines()
+
+
+def says(body: str, name: str) -> bool:
+    return re.search(rf"^{name}: *[^\s<]", body, re.MULTILINE) is not None
+
+
+def proven(root: Path, common: Path) -> bool:
+    commits = git("rev-list", "main..HEAD", cwd=root).splitlines()
+    return any((common / "istack/proofs" / commit).exists() for commit in commits)
+
+
+def reviewed(body: str) -> bool:
+    section = REVIEW.search(body)
+    if section is None:
+        return False
+    findings = FINDING.findall(section[1])
+    if not findings:
+        return NONE_FOUND.search(section[1]) is not None
+    return all(ANSWERED.match(line) or NONE_FOUND.match(line) for line in findings)
+
+
+def problems(root: Path, common: Path, title: str, body: str) -> list[str]:
+    found = [
+        f"The page has no `## {name}`."
+        for name in SECTIONS
+        if not re.search(rf"^## {name}[ \t]*\n+(?!## )\S", body, re.MULTILINE)
+    ]
+    if changed(root, ".", ":(exclude)docs") and not reviewed(body):
+        found.append(
+            "Run /code-review, then answer each finding under `## Review`: "
+            "`- fixed: ...`, `- later: ...` or `- dismissed: ...`. With none: `No findings`."
+        )
+    guards = changed(root, *ALWAYS_GUARDS, *listed(root, "guards"))
+    tests = listed(root, "tests")
+    guards += [f"{path} (deleted)" for path in changed(root, *tests, only="D")] if tests else []
+    if guards and not says(body, "Guards changed"):
+        found.append(f"Write `Guards changed: <why>` for {', '.join(guards)}.")
+    paths = listed(root, "screens")
+    screens = changed(root, *paths) if paths else []
+    if screens and not says(body, "Screens looked at") and not says(body, "No screenshots"):
+        found.append(
+            "Write `Screens looked at: <which, and what you saw>` or `No screenshots: <why>` "
+            f"for {', '.join(screens)}."
+        )
+    if FIX.match(title) and not says(body, "No failing test") and not proven(root, common):
+        found.append("Run `istack prove <command of the test>`, or write `No failing test: <why>`.")
+    return found
+
+
+def main_checkout(root: Path) -> Path:
+    for entry in git("worktree", "list", "--porcelain", cwd=root).split("\n\n"):
+        lines = entry.splitlines()
+        if "branch refs/heads/main" in lines:
+            return Path(lines[0].removeprefix("worktree "))
+    msg = "No folder has main checked out. Run `git checkout main` in the project's own folder."
+    raise RefusalError(msg)
+
+
+def must_be_clean(folder: Path) -> None:
+    left = git("status", "--porcelain", "--untracked-files=normal", cwd=folder)
+    if left:
+        msg = f"Not everything is committed in {folder}:\n{left}"
+        raise RefusalError(msg)
+
+
+def bring_main_in(root: Path) -> None:
+    try:
+        git("merge", "--no-edit", "main", cwd=root)
+    except RefusalError as clash:
+        subprocess.run(["git", "merge", "--abort"], cwd=root, capture_output=True, check=False)
+        msg = f"main and this branch don't fit. Run `git merge main`, settle it, commit.\n{clash}"
+        raise RefusalError(msg) from clash
+
+
+def checks(root: Path) -> str:
+    with subprocess.Popen(["istack", "check"], cwd=root, stdout=subprocess.PIPE, text=True) as run:
+        output = ""
+        for line in run.stdout or ():
+            print(line, end="", flush=True)
+            output += line
+    if run.returncode != 0:
+        msg = "A check failed."
+        raise RefusalError(msg)
+    return output[output.rindex("## Local checks") :].strip()
+
+
+def merge(page: Path) -> str:
+    root = Path(git("rev-parse", "--show-toplevel", cwd=Path.cwd()))
+    if git("branch", "--show-current", cwd=root) in {"", "main"}:
+        msg = "Run this in the checkout of the branch to merge."
+        raise RefusalError(msg)
+    title, _, body = page.read_text(encoding="utf-8").strip().partition("\n")
+    if not title.startswith("# "):
+        msg = "The page starts with `# Title`."
+        raise RefusalError(msg)
+    title, body = title[2:].strip(), COMMENT.sub("", body).strip()
+    common = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir", cwd=root))
+    home = main_checkout(root)
+    with (common / "harness-merge.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        must_be_clean(root)
+        must_be_clean(home)
+        bring_main_in(root)
+        if found := problems(root, common, title, body):
+            raise RefusalError("\n".join(found))
+        base, tested = git("rev-parse", "main", "HEAD", cwd=root).splitlines()
+        summary = checks(root)
+        must_be_clean(root)
+        must_be_clean(home)
+        if git("rev-parse", "main", "HEAD", cwd=root).splitlines() != [base, tested]:
+            msg = "main or this branch moved while the checks ran. Run this again."
+            raise RefusalError(msg)
+        message = f"{title}\n\n{body}\n\n{summary}\n"
+        # `verbatim`: the page's own headings start with #, which git would drop as comments.
+        git("merge", "--no-ff", "--cleanup=verbatim", "-m", message, tested, cwd=home)
+    return title
+
+
+def main() -> int:
+    if len(sys.argv) != 2:  # noqa: PLR2004 - the program's name and the page
+        print("usage: harness/merge <page.md>", file=sys.stderr)
+        return 2
+    try:
+        print(f"\nMerged into main: {merge(Path(sys.argv[1]))}")
+    except (RefusalError, OSError) as why:
+        print(f"Not merged: {why}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

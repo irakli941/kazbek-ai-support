@@ -8,5 +8,7 @@
   "assets": { "directory": "dist", "binding": "assets", "run_worker_first": ["/api/*"] },
   "workers_dev": true,
   "preview_urls": false,
+  // Every /api/ request of one visitor, in one place of Cloudflare's (docs/specs/request-limit.md).
+  "ratelimits": [{ "name": "requests", "namespace_id": "8301", "simple": { "limit": 240, "period": 60 } }],
   "services": [{ "binding": "chat", "service": "kazbek-chat" }, { "binding": "agent", "service": "kazbek-agent" }]
 }

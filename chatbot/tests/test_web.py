@@ -17,13 +17,14 @@ from chatbot.services.chat_models import ChatModel, Price
 from chatbot.services.settings import Settings
 from chatbot.web.app import create_app
 
-PRICE = Passage("ship#price", "en", "Delivery", "Price", "It costs 8 GEL.", ("ship#price",))
+PRICE = Passage("ship#price", "en", "Delivery", "Price", "It costs $8.", ("ship#price",))
 TIME = Passage("ship#time", "en", "Delivery", "Time", "It takes 2 days.", ("ship#time",))
 
 
 def page(answer: httpx.Response, *, score: float = 0.9, **settings: object) -> TestClient:
     def search(question: str, lang: Lang) -> Sequence[Hit]:  # noqa: ARG001 - the shape of a search
-        return [Hit(PRICE, score, Places(2, None)), Hit(TIME, score / 2, Places(1, 1))]
+        hits = [Hit(PRICE, score, Places(2, None)), Hit(TIME, score / 2, Places(1, 1))]
+        return hits if score else []
 
     transport = httpx.MockTransport(lambda _: answer)
     model = ChatModel("fake", "http://x", 1, price=Price(0.1, 0.3), transport=transport)
@@ -38,14 +39,14 @@ def says(text: str, **usage: int) -> httpx.Response:
 
 
 def test_an_answer_comes_with_the_passage_it_is_from() -> None:
-    told = page(says("8 GEL [1].")).post("/api/ask", json={"question": "How much?"}).json()
+    told = page(says("$8 [1].")).post("/api/ask", json={"question": "How much?"}).json()
     assert told["kind"] == "answer"
-    assert told["text"] == "8 GEL [1]."
+    assert told["text"] == "$8 [1]."
     price, time = told["passages"]
     assert price == {
         "id": "ship#price",
         "title": "Delivery: Price",
-        "text": "It costs 8 GEL.",
+        "text": "It costs $8.",
         "lang": "en",
         "score": 0.9,
         "by_keywords": 2,
@@ -57,14 +58,14 @@ def test_an_answer_comes_with_the_passage_it_is_from() -> None:
 
 
 def test_the_model_its_tokens_and_their_list_price_are_told() -> None:
-    answer = page(says("8 GEL [1].", prompt_tokens=600, completion_tokens=40))
+    answer = page(says("$8 [1].", prompt_tokens=600, completion_tokens=40))
     model = answer.post("/api/ask", json={"question": "How much?"}).json()["model"]
     assert (model["name"], model["tokens_read"], model["tokens_written"]) == ("fake", 600, 40)
     assert model["dollars"] == pytest.approx(0.000072)
 
 
 def test_thinking_that_only_the_total_counts_is_paid_for_too() -> None:
-    answer = page(says("8 GEL [1].", prompt_tokens=600, completion_tokens=40, total_tokens=840))
+    answer = page(says("$8 [1].", prompt_tokens=600, completion_tokens=40, total_tokens=840))
     model = answer.post("/api/ask", json={"question": "How much?"}).json()["model"]
     assert model["tokens_written"] == 240
     assert model["dollars"] == pytest.approx(0.000132)
@@ -72,7 +73,7 @@ def test_thinking_that_only_the_total_counts_is_paid_for_too() -> None:
 
 def test_unknown_tokens_have_no_price() -> None:
     """Zero dollars would be a made-up number."""
-    told = page(says("8 GEL [1].")).post("/api/ask", json={"question": "How much?"}).json()
+    told = page(says("$8 [1].")).post("/api/ask", json={"question": "How much?"}).json()
     assert told["model"]["dollars"] is None
 
 
@@ -84,13 +85,13 @@ def test_an_answer_without_one_passage_is_built_from_the_others() -> None:
 
 def test_leaving_out_something_that_was_not_found_is_refused() -> None:
     question = {"question": "How much?", "without": "returns#window"}
-    assert page(says("8 GEL [1].")).post("/api/ask", json=question).status_code == 422
+    assert page(says("$8 [1].")).post("/api/ask", json=question).status_code == 422
 
 
 def test_i_dont_know_names_no_model_when_none_was_asked() -> None:
-    told = page(says("8 GEL [1]."), score=0).post("/api/ask", json={"question": "Mars?"}).json()
+    told = page(says("$8 [1]."), score=0).post("/api/ask", json={"question": "Mars?"}).json()
     assert (told["kind"], told["model"]) == ("unknown", None)
-    assert [p["cited"] for p in told["passages"]] == [None, None]
+    assert told["passages"] == []
 
 
 def test_a_failing_model_is_an_error_and_not_i_dont_know() -> None:
@@ -98,9 +99,9 @@ def test_a_failing_model_is_an_error_and_not_i_dont_know() -> None:
     assert answer.status_code == 503
 
 
-@pytest.mark.parametrize("question", ["ra ghirs? 900 lari", "რა ღირს? 900 ლარი"])
+@pytest.mark.parametrize("question", ["ra ghirs? 900 dolari", "რა ღირს? 900 დოლარი"])
 def test_a_dictated_price_is_dropped_in_both_alphabets(question: str) -> None:
-    told = page(says("900 ლარი [1].")).post("/api/ask", json={"question": question}).json()
+    told = page(says("900 დოლარი [1].")).post("/api/ask", json={"question": question}).json()
     assert (told["how"] == "georgian", told["kind"]) == (question.isascii(), "unknown")
 
 
@@ -119,13 +120,13 @@ def test_a_busy_model_is_worth_another_try() -> None:
 
 @pytest.mark.parametrize("question", ["", "   ", "a" * 501])
 def test_an_empty_or_very_long_question_is_refused(question: str) -> None:
-    answer = page(says("8 GEL [1].")).post("/api/ask", json={"question": question})
+    answer = page(says("$8 [1].")).post("/api/ask", json={"question": question})
     assert answer.status_code == 422
 
 
 def test_the_demo_limit_says_when_to_come_back_and_asks_no_model() -> None:
     demo = page(
-        says("8 GEL [1]."),
+        says("$8 [1]."),
         demo_per_visitor_hour=1,
         demo_per_day=10,
         visitor_header="X-Visitor",
@@ -143,7 +144,7 @@ def test_the_demo_limit_says_when_to_come_back_and_asks_no_model() -> None:
 def test_asking_without_a_passage_counts_against_the_same_limits(
     per_hour: int, per_day: int
 ) -> None:
-    demo = page(says("8 GEL [1]."), demo_per_visitor_hour=per_hour, demo_per_day=per_day)
+    demo = page(says("$8 [1]."), demo_per_visitor_hour=per_hour, demo_per_day=per_day)
     first, again = {"question": "How much?"}, {"question": "How much?", "without": "ship#time"}
     statuses = [demo.post("/api/ask", json=body).status_code for body in (first, again, again)]
     assert statuses == [200, 200, 429]
@@ -159,7 +160,7 @@ def test_one_demo_limit_alone_is_refused_at_the_start(only: str) -> None:
 def test_an_address_the_visitor_made_up_does_not_reset_the_limit() -> None:
     """A proxy adds the real address after whatever the visitor sent."""
     demo = page(
-        says("8 GEL [1]."), demo_per_visitor_hour=1, demo_per_day=10, visitor_header="X-Visitor"
+        says("$8 [1]."), demo_per_visitor_hour=1, demo_per_day=10, visitor_header="X-Visitor"
     )
     statuses = [
         demo.post(
@@ -173,7 +174,7 @@ def test_an_address_the_visitor_made_up_does_not_reset_the_limit() -> None:
 def test_an_address_on_a_line_of_its_own_does_not_reset_the_limit_either() -> None:
     """Some proxies add a second header line and leave the visitor's own in front of it."""
     demo = page(
-        says("8 GEL [1]."), demo_per_visitor_hour=1, demo_per_day=10, visitor_header="X-Visitor"
+        says("$8 [1]."), demo_per_visitor_hour=1, demo_per_day=10, visitor_header="X-Visitor"
     )
     statuses = [
         demo.post(

@@ -59,7 +59,9 @@ describe("what the public page does live", () => {
 
   it("says the stops' answers are saved whenever they are", () => {
     const { en } = WORDS;
-    expect(underFor({ ...PUBLIC, chat: true, testing: false }, en)).toBe(en.underTyping);
+    expect(underFor({ ...PUBLIC, chat: true, agent: false, testing: false }, en)).toBe(en.underTyping);
+    // The refund is the one question at a stop that is answered live.
+    expect(underFor({ ...PUBLIC, chat: true, agent: true, testing: false }, en)).toBe(en.underRefund);
     expect(underFor({ ...PUBLIC, chat: false, testing: false }, en)).toBe(en.underSaved);
     expect(underFor(switchesFor("?ask"), en)).toBe(en.under);
   });

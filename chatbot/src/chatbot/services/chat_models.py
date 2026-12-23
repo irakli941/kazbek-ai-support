@@ -11,8 +11,9 @@ import httpx
 from pydantic import BaseModel, StringConstraints, ValidationError
 
 _WAIT_AND_ASK_AGAIN = {408, 429}
-# A free allowance that only a new day brings back. Cloudflare says "daily", Google "per day".
-_WHOLE_DAY = re.compile(r"per\s?day|daily", re.IGNORECASE)
+# What only a new day brings back: a free allowance (Cloudflare says "daily", Google "per day"), or
+# the gateway's spending stop (docs/specs/ai-spend-stop.md).
+_WHOLE_DAY = re.compile(r"per\s?day|daily|spending limit", re.IGNORECASE)
 A_DAY = 86_400.0
 # httpx logs every address it calls, and Cloudflare's holds the account id.
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -21,9 +22,10 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 class ModelError(Exception):
     """The model gave no usable reply. The message says why, for the log."""
 
-    def __init__(self, reason: str, *, retry_after: float | None = None) -> None:
+    def __init__(self, reason: str, *, retry_after: float | None = None, hung: float = 0) -> None:
         super().__init__(reason)
         self.retry_after = retry_after  # set when waiting helps
+        self.hung = hung  # seconds spent on a model that never finished its answer
 
 
 class BadReplyError(ModelError):
@@ -53,6 +55,7 @@ PRICES = {
     "@cf/openai/gpt-oss-120b": Price(0.35, 0.75),
     "@cf/qwen/qwen3.8-27b": Price(0.45, 3.20),
     "@cf/zai-org/glm-5.3": Price(1.40, 4.40),
+    "@cf/thinkingmachines/inkling-2-small": Price(0.30, 1.00),
     "@cf/baai/bge-m3": Price(1_075 * 0.011 / 1_000, 0),
 }
 # Without this an open model thinks aloud first: ten times slower, for a one-line answer.
@@ -62,12 +65,18 @@ NO_THINKING = {"chat_template_kwargs": {"enable_thinking": False}}
 OWN_WORDS = {
     "@cf/deepseek-ai/deepseek-v4.1-flash-1214": {"reasoning_effort": "none"},
     "@cf/openai/gpt-oss-120b": {"reasoning_effort": "low"},
-    "@cf/qwen/qwen3.8-27b": {"reasoning_effort": "low"},
+    "@cf/thinkingmachines/inkling-2-small": {"reasoning_effort": "none"},
     "@cf/zai-org/glm-5.3": {},  # its thinking can't be turned off
 }
 # Thinking is written before the answer and counts as output: tokens kept free for it, on top of
 # the answer's own. A guess until the first handful of questions is measured.
-THINKS = {"@cf/zai-org/glm-5.3": 4000}
+THINKS = {
+    "@cf/zai-org/glm-5.3": 4000,
+    "@cf/thinkingmachines/inkling-2-small": 4000,  # it thinks on "none" too (tried, 22 Dec 2026)
+}
+
+
+_HOST_GAVE_UP = {408, 504}  # the host waited for the model, as we would have
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,9 +121,6 @@ class _Completion(BaseModel):
     asked_first: str = ""
 
 
-# Every call to Cloudflare's models goes through an AI Gateway with a daily spending stop: this
-# computer's through one, the live chat's through its own (docs/specs/ai-spend-stop.md).
-AI_GATEWAY = {"cf-aig-gateway-id": "kazbek-dev"}
 LIVE_GATEWAY_ID = "kazbek-demo"
 
 
@@ -164,16 +170,14 @@ class ChatModel:
                 )
         except httpx.HTTPError as error:
             message = f"{self.name}: {type(error).__name__}"
-            raise ModelError(message, retry_after=5) from error
-        if not answer.is_success and _WHOLE_DAY.search(answer.text):
-            message = f"{self.name}: the free allowance for today is used up"
-            raise ModelError(message, retry_after=A_DAY)
-        if answer.status_code in _WAIT_AND_ASK_AGAIN or answer.is_server_error:
-            message = f"{self.name}: HTTP {answer.status_code}"
-            raise ModelError(message, retry_after=_wait(answer))
+            slow = isinstance(error, httpx.ReadTimeout)
+            hung = time.perf_counter() - started if slow else 0
+            raise ModelError(message, retry_after=5, hung=hung) from error
         if not answer.is_success:
-            message = f"{self.name}: HTTP {answer.status_code} {answer.text[:300]}"
-            raise ModelError(message)
+            refusal = refused(self.name, answer)
+            if answer.status_code in _HOST_GAVE_UP:
+                refusal.hung = time.perf_counter() - started
+            raise refusal
         try:
             completion = _Completion.model_validate_json(answer.content)
             choice = completion.choices[0]
@@ -207,6 +211,16 @@ class ChatModel:
         return (read + written) / 1_000_000
 
 
+def refused(name: str, answer: httpx.Response) -> ModelError:
+    """Why a host said no, and how long to wait before asking again."""
+    if _WHOLE_DAY.search(answer.text):
+        message = f"{name}: the free allowance for today is used up"
+        return ModelError(message, retry_after=A_DAY)
+    if answer.status_code in _WAIT_AND_ASK_AGAIN or answer.is_server_error:
+        return ModelError(f"{name}: HTTP {answer.status_code}", retry_after=_wait(answer))
+    return ModelError(f"{name}: HTTP {answer.status_code} {answer.text[:300]}")
+
+
 def _wait(answer: httpx.Response) -> float:
     try:
         return max(1.0, float(answer.headers.get("retry-after", "")))
@@ -226,4 +240,5 @@ def first_reply(models: Sequence[ChatModel], system: str, question: str) -> tupl
     if errors and all(isinstance(error, BadReplyError) for error in errors):
         raise BadReplyError(reason)
     waits = [error.retry_after for error in errors if error.retry_after is not None]
-    raise ModelError(reason, retry_after=min(waits, default=None))
+    hung = sum(error.hung for error in errors)
+    raise ModelError(reason, retry_after=min(waits, default=None), hung=hung)

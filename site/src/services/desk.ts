@@ -15,11 +15,6 @@ const NO_ONE_BEHIND = [502, 503, 504];
 const DONE_ALREADY = 409;
 const TOO_MANY = 429;
 
-export interface Visit {
-  readonly visit: string;
-  readonly chat: string;
-}
-
 function list<T>(from: Fields, key: string, each: (value: unknown) => T): T[] {
   const value = from[key];
   if (!Array.isArray(value)) {
@@ -63,12 +58,17 @@ function read<T>(parse: (value: unknown) => T, value: unknown): T {
   }
 }
 
+const sleep = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
+
 export class Desk {
   readonly #send: typeof fetch;
-  #visit: Visit | undefined;
+  readonly #wait: (ms: number) => Promise<void>;
+  #visit: string | undefined;
+  #talk: string | undefined;
 
-  constructor(send: typeof fetch = (...asked) => fetch(...asked)) {
+  constructor(send: typeof fetch = (...asked) => fetch(...asked), wait: (ms: number) => Promise<void> = sleep) {
     this.#send = send;
+    this.#wait = wait;
   }
 
   // Whether an order agent is behind this page at all.
@@ -76,11 +76,29 @@ export class Desk {
     const reply = await this.#send(`${ADDRESS}/people`, { signal: AbortSignal.timeout(PATIENCE_MS) }).catch(
       () => undefined,
     );
+    // Too many requests from this address: the agent is there all the same.
+    if (reply?.status === TOO_MANY) {
+      return true;
+    }
     return reply?.ok === true && (reply.headers.get("content-type") ?? "").includes("json");
   };
 
   readonly look = async (lang: Lang): Promise<Chat> =>
-    read(parseChat, await this.#ask(`/chats/${await this.#chat(lang)}?lang=${lang}`));
+    read(parseChat, await this.#see(`/chats/${await this.#chat(lang)}?lang=${lang}`));
+
+  // Looking uses up nothing, so its only limit is the one on requests a minute. The agent works on
+  // meanwhile: wait and look again.
+  readonly #see = async (path: string): Promise<unknown> => {
+    try {
+      return await this.#ask(path);
+    } catch (error) {
+      if (!(error instanceof DeskError && error.trouble.kind === "limit")) {
+        throw error;
+      }
+      await this.#wait(error.trouble.seconds * 1000);
+      return this.#see(path);
+    }
+  };
 
   // Whether the agent took it. While it still answers the message before, it doesn't.
   readonly say = async (words: string, lang: Lang): Promise<boolean> =>
@@ -100,24 +118,23 @@ export class Desk {
 
   readonly forget = (): void => {
     this.#visit = undefined;
+    this.#talk = undefined;
   };
 
   readonly #chat = async (lang: Lang): Promise<string> => {
-    if (!this.#visit) {
-      const name = (from: string) => (value: unknown) => text(fields(value, "The reply"), from);
-      const visit = read(name("visit"), await this.#ask("/visits", {}));
-      const chat = read(name("chat"), await this.#ask("/chats", { customer: GUEST, lang }, visit));
-      this.#visit = { visit, chat };
-    }
-    return this.#visit.chat;
+    const name = (from: string) => (value: unknown) => text(fields(value, "The reply"), from);
+    // Kept as soon as it is there: a second try would use up another of the visitor's few visits.
+    this.#visit ??= read(name("visit"), await this.#ask("/visits", {}));
+    this.#talk ??= read(name("chat"), await this.#ask("/chats", { customer: GUEST, lang }));
+    return this.#talk;
   };
 
-  readonly #ask = async (path: string, body?: object, visit = this.#visit?.visit): Promise<unknown> => {
+  readonly #ask = async (path: string, body?: object): Promise<unknown> => {
     let reply: Response;
     try {
       reply = await this.#send(ADDRESS + path, {
         method: body ? "POST" : "GET",
-        headers: { "X-Visit": visit ?? "new", ...(body ? { "Content-Type": "application/json" } : {}) },
+        headers: { "X-Visit": this.#visit ?? "new", ...(body ? { "Content-Type": "application/json" } : {}) },
         ...(body ? { body: JSON.stringify(body) } : {}),
         signal: AbortSignal.timeout(PATIENCE_MS),
       });

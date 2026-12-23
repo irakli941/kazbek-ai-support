@@ -12,10 +12,10 @@ from itertools import batched
 from pathlib import Path
 
 import httpx
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from chatbot.core.passages import Passage
-from chatbot.services.chat_models import AI_GATEWAY
+from chatbot.services.chat_models import ModelError, refused
 from chatbot.services.live import EMBEDDER, Vector, fingerprint, pack_vectors, unit
 from chatbot.services.settings import ROOT, Settings
 from chatbot.services.shop import load_shop
@@ -25,6 +25,10 @@ LIVE = ROOT / "live"
 PACKAGE = ROOT / "src" / "chatbot"
 SERVICES = ("__init__", "assistant", "chat_models", "live", "telling")
 _AT_ONCE = 50
+KEYS_MISSING = (
+    "The search needs Cloudflare. Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID: "
+    ".env.example says where they are, and they are free."
+)
 
 
 class _Result(BaseModel):
@@ -44,31 +48,60 @@ class Vectors(BaseModel):
     packed: str
 
 
-def _embed(texts: Sequence[str], settings: Settings) -> list[Vector]:
+def _read(answer: bytes, count: int) -> list[Vector]:
+    try:
+        made = _Embedded.model_validate_json(answer).result.data
+    except ValidationError:
+        made = []
+    if len(made) != count or not all(map(any, made)):
+        message = f"{EMBEDDER}: a reply without the vectors"
+        raise ModelError(message, retry_after=5)
+    return list(map(unit, made))
+
+
+def embed(texts: Sequence[str], settings: Settings) -> list[Vector]:
+    if not settings.has_cloudflare:
+        raise ModelError(KEYS_MISSING)
     url = f"https://api.cloudflare.com/client/v4/accounts/{settings.cloudflare_account_id}/ai/run"
-    headers = {"Authorization": f"Bearer {settings.cloudflare_api_token.get_secret_value()}"}
-    headers |= AI_GATEWAY
     vectors: list[Vector] = []
-    with httpx.Client(headers=headers, timeout=60) as client:
+    with httpx.Client(headers=settings.cloudflare_headers, timeout=20) as client:
         for some in batched(texts, _AT_ONCE, strict=False):
-            answer = client.post(f"{url}/{EMBEDDER}", json={"text": list(some)})
+            try:
+                answer = client.post(f"{url}/{EMBEDDER}", json={"text": list(some)})
+            except httpx.HTTPError as error:
+                message = f"{EMBEDDER}: {type(error).__name__}"
+                raise ModelError(message, retry_after=5) from error
             if not answer.is_success:
-                message = f"{EMBEDDER}: HTTP {answer.status_code} {answer.text[:200]}"
-                raise SystemExit(message)
-            vectors += map(unit, _Embedded.model_validate_json(answer.content).result.data)
+                raise refused(EMBEDDER, answer)
+            vectors += _read(answer.content, len(some))
     return vectors
+
+
+def page_vectors(
+    shop: Sequence[Passage], settings: Settings, file: Path, *, instead: Path | None = None
+) -> Vectors:
+    """The saved ones, or new ones when a page or the search model changed. With `instead`, new ones
+    go there and `file` stays as it is."""
+    now = fingerprint(shop)
+    for known in filter(None, (file, instead)):
+        if known.exists():
+            saved = Vectors.model_validate_json(known.read_bytes())
+            if (saved.fingerprint, saved.model) == (now, EMBEDDER):
+                return saved
+    made = embed([passage.searchable for passage in shop], settings)
+    saved = Vectors(fingerprint=now, model=EMBEDDER, count=len(made), packed=pack_vectors(made))
+    to = instead or file
+    to.parent.mkdir(parents=True, exist_ok=True)
+    unfinished = to.with_suffix(".new")
+    unfinished.write_text(saved.model_dump_json(indent=1) + "\n")
+    unfinished.replace(to)
+    LOG.info("made %d vectors", len(made))
+    return saved
 
 
 def pack(settings: Settings, live: Path = LIVE) -> None:
     shop = load_shop(settings.store_dir)
-    file = live / "vectors.json"
-    now = fingerprint(shop)
-    saved = Vectors.model_validate_json(file.read_bytes()) if file.exists() else None
-    if saved is None or (saved.fingerprint, saved.model) != (now, EMBEDDER):
-        made = _embed([passage.searchable for passage in shop], settings)
-        saved = Vectors(fingerprint=now, model=EMBEDDER, count=len(made), packed=pack_vectors(made))
-        file.write_text(saved.model_dump_json(indent=1) + "\n")
-        LOG.info("made %d vectors", len(made))
+    saved = page_vectors(shop, settings, live / "vectors.json")
     write_program(shop_data(shop, saved), live / "src")
 
 

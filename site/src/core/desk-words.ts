@@ -14,6 +14,7 @@ export interface DeskWords {
   readonly placeholder: string;
   readonly offers: readonly string[];
   readonly working: string;
+  readonly stillWorking: string;
   readonly confirmTitle: string;
   readonly unasked: string;
   readonly confirm: string;
@@ -50,8 +51,9 @@ const EN: DeskWords = {
   placeholder: "Tell the order agent",
   offers: ["Where is my headlamp?", "My boots are too small. They're unused, I'll bring them to the shop."],
   working: "The order agent is on it",
+  stillWorking: "Still on it. One answer can take half a minute.",
   confirmTitle: "Is this right?",
-  unasked: "Nothing happens until you confirm.",
+  unasked: "Nothing happens until you confirm. If you didn't ask for this, leave it as it is.",
   confirm: "Confirm",
   leave: "Leave it as it is",
   failed: "No model answered. Nothing you wrote is lost.",
@@ -99,8 +101,9 @@ const KA: DeskWords = {
   placeholder: "მისწერეთ შეკვეთების აგენტს",
   offers: ["სად არის ჩემი ფარანი?", "ფეხსაცმელი პატარაა. არ მიხმარია და მაღაზიაში მოვიტან."],
   working: "შეკვეთების აგენტი მუშაობს",
+  stillWorking: "ისევ მუშაობს. ერთ პასუხს შეიძლება ნახევარი წუთი დასჭირდეს.",
   confirmTitle: "ყველაფერი სწორია?",
-  unasked: "სანამ არ დაადასტურებთ, არაფერი შეიცვლება.",
+  unasked: "სანამ არ დაადასტურებთ, არაფერი შეიცვლება. თუ ეს არ გითხოვიათ, დატოვეთ, როგორც არის.",
   confirm: "დადასტურება",
   leave: "დარჩეს, როგორც არის",
   failed: "ვერცერთმა მოდელმა ვერ გიპასუხათ. დაწერილი არ დაკარგულა.",
