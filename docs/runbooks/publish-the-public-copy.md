@@ -1,6 +1,6 @@
 # Publish the public copy
 
-Used last: 22 Dec 2026, the first publish (commit `b9a6aea` of the public repo).
+Used last: 23 Dec 2026.
 
 The public repo is `irakli941/kazbek-ai-support`, a copy of `main` without history ([ADR 0018](../adr/0018-the-public-repo-is-a-copy-without-history.md), [spec](../specs/public-copy.md)).
 
@@ -11,12 +11,12 @@ Claude runs it from the repo's folder, on `main`, after a merge that changes wha
 harness/publish
 ```
 
-It takes this Mac's `main` ([ADR 0020](../adr/0020-one-repo-on-github.md)), builds the copy, runs the rules and pushes one commit. If there is no public repo, it makes one, but only for the owner. Nothing new on `main` means no commit.
+It fetches the private repo's `main` from GitHub ([ADR 0021](../adr/0021-the-private-repo-is-the-workshop-again.md)), so what isn't merged there isn't published. It builds the copy, runs the rules and pushes one commit. If there is no public repo, it makes one, but only for the owner. Nothing new on `main` means no commit.
 
 Afterwards open the repo in a window that isn't signed in, and look at the README, its pictures and its numbers.
 
 ## A rule stops it
-Nothing was pushed. The line names the file, the line, the cause and the fix. Fix it on a branch, merge, and publish again.
+Nothing was pushed. The line names the file, the line, the cause and the fix. Fix it by pull request, merge, and publish again.
 
 - **A page is not UTF-8:** save it as UTF-8. Its private lines can't be taken out otherwise.
 - **A private detail or a dead link:** say it without the detail, or end the line with `<!-- private -->`.

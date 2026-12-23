@@ -19,12 +19,13 @@ One short file per lasting technical choice. Every decision, small or large, is 
 | [0012](0012-a-fooled-agent-can-do-little.md) | A fooled agent can do little: tools in their own process for one customer, rules in code, the customer confirms, a person pays | Accepted |
 | [0013](0013-one-gateway-in-front-of-the-models.md) | One gateway in front of the models, and it keeps no text | Accepted |
 | [0014](0014-the-demo-site-is-typescript-and-three-js.md) | The demo site is TypeScript and three.js in a fourth folder, drawing a mountain made beforehand from open data | Accepted |
-| [0015](0015-pull-requests-on-a-private-repo.md) | Work reaches `main` through pull requests on a private GitHub repo | Replaced by 0020 |
+| [0015](0015-pull-requests-on-a-private-repo.md) | Work reaches `main` through pull requests on a private GitHub repo | Accepted |
 | [0016](0016-the-demo-site-is-a-cloudflare-worker.md) | The demo site is one Cloudflare Worker, published by hand from the Mac | Accepted |
 | [0017](0017-an-eval-step-asks-one-model.md) | A measurement step asks one model, stops at a limit with what it has, and carries on when started again | Accepted |
 | [0018](0018-the-public-repo-is-a-copy-without-history.md) | The public repo is a copy of `main` without history, made and published by `harness/publish` | Accepted |
-| [0019](0019-one-way-to-merge.md) | `istack merge` is the one way to `main` | Accepted; the command is `harness/merge` since 0020 |
-| [0020](0020-one-repo-on-github.md) | One repo on GitHub, the public copy; branches merge on the Mac with `harness/merge` | Accepted |
+| [0019](0019-one-way-to-merge.md) | `istack merge` is the one way to `main` | Accepted |
+| [0020](0020-one-repo-on-github.md) | One repo on GitHub, the public copy; branches merge on the Mac | Replaced by 0021 |
+| [0021](0021-the-private-repo-is-the-workshop-again.md) | The private GitHub repo is the workshop again, so nothing is only on the Mac | Accepted |
 
 0001 to 0005 and 0019 came with the starter kit, now istack.
 

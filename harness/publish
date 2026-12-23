@@ -2,11 +2,11 @@
 # /// script
 # requires-python = ">=3.12"
 # ///
-"""Makes the public copy of this repo and checks it, so the history can stay on the Mac.
+"""Makes the public copy of this repo and checks it, so the private repo can stay the workshop.
 
     harness/publish --check    builds the copy of HEAD in a temp folder and runs the rules
-    harness/publish            copies main, runs the rules, and when they pass makes it the next
-                               commit of the public repo and pushes it
+    harness/publish            copies origin/main, runs the rules, and when they pass makes it
+                               the next commit of the public repo and pushes it
 
 The copy is only what git has committed, minus LEFT_OUT and every line marked PRIVATE_LINE. The
 public repo gets one new commit per publish and none of this repo's history.
@@ -80,8 +80,9 @@ RULES: tuple[Rule, ...] = (
     ),
     Rule("links to a private chat page", r"claude\.ai/", MARK),
     Rule(
-        "talks about the job search",
-        r"(?i)get(s)? (its owner |the owner )?hired|job[ ]application"
+        "says whom the pages are meant to impress",
+        r"(?i)get(s)? (its owner |the owner )?hired|job[ -]applicatio[n]"
+        r"|job[ -]searc[h]|hiring[ ]manager"
         r"|don.t[ ]write code|do(es)?n.t review (PRs|pull requests)",
         MARK,
     ),
@@ -347,14 +348,15 @@ def stage(work: Path, copy: Path, target: str) -> None:
 
 
 def publish(root: Path) -> int:
+    git("fetch", "--quiet", "origin", "main", cwd=root)
     # An old copy of this file would check new pages with old rules and an old LEFT_OUT.
-    if git("show", "main:harness/publish", cwd=root) != Path(__file__).read_bytes():
+    if git("show", "origin/main:harness/publish", cwd=root) != Path(__file__).read_bytes():
         print(
-            "This harness/publish is not the one on main. Run it from the folder that has main.",
+            "This harness/publish is not the one on main. Run `git pull` on main, then again.",
             file=sys.stderr,
         )
         return 1
-    found, copy, tmp = check(root, "main")
+    found, copy, tmp = check(root, "origin/main")
     with tmp:
         if found:
             report(found)
@@ -373,7 +375,7 @@ def publish(root: Path) -> int:
             "GIT_COMMITTER_NAME": AUTHOR[0],
             "GIT_COMMITTER_EMAIL": AUTHOR[1],
         }
-        day = commit_date(root, "main")
+        day = commit_date(root, "origin/main")
         message = f"Kazbek, as of {day}\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n"
         git("-c", "commit.gpgsign=false", "commit", "-q", "-m", message, cwd=work, env=who)
         git("push", "-q", "origin", "main", cwd=work)

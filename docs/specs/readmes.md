@@ -2,7 +2,7 @@
 Status: tested live (22 Dec 2026: the four pages opened on github.com in Chrome from the pull request's branch. Every film played, and every chart and diagram was drawn in the brand's typeface with its light moving, on the dark theme; the light theme was looked at by switching the page's colour mode. No picture failed to load and no link inside a page pointed nowhere. The four films are of the public page that day, taken as a plain visitor with the models that run there. The dashboard's film was taken again on 23 Dec 2026 from its new design, with the final numbers and the scroll animations public, and once more that night after the judges' part changed. It played on github.com each time. Still to do once the repo is public, because GitHub offers neither on a private one: upload `docs/readme/social.jpg` as the preview picture, and switch on private vulnerability reports, which `SECURITY.md` points to)
 
 ## What people get
-A hiring manager opens the repo, or one part's folder, and within a minute sees what it is, a way to try it, what was measured and when, how it is built, and which choices were made against which others. Four pages: the main one, and one each for the chatbot, the order agent, and the quality and cost layer.
+A visitor opens the repo, or one part's folder, and within a minute sees what it is, a way to try it, what was measured and when, how it is built, and which choices were made against which others. Four pages: the main one, and one each for the chatbot, the order agent, and the quality and cost layer.
 
 ## How it works
 The main page, in this order: the logo, one line, one paragraph, the links. Then the recording of the live page. Then five figures as one drawn strip. Then the three parts, each with its own recording. Then the diagram, the findings, the results in full, three commands to run it, and what's next. A part's page keeps the same order for its own part.
@@ -83,10 +83,10 @@ The owner asked on 22 Dec 2026 for the whole repo to look professional: pictures
 - **Do limits belong under "What's next"?** They share the section and not the list: plans first, then "Its edges today". A limit nobody plans to lift is not dressed up as a plan.
 - **Which licence, and in whose name?** MIT: the usual one for a portfolio, and anyone may read, run and reuse the code. The copyright line has the GitHub account's name, which is public already; a full name is the owner's to add. The owner asked for a professional repo with its best practices on 22 Dec 2026, and a repo without a licence may not be reused at all.
 - **Issue templates, a code of conduct, a changelog?** No. One person's portfolio gets few issues, and a file nobody fills in is filler.
-- **What stays unfolded?** What a hiring manager checks first: results, the diagram, the three commands, the trade-offs, the limits. A dropdown hides what is looked up, not what is judged.
+- **What stays unfolded?** What a visitor checks first: results, the diagram, the three commands, the trade-offs, the limits. A dropdown hides what is looked up, not what is judged.
 - **One chart for the main page, or three?** One strip of figures side by side, and since the second version the price chart under the results. A reader of the main page wants the size of the result, and each part's page has the chart behind its score.
 - **Why not the search comparison as the chatbot's chart?** It is the better story, and it is not a saved run. The measurement run saves it; then the chart can change.
-- **Pages in Georgian too?** No. The reader is a hiring manager; the product is bilingual, and the pages show that with Georgian examples.
+- **Pages in Georgian too?** No. The reader is an engineer who reads English; the product is bilingual, and the pages show that with Georgian examples.
 - **Which hard blocks does this need?** None. The tool reads files in the repo and calls no model.
 
 ### The second version (22 Dec 2026)

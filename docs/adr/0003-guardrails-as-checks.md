@@ -29,7 +29,6 @@ Setup takes longer, because the starting rules are written and proven before the
 
 ## Changes
 - 23 Dec 2026: the formatter runs when something is committed, not after each edit. Claude writes most files through the shell, which the edit hook never sees.
-- 23 Dec 2026: a merge's page takes the place of the PR body. `harness/merge` holds it to the same lines, but doesn't count tests or see one switched off inside a file ([0020](0020-one-repo-on-github.md)).
 - 23 Dec 2026: the pre-commit hook knows 104 services instead of about ten, compared with gitleaks, and finds the rest by name. A project had found that Cloudflare was missing.
 - 22 Dec 2026: the pre-commit hook, `istack prove` and the "Guards changed" line, with rules level 2. A rule no check can hold loads only for its own files, from `.claude/rules/`.
 - 21 Dec 2026: hard blocks moved from prose into `.claude/settings.json`, with a project-specific list chosen at setup; the formatter runs after each edit. Ideas from [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice), checked 21 Dec 2026.

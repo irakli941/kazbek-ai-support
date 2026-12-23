@@ -22,7 +22,7 @@ On 22 Dec 2026 the owner asked for the repo to be public. Its history was search
 
 ## Changes
 - 23 Dec 2026: the owner asked Claude to publish. Before, only the owner did, and the script refused in a Claude Code session, so the public repo stayed behind `main` while every step waited for a command in a terminal. The rules for keys and private details run on every publish as before.
-- 23 Dec 2026: the workshop is the git repo on the owner's Mac, and the private GitHub repo goes ([ADR 0020](0020-one-repo-on-github.md)). The public repo is made and published as before.
+- 23 Dec 2026: the copy is made from the private repo's `main` on GitHub, as at first. For a few hours it was made from the Mac's ([0020](0020-one-repo-on-github.md), [0021](0021-the-private-repo-is-the-workshop-again.md)).
 
 ## Consequences
 - A page that links a pull request or a commit fails the check: neither opens for a visitor.

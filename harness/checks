@@ -30,9 +30,8 @@ tests: harness/selftest
 guards: harness/selftest
 guards: harness/heavy
 guards: harness/publish
-guards: harness/merge
 # The measurement run, readme and public-copy tools, with the chatbot's ruff and mypy and its own strict settings.
-check harness-lint: cd chatbot && uv run ruff check ../harness/overnight ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py ../harness/readme-film ../harness/publish ../harness/merge ../harness/app ../harness/try && uv run ruff format --check ../harness/overnight ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py ../harness/readme-film ../harness/publish ../harness/merge ../harness/app ../harness/try && uv run mypy --strict ../harness/overnight && uv run mypy --strict ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py && uv run --with playwright==1.60.0 --with pillow mypy --strict ../harness/readme-film && uv run --with playwright==1.60.0 mypy --strict ../harness/try && uv run mypy --strict ../harness/app && uv run mypy --strict ../harness/publish && uv run mypy --strict ../harness/merge
+check harness-lint: cd chatbot && uv run ruff check ../harness/overnight ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py ../harness/readme-film ../harness/publish ../harness/app ../harness/try && uv run ruff format --check ../harness/overnight ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py ../harness/readme-film ../harness/publish ../harness/app ../harness/try && uv run mypy --strict ../harness/overnight && uv run mypy --strict ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py && uv run --with playwright==1.60.0 --with pillow mypy --strict ../harness/readme-film && uv run --with playwright==1.60.0 mypy --strict ../harness/try && uv run mypy --strict ../harness/app && uv run mypy --strict ../harness/publish
 guards: harness/ruff.toml
 # Every README's badges, tables and charts are what the saved runs give (rule 8). It reads files only.
 check readme-numbers: harness/readme-numbers --check

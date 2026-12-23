@@ -114,7 +114,7 @@ good() { repo; put README.md "$2"; save x; is "$1" 0 'clean' pubcheck; }
 
 good 'a clean repo passes' 'A shop that sells tents.'
 good 'allowed: noreply, example and users.noreply addresses' 'noreply@anthropic.com a@b.example x@users.noreply.github.com t@example.com'
-good 'allowed: hiring a shop assistant' 'Are you hiring shop assistants? We talk to hiring managers.'
+good 'allowed: hiring a shop assistant' 'Are you hiring shop assistants? We are hiring in May, says the manager.'
 good 'allowed: the istack repos' 'See github.com/irakli941/istack-cli and github.com/irakli941/istack.'
 p=pio
 bad 'the owner other product fires' "Built after ${p}pio."
@@ -123,7 +123,9 @@ bad 'the ad account fires' "Run Meta${p#pio} Ads on it." "README.md:1: names the
 bad 'a personal email fires' "Write to someone@gm${p#pio}ail.com" "README.md:1: has a personal email"
 bad 'a home path fires' "Run it from /Us${p#pio}ers/bob/code" "README.md:1: has a home folder"
 bad 'a chat link fires' "See claude.${p#pio}ai/chat/1" "README.md:1: links to a private chat"
-bad 'job-search wording fires' "It gets the owner hi${p#pio}red." "README.md:1: talks about the job search"
+bad 'what the repo is for fires' "It gets the owner hi${p#pio}red." "README.md:1: says whom the pages"
+bad 'so does the hunt for work itself' "Kept out: the job sea${p#pio}rch." "README.md:1: says whom the pages"
+bad 'and the reader it is meant for' "A hiring man${p#pio}ager opens it." "README.md:1: says whom the pages"
 bad 'a remark about who did not judge fires' "No human jud${p#pio}ged it." "README.md:1: says who did not judge"
 bad 'a named grader fires' "The answers were gra${p#pio}ded by a fresh thread." "README.md:1: says who labeled or graded"
 bad 'a model named as the grader fires' "Cla${p#pio}ude Some 5.2 read them." "README.md:1: says who labeled or graded"
@@ -242,17 +244,19 @@ is 'a committed .env.example is fine' 0 '' commit_check
 
 # Publishing: Claude updates the repo but never makes one, one commit per publish, nothing twice.
 repo; put README.md 'Hello'; mkdir -p "$tmp/r/harness" "$tmp/gh"; cp "$pub" "$tmp/r/harness/publish"; save x
+g init -q --bare -b main "$tmp/first.git"; g -C "$tmp/r" remote add origin "$tmp/first.git"; g -C "$tmp/r" push -q origin main
 printf '#!/bin/sh\necho "$*" >> "%s/gh/asked"\nexit 1\n' "$tmp" > "$tmp/gh/gh"; chmod +x "$tmp/gh/gh"
 is 'Claude may not make the public repo' 1 "owner's own step" env -u PUBLISH_TO CLAUDECODE=1 PATH="$tmp/gh:$PATH" sh -c 'cd "$1" && exec "$2"' sh "$tmp/r" "$pub"
 is 'and does not try to' 1 '' grep -q 'repo create' "$tmp/gh/asked"
 is 'nor send the copy to another address' 1 'one public repo' env CLAUDECODE=1 PUBLISH_TO=https://example.invalid/x.git sh -c 'cd "$1" && exec "$2"' sh "$tmp/r" "$pub"
 repo; put README.md 'Hello'; put docs/owner-todo.md 'left out'; put docs/b.md "kept
 a secret line$(printf '\342\200\250')and its end <!-- private -->"; put docs/c.MD 'a secret line <!-- private -->'; mkdir -p "$tmp/r/harness"; echo 'old rules' > "$tmp/r/harness/publish"; save 'private subject'
-g init -q --bare -b main "$tmp/pub.git"
+g init -q --bare -b main "$tmp/origin.git"; g init -q --bare -b main "$tmp/pub.git"
+g -C "$tmp/r" remote add origin "$tmp/origin.git"; pushed() { save "$1"; g -C "$tmp/r" push -q origin main; }; g -C "$tmp/r" push -q origin main
 publish_in() { env CLAUDECODE=1 PUBLISH_TO="$tmp/pub.git" sh -c 'cd "$1" && "$2"' sh "$tmp/r" "$pub" 2>&1; }
 count() { git -C "$tmp/pub.git" rev-list --count main; }
 is 'an old copy of the script is refused' 1 'not the one on main' publish_in
-cp "$pub" "$tmp/r/harness/publish"; save 'the script of main'
+cp "$pub" "$tmp/r/harness/publish"; pushed 'the script of main'
 is 'the first publish' 0 '4 file(s)' publish_in
 is 'one commit' 0 '1' count
 is 'by the public author' 0 '19552269+irakli941@users.noreply.github.com' git -C "$tmp/pub.git" log -1 --format=%ae
@@ -268,68 +272,13 @@ is 'no private subject in the public history' 0 '' nosubject
 is 'a second publish is up to date' 0 'already up to date' publish_in
 is 'and adds no commit' 0 '1' count
 put README.md 'Hello again'; save y
+is 'what only this Mac has is not published' 0 'already up to date' publish_in
+g -C "$tmp/r" push -q origin main
 is 'a new private commit is published' 0 '1 file(s)' publish_in
 is 'as the second commit' 0 '2' count
-put README.md "a key $key"; save z
+put README.md "a key $key"; pushed z
 is 'a finding stops the publish' 1 'Nothing was created' publish_in
 is 'and nothing was pushed' 0 '2' count
-
-# Merging without GitHub (ADR 0020): only what passed, only with its page, and never half.
-mkdir -p "$tmp/bin"; printf '#!/bin/sh\necho; echo "## Local checks (x)"; echo "- pass test: 1s"; exit ${CHECK_ENDS:-0}\n' > "$tmp/bin/istack"; chmod +x "$tmp/bin/istack"
-page() { printf '# %s\n\nKind: %s\n\n## Why\nw\n\n## What changed\nc\n\n## Proof\np\n\n## Review\n%s\n' "$1" "${3-other}" "$2" > "$tmp/page.md"; }
-branch() {
-  g -C "$tmp/r" worktree remove --force "$tmp/w" 2>/dev/null; repo; mkdir -p "$tmp/r/tests"; g -C "$tmp/r" config user.name t; g -C "$tmp/r" config user.email t@example.com
-  put a one; put harness/checks 'guards: rules
-tests: tests'; put rules x; save first
-  g -C "$tmp/r" worktree add -q -b work "$tmp/w"; mkdir -p "$tmp/w/tests"; echo "$2" > "$tmp/w/$1"; g -C "$tmp/w" add -A; g -C "$tmp/w" commit -qm 'on the branch'
-}
-merging() { (cd "$tmp/w" && PATH="$tmp/bin:$PATH" "$here/merge" "$tmp/page.md" 2>&1); }
-merges() { git -C "$tmp/r" rev-list --merges --count main; }
-branch a two; page 'Two' 'No findings'
-is 'a reviewed branch that passes is merged' 0 'Merged into main: Two' merging
-is 'as one merge' 0 '1' merges
-is 'with its page and the checks in the message' 0 '- pass test: 1s' git -C "$tmp/r" log -1 --format=%B
-is 'headings and all' 0 '## Why' git -C "$tmp/r" log -1 --format=%B
-is 'and the folder of main has the change' 0 '' grep -q two "$tmp/r/a"
-branch a two; page 'Two' '- a finding nobody answered'
-is 'an open finding stops it' 1 '/code-review' merging
-page 'Two' ''
-is 'no review stops it' 1 '/code-review' merging
-page 'Two' '- fixed: it'
-is 'a failed check stops it' 1 'A check failed' env CHECK_ENDS=1 sh -c 'cd "$1" && PATH="$2:$PATH" "$3" "$4" 2>&1' sh "$tmp/w" "$tmp/bin" "$here/merge" "$tmp/page.md"
-is 'and main stays as it was' 0 '0' merges
-page 'Fix two' 'No findings'
-is 'a fix without a proof is stopped' 1 'istack prove' merging
-page 'Two' 'No findings' 'fix'
-is 'nor a fix that only its kind names' 1 'istack prove' merging
-page 'Two' 'No findings' ''
-is 'a page that does not say what it is is stopped' 1 'Kind: feature' merging
-page 'Two' 'No findings' 'chore'
-is 'nor one with a kind nobody knows' 1 'Kind: feature' merging
-page 'Two' 'No findings' 'feature'
-is 'a feature without a test is stopped' 1 'needs a test' merging
-echo 'No test: nothing to see' >> "$tmp/page.md"
-is 'and one nobody tried' 1 'Use the feature' merging
-echo 'Tried: opened it' >> "$tmp/page.md"
-is 'a feature that says both is merged' 0 'Merged into main' merging
-branch tests/new x; page 'Two' 'No findings' 'feature'; echo 'Tried: opened it' >> "$tmp/page.md"
-is 'and so is one with a test' 0 'Merged into main' merging
-branch a two; seq 40 > "$tmp/r/tests/old"; g -C "$tmp/r" add -A; g -C "$tmp/r" commit -qm 'a test'; g -C "$tmp/w" merge -q main
-g -C "$tmp/w" mv tests/old tests/new; g -C "$tmp/w" commit -qm 'moved'; page 'Two' 'No findings' 'feature'; echo 'Tried: opened it' >> "$tmp/page.md"
-is 'a test that only moved is no test' 1 'needs a test' merging
-echo 41 >> "$tmp/w/tests/new"; g -C "$tmp/w" commit -qam 'grown'
-is 'one that moved and grew is' 0 'Merged into main' merging
-branch a two; page 'Two' 'No findings'; sed 's/^p$/Tried:/' "$tmp/page.md" > "$tmp/p" && mv "$tmp/p" "$tmp/page.md"
-is 'the label of the proof alone is no proof' 1 'no `## Proof`' merging
-page 'Two' 'No findings'; echo three > "$tmp/r/a"
-is 'main with loose changes is left alone' 1 'Not everything is committed' merging
-save 'main moved'
-is 'a clash is handed back' 1 "don't fit" merging
-is 'with the branch as it was' 0 '' git -C "$tmp/w" diff --quiet HEAD
-branch rules y; page 'Rules' 'No findings'
-is 'a changed guard needs its reason' 1 'Guards changed' merging
-echo 'Guards changed: they were wrong' >> "$tmp/page.md"
-is 'and passes with it' 0 'Merged into main' merging
 
 # The READMEs' price chart is on a log scale, which has no place for zero and none for one price
 # alone. `readme-numbers --check` gates every merge, so neither may stop it.

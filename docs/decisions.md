@@ -581,7 +581,7 @@ The owner asked to take the dearest model out for now and keep it as a to-do. Th
 - **Cost, guessed again:** stage one about 8,900 neurons (Gemma 550, gpt-oss-120b 1,600, DeepSeek 1,800, Qwen 4,900), stage two at most 17,000 if the three dearest go through, the agent on Gemma 1,500, part 3 2,000. About 29,000 in all: at most about $0.35 at $0.011 for 1,000, and about $0.20 once each day's free 10,000 are counted. Not measured.
 
 ## The READMEs show the practice numbers, drawn from the saved runs (22 Dec 2026)
-The owner asked on 22 Dec 2026 to finish everything that doesn't wait for Cloudflare's AI. The READMEs are that: the main one and one each for the chatbot, the order agent, and quality and cost ([spec](specs/readmes.md)). This changes the rule of 21 Dec that no README shows a number before the measurement run. A hiring manager who opens the repo today should see what was measured, and a page that says "numbers later" shows nothing.
+The owner asked on 22 Dec 2026 to finish everything that doesn't wait for Cloudflare's AI. The READMEs are that: the main one and one each for the chatbot, the order agent, and quality and cost ([spec](specs/readmes.md)). This changes the rule of 21 Dec that no README shows a number before the measurement run. A visitor who opens the repo today should see what was measured, and a page that says "numbers later" shows nothing.
 
 - **Every number is marked provisional,** with its date, its model and "practice questions". The held-back questions have not been run, and each page says so beside its table.
 - **Numbers are drawn, not typed.** `harness/readme-numbers` writes each page's badges, tables and chart from the files under `evals/results/`, and `istack check` fails when a page and its run disagree. Typed numbers go stale the day a run is repeated.
@@ -630,7 +630,7 @@ The owner asked for the repo to be public. The history was searched first, on ev
 - **Rules, not care.** Private details, dead links and the shapes of keys stop a publish and name their fix, and every merge runs them as `check public-copy`. Each is proven on a bad and an allowed sample in `harness/selftest`.
 - **One commit a publish,** "Kazbek, as of <date>", by the owner's GitHub noreply address.
 - **The owner publishes.** The hard blocks stay, and the script refuses in a Claude Code session.
-- **Taken out of the pages on `main`:** the name of the owner's other product and accounts, the job search, and links to pull requests. `CLAUDE.md` still says who builds and who sets direction.
+- **Taken out of the pages on `main`:** private details, and links to pull requests. `CLAUDE.md` still says who builds and who sets direction.
 
 
 ## Three switches for the public page, in place of one (22 Dec 2026)
@@ -1036,3 +1036,19 @@ A `verify` skill, with two programs it runs. `harness/app` starts all four parts
 - **Chrome, not Playwright's own browser:** the mountain needs the Mac's graphics.
 ## The day's money limit counts hidden thinking (23 Dec 2026)
 The live chat and the live agent each stop at a day's spend that they count themselves. They counted the words a model reports as written. Some models put their thinking only in the total, which the gateway already knew and these two didn't. **Now** both count whichever is larger. What the two chosen models report didn't matter here: the limit must hold for the next model too. The stop of $0.50 a day at Cloudflare stood behind them all the time.
+
+## The private repo is the workshop again (23 Dec 2026)
+This morning's move to one repo ("One repo on GitHub, and merging on the Mac", above) left the history of all new work on one Mac, with no second copy. The owner was told the price only afterwards, and chose to keep the private repo.
+
+| Way | For | Against |
+|---|---|---|
+| Merging on the Mac only | One repo to think about | One broken disk loses the history; a merge script of our own to keep, which knew fewer rules than istack's |
+| The same, with a push to GitHub now and then | No pull requests | The copy is as old as the last time somebody remembered |
+| **Pull requests on the private repo, merged with `istack merge`** | Every branch is on GitHub before it merges; istack's rules, all of them; nothing to maintain | Two repos, and GitHub has to be up for a merge |
+
+- **Undone by hand, not with `git revert`:** istack's rules level 3, the `verify` skill and Claude's publishing came after the move, and stay.
+- **Before the first push** 57 commits were searched for keys with two programs, each tried on a made-up key first. Nothing was found, and the histories fitted, so nothing was forced.
+- **`harness/publish` copies GitHub's `main` again,** so what isn't merged there isn't published. It also has two more rules for private wording.
+- **The lesson:** a change that takes away a backup is said out loud, with its price, before it is made.
+
+(ADR 0021)

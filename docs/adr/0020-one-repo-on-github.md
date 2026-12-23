@@ -1,7 +1,7 @@
 # 0020. One repo on GitHub, and merging on the Mac
 
 ## Status
-Accepted, 23 Dec 2026. Replaces [0015](0015-pull-requests-on-a-private-repo.md), and changes [0018](0018-the-public-repo-is-a-copy-without-history.md) and [0019](0019-one-way-to-merge.md).
+Replaced by [0021](0021-the-private-repo-is-the-workshop-again.md) on 23 Dec 2026, the day it was accepted.
 
 ## Context
 There were two repos on GitHub: a private one where the work was merged, and the public copy. The owner uses only the public one and asked for the private one to be deleted. `istack merge` merges GitHub pull requests, so it can't work without that repo.

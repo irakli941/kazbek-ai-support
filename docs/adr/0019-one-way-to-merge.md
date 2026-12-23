@@ -25,7 +25,7 @@ Teams that publish how their agents work put these steps in code and not in inst
 
 ## Changes
 - 23 Dec 2026: rules level 3. A page says what it is in a `Kind:` line, and the rules for a fix and a feature follow from that and not only from the title. A feature has a test and was tried in the running app, or says why not.
-- 23 Dec 2026: there are no pull requests any more, so `harness/merge` took the place of `istack merge` ([ADR 0020](0020-one-repo-on-github.md)). The order stays: the rules, the checks, then the merge of exactly what passed.
+- 23 Dec 2026: for a few hours there were no pull requests, and a script of our own merged on the Mac ([0020](0020-one-repo-on-github.md)). `istack merge` is back ([0021](0021-the-private-repo-is-the-workshop-again.md)).
 
 ## Consequences
 - A merge takes as long as the checks, unless they already passed on exactly the same files.

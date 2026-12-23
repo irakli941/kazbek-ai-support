@@ -1,7 +1,7 @@
 # 0015. Work reaches main through pull requests on a private repo
 
 ## Status
-Replaced by [0020](0020-one-repo-on-github.md) on 23 Dec 2026. Accepted on 21 Dec 2026, in place of [0007](0007-merge-locally-until-the-owner-says-push.md).
+Accepted, 21 Dec 2026. Replaces [0007](0007-merge-locally-until-the-owner-says-push.md). Set aside for a few hours on 23 Dec 2026 ([0020](0020-one-repo-on-github.md)), and back since ([0021](0021-the-private-repo-is-the-workshop-again.md)).
 
 ## Context
 On 21 Dec 2026 the owner asked to move the work to GitHub. Half-built work shouldn't be public in a portfolio, and there was no copy of it outside one Mac.

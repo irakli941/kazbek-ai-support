@@ -18,7 +18,7 @@ Free GitHub Actions minutes for private repos run out, and nothing here may be b
 - 21 Dec 2026: the harness moved out of the project. The Perl and `sh` scripts for the checks, the docs lint and the formatter became the `istack` program. What istack doesn't know stayed in `harness/`: `heavy` (ADR 0010), `screens` (ADR 0007) and `selftest`.
 - 21 Dec 2026: until there is a GitHub repo, `istack check` without `--pr` is the gate, and the summary goes in the merge commit ([0007](0007-merge-locally-until-the-owner-says-push.md)).
 - 21 Dec 2026: the GitHub repo exists, so `istack check --pr <n>` is the gate again ([0015](0015-pull-requests-on-a-private-repo.md)).
-- 23 Dec 2026: no pull requests any more. `harness/merge` runs `istack check` and writes its summary into the merge ([0020](0020-one-repo-on-github.md)).
+- 23 Dec 2026: for a few hours a script of our own ran `istack check` and merged on the Mac ([0020](0020-one-repo-on-github.md)); `istack merge` is back ([0021](0021-the-private-repo-is-the-workshop-again.md)).
 - 22 Dec 2026: rules level 2. The proof is written by `istack merge` instead of pasted.
 
 ## Consequences

@@ -12,7 +12,7 @@ An AI customer-support stack for Kazbek, a fictional online shop for outdoor gea
 Models are free: a hosted one (Gemini's free tier) for running it on your own computer and for the measurements, because small local models are weaker at Georgian, and open models on Cloudflare for the public demo. No model runs on the Mac (the owner, 22 Dec 2026; a local one was the fallback before). Every README shows the numbers of each, and says which one the public demo runs.
 
 ## Who it is for
-- **People judging the owner's work:** hiring managers and engineers who open the repo, read a README, and want to run it in minutes and see honest numbers.
+- **Engineers and other visitors** who open the repo, read a README, and want to run it in minutes and see honest numbers.
 - **In the story:** shoppers who ask in English or Georgian, and the shop's support person who approves refunds.
 
 ## Status words

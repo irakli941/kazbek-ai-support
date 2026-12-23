@@ -2,7 +2,7 @@
 Status: tested live on 22 Dec 2026: the owner published, and the public repo was opened signed out. It showed one commit by the noreply address, neither left-out page, and its pictures. GitHub's settings are on
 
 ## What people get
-A public repo, `irakli941/kazbek-ai-support`, that holds the project as it stands on `main` and none of how it got there: no old commits, branches or pull requests. The workshop, with its history, is the git repo on the owner's Mac ([ADR 0020](../adr/0020-one-repo-on-github.md)).
+A public repo, `irakli941/kazbek-ai-support`, that holds the project as it stands on `main` and none of how it got there: no old commits, branches or pull requests. The workshop, with its history, is a private repo ([ADR 0021](../adr/0021-the-private-repo-is-the-workshop-again.md)).
 
 ```bash
 harness/publish --check     # builds the public copy and runs its rules. Pushes nothing
@@ -16,12 +16,12 @@ harness/publish             # makes the copy the public repo's next commit
 
 | Rule | Catches | The fix it names |
 |---|---|---|
-| Private details | The owner's other product and accounts, a real mail address, a home folder, a link into a private chat, the job search, a remark about who judged an answer or didn't | Say it without the detail, or mark the line private |
+| Private details | The owner's other product and accounts, a real mail address, a home folder, a link into a private chat, who the pages are meant to impress, a remark about who judged an answer or didn't | Say it without the detail, or mark the line private |
 | Dead links | A link into the private repo, and a link to a page that isn't in the copy, written in the line or as a reference (`[x]: path`). Code blocks are examples and are skipped | Take the link out, or mark the line private |
 | Not UTF-8 | A Markdown page in another encoding, whose private lines could not be taken out. Every other file is read whatever its encoding | Save it as UTF-8 |
 | Keys | The shapes of the common keys, a key-like name with a long value, a `.env` or key file | Take it out and change the key. The match is never printed |
 
-4. **Publishing** builds the copy of `main`, runs the rules, replaces the public repo's files with the copy and commits once: "Kazbek, as of 22 Dec 2026", by the owner's GitHub noreply address. Nothing of a private commit's words goes into the message. Nothing changed means no commit.
+4. **Publishing** fetches `origin`, builds the copy of its `main`, runs the rules, replaces the public repo's files with the copy and commits once: "Kazbek, as of 22 Dec 2026", by the owner's GitHub noreply address. Nothing of a private commit's words goes into the message. Nothing changed means no commit.
 5. **Every merge checks it.** `harness/publish --check` is in `harness/checks`, so a private detail or a dead link stops the merge that brings it, not on publishing day.
 
 ## Rules it must follow
@@ -34,7 +34,7 @@ harness/publish             # makes the copy the public repo's next commit
 - **Run twice, or stopped half-way:** the copy and the clone are temporary. The next run starts over and ends in the same place.
 - **The public repo doesn't exist yet:** the first run creates it, public and empty, then pushes.
 - **Someone changed the public repo by hand,** or merged a pull request there: the next publish replaces its files with the copy, and the change is gone. A correction from a visitor is made in the workshop and arrives with the next publish.
-- **A finding on publishing day:** nothing is pushed. Fix it on a branch, merge, then publish.
+- **A finding on publishing day:** nothing is pushed. Fix it by pull request, merge, then publish.
 - **GitHub is down:** nothing is pushed, and nothing is lost. Run it again.
 
 ## Settled while grilling
