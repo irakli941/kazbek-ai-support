@@ -1,5 +1,5 @@
 # Agent: the test set
-Status: building (on main, reviewed; left: the final runs)
+Status: tested live (22 Dec 2026, 90 held-back plays with the hosted models. Left: the final runs)
 
 ## What people get
 Numbers that say how often the agent does the right thing, for the hosted models, and a check that stops a change that makes it worse.

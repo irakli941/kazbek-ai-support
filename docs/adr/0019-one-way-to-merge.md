@@ -24,6 +24,7 @@ Teams that publish how their agents work put these steps in code and not in inst
 - **GitHub's merge queue.** It isn't there for private repositories on the free plan.
 
 ## Changes
+- 23 Dec 2026: rules level 3. A page says what it is in a `Kind:` line, and the rules for a fix and a feature follow from that and not only from the title. A feature has a test and was tried in the running app, or says why not.
 - 23 Dec 2026: there are no pull requests any more, so `harness/merge` took the place of `istack merge` ([ADR 0020](0020-one-repo-on-github.md)). The order stays: the rules, the checks, then the merge of exactly what passed.
 
 ## Consequences

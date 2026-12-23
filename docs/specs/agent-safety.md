@@ -1,5 +1,5 @@
 # Agent: limits, failures, attacks, personal data, the log and the research sub-agent
-Status: built (21 Dec 2026; left: the step limit live, the comparisons at the end)
+Status: tested live (23 Dec 2026, in Chrome with the live site's models: attacks in both languages, a phone number, a broken tool and the research sub-agent. Left: the step limit, which only tests show, and the comparisons at the end)
 
 ## What people get
 An agent that stops, says so and calls a person when something is off, and can't be talked into harm.

@@ -25,6 +25,11 @@ FINDING = re.compile(r"^[-*+][ \t]+.*", re.MULTILINE)
 ANSWERED = re.compile(r"[-*+][ \t]+(fixed|later|dismissed): *[^\s<]", re.IGNORECASE)
 NONE_FOUND = re.compile(r"^([-*+][ \t]+)?no findings\b", re.IGNORECASE | re.MULTILINE)
 FIX = re.compile(r"(bug ?)?fix(es|ed)?\b", re.IGNORECASE)
+FEATURE = re.compile(r"feat(ure)?\b", re.IGNORECASE)
+KIND = re.compile(r"^Kind:(.*)$", re.MULTILINE)
+KINDS = {"feature", "fix", "other"}
+# The template's own label, with nothing after it.
+EMPTY_TRIED = re.compile(r"^Tried:[ \t]*\n?", re.MULTILINE)
 
 
 class RefusalError(Exception):
@@ -45,8 +50,8 @@ def listed(root: Path, kind: str) -> list[str]:
     return [line.split(":", 1)[1].strip() for line in lines if line.startswith(f"{kind}:")]
 
 
-def changed(root: Path, *paths: str, only: str = "ACDMRT") -> list[str]:
-    diff = ("diff", "--name-only", f"--diff-filter={only}", "main...HEAD", "--")
+def changed(root: Path, *paths: str, only: str = "ACDMRT", alike: int = 50) -> list[str]:
+    diff = ("diff", "--name-only", f"-M{alike}%", f"--diff-filter={only}", "main...HEAD", "--")
     return git(*diff, *paths, cwd=root).splitlines()
 
 
@@ -69,17 +74,48 @@ def reviewed(body: str) -> bool:
     return all(ANSWERED.match(line) or NONE_FOUND.match(line) for line in findings)
 
 
+def kinds(body: str) -> set[str]:
+    words = ",".join(KIND.findall(body)).split(",")
+    return {word.strip().lower() for word in words} - {""}
+
+
+def untried(root: Path, body: str) -> list[str]:
+    """What a feature still lacks: a test, and somebody who used it."""
+    found = []
+    tests = listed(root, "tests")
+    # alike=100: a test file that only moved is no test, one that moved and grew is.
+    tested = tests and changed(root, *tests, only="ACMT", alike=100)
+    if not tested and not says(body, "No test"):
+        found.append("A feature needs a test, or `No test: <why>`.")
+    if not says(body, "Tried") and not says(body, "Not tried"):
+        found.append(
+            "Use the feature in the running app (the `verify` skill), then write "
+            "`Tried: <what you did, and what you saw>` or `Not tried: <why>`."
+        )
+    return found
+
+
 def problems(root: Path, common: Path, title: str, body: str) -> list[str]:
+    filled = EMPTY_TRIED.sub("", body)
     found = [
         f"The page has no `## {name}`."
         for name in SECTIONS
-        if not re.search(rf"^## {name}[ \t]*\n+(?!## )\S", body, re.MULTILINE)
+        if not re.search(rf"^## {name}[ \t]*\n+(?!## )\S", filled, re.MULTILINE)
     ]
-    if changed(root, ".", ":(exclude)docs") and not reviewed(body):
-        found.append(
-            "Run /code-review, then answer each finding under `## Review`: "
-            "`- fixed: ...`, `- later: ...` or `- dismissed: ...`. With none: `No findings`."
-        )
+    kind = kinds(body)
+    if changed(root, ".", ":(exclude)docs"):
+        if not reviewed(body):
+            found.append(
+                "Run /code-review, then answer each finding under `## Review`: "
+                "`- fixed: ...`, `- later: ...` or `- dismissed: ...`. With none: `No findings`."
+            )
+        if not kind or kind - KINDS:
+            found.append(
+                "Say what this is: `Kind: feature` (people can do something new), `Kind: fix` "
+                "(something worked wrong) or `Kind: other`. More than one: `Kind: feature, fix`."
+            )
+        if "feature" in kind or FEATURE.match(title):
+            found += untried(root, body)
     guards = changed(root, *ALWAYS_GUARDS, *listed(root, "guards"))
     tests = listed(root, "tests")
     guards += [f"{path} (deleted)" for path in changed(root, *tests, only="D")] if tests else []
@@ -92,7 +128,8 @@ def problems(root: Path, common: Path, title: str, body: str) -> list[str]:
             "Write `Screens looked at: <which, and what you saw>` or `No screenshots: <why>` "
             f"for {', '.join(screens)}."
         )
-    if FIX.match(title) and not says(body, "No failing test") and not proven(root, common):
+    is_fix = "fix" in kind or FIX.match(title)
+    if is_fix and not says(body, "No failing test") and not proven(root, common):
         found.append("Run `istack prove <command of the test>`, or write `No failing test: <why>`.")
     return found
 

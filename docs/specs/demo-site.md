@@ -1,5 +1,5 @@
 # The demo site: the live mountain
-Status: building (step 1, the moving mountain, is on `main` and was tried in a real browser on 21 Dec 2026. Its look changed that day to snow and rock in black and white, after the owner's note and his yes to the brand plan. Step 2, asking, is being built; steps 3 to 5 are not started)
+Status: tested live (23 Dec 2026, the published site in Chrome: the mountain, the stops, a saved question replayed, the refund, today's numbers and the test results. Each step has a spec of its own)
 
 ## What people get
 One page for all three parts. Mount Kazbek fills the screen in real 3D and can be spun. A visitor types a question on it, in English or Georgian. The question lands on the mountain as a light and the answer opens. Pressing a light opens "Why this answer". A refund arrives as a paper receipt the visitor signs with a swipe. Live numbers stand around the mountain.

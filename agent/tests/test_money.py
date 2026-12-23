@@ -89,3 +89,36 @@ def test_refunds_never_exceed_what_was_paid(
                 assert final.get(row["id"], row["status"]) == row["status"]
                 if row["status"] != "waiting":
                     final[row["id"]] = row["status"]
+
+
+def give_back(database: Database, order: Order, sku: str) -> dict[str, object]:
+    request = ReturnRequest(order.id, (Item(sku, 1),), "faulty", unused=True, handover="shop")
+    return desk_of(database, order).start_return(request, f"{order.id}/{sku}")
+
+
+def test_the_delivery_price_comes_back_once(database: Database) -> None:
+    """The customer keeps one of three things, so the price of the order hides no second one."""
+    order = ORDERS["NO-1031"]
+    first, second = order.lines
+    lines = (first.model_copy(update={"quantity": 2}), second)
+    order = order.model_copy(update={"lines": lines})
+    with database.change() as db:
+        db.execute("UPDATE orders SET body = ? WHERE id = ?", (order.model_dump_json(), order.id))
+    for line in order.lines:
+        give_back(database, order, line.sku)
+    with database.read() as db:
+        amounts = [row["amount"] for row in db.execute("SELECT amount FROM refunds ORDER BY id")]
+    delivery = order.delivery.price_usd * 100
+    assert delivery > 0
+    assert amounts == [order.unit_paid(first) + delivery, order.unit_paid(second)]
+
+
+def test_a_return_gives_no_more_than_is_left_of_what_was_paid(database: Database) -> None:
+    order = ORDERS["NO-1001"]
+    with database.change() as db:
+        db.execute(
+            "INSERT INTO refunds (order_id, conversation, amount, why, status) "
+            "VALUES (?, 'talk', ?, 'given by the desk', 'paid')",
+            (order.id, order.total - 100),
+        )
+    assert give_back(database, order, order.lines[0].sku)["refund"] == "$1"

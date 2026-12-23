@@ -2,8 +2,10 @@
 #   check <name>: <command>
 # Write the command itself, not the name of a script that holds it, such as one in package.json. A
 # PR that changes this file says why, and nobody asks when the script changes.
-# The formatter, given one file at a time. Claude Code runs it after each edit (`istack format-edited`):
-#   format: <command that formats the files named after it>
+# The formatter, given one file at a time. The commit hook runs it on each file of a commit
+# (`istack format-staged`), of any type, so it has to skip the ones it doesn't know, such as
+# `npx prettier --write --ignore-unknown`:
+#   format: <command that formats the file named after it>
 # Files people see. A PR that changes one shows the changed screens, or says why not:
 #   screens: <folder or file>
 # Where the tests are. `istack prove` tells the test from the fix by it, and a PR that deletes a
@@ -15,7 +17,7 @@
 # A check with nothing to do ends with exit code 77 and says why on its last line.
 
 # The rules this project is checked by. A newer istack still checks it the same way.
-istack: 2
+istack: 3
 
 # `istack merge` tests the newest main, so its packages must be there too. `uv run` installs the
 # Python ones by itself; npm doesn't.
@@ -30,7 +32,7 @@ guards: harness/heavy
 guards: harness/publish
 guards: harness/merge
 # The measurement run, readme and public-copy tools, with the chatbot's ruff and mypy and its own strict settings.
-check harness-lint: cd chatbot && uv run ruff check ../harness/overnight ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py ../harness/readme-film ../harness/publish ../harness/merge && uv run ruff format --check ../harness/overnight ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py ../harness/readme-film ../harness/publish ../harness/merge && uv run mypy --strict ../harness/overnight && uv run mypy --strict ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py && uv run --with playwright==1.60.0 --with pillow mypy --strict ../harness/readme-film && uv run mypy --strict ../harness/publish && uv run mypy --strict ../harness/merge
+check harness-lint: cd chatbot && uv run ruff check ../harness/overnight ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py ../harness/readme-film ../harness/publish ../harness/merge ../harness/app ../harness/try && uv run ruff format --check ../harness/overnight ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py ../harness/readme-film ../harness/publish ../harness/merge ../harness/app ../harness/try && uv run mypy --strict ../harness/overnight && uv run mypy --strict ../harness/readme-numbers ../harness/readme_look.py ../harness/readme_diagrams.py && uv run --with playwright==1.60.0 --with pillow mypy --strict ../harness/readme-film && uv run --with playwright==1.60.0 mypy --strict ../harness/try && uv run mypy --strict ../harness/app && uv run mypy --strict ../harness/publish && uv run mypy --strict ../harness/merge
 guards: harness/ruff.toml
 # Every README's badges, tables and charts are what the saved runs give (rule 8). It reads files only.
 check readme-numbers: harness/readme-numbers --check

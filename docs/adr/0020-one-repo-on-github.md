@@ -9,13 +9,16 @@ There were two repos on GitHub: a private one where the work was merged, and the
 ## Decision
 - **The workshop is the git repo on the owner's Mac.** GitHub has one repo, the public `irakli941/kazbek-ai-support`, still a copy without history made by `harness/publish`.
 - **`harness/merge <page.md>` is the one way to `main`.** It brings `main` into the branch, holds the page to its rules, runs `istack check` on the result and merges exactly that commit. The page and the checks' summary become the message of the merge, so `git log --first-parent main` reads like the list of pull requests did.
-- **The page says what a pull request said:** `# Title`, then `## Why`, `## What changed`, `## Proof` and `## Review`, where each finding of `/code-review` starts with `fixed:`, `later:` or `dismissed:`, or the section says `No findings`. When they apply, on lines of their own: `Guards changed: <why>`, `Screens looked at: <which, and what you saw>` or `No screenshots: <why>`, and `No failing test: <why>`.
+- **The page says what a pull request said:** `# Title` and a `Kind:` line (feature, fix or other), then `## Why`, `## What changed`, `## Proof` and `## Review`, where each finding of `/code-review` starts with `fixed:`, `later:` or `dismissed:`, or the section says `No findings`. When they apply, on lines of their own: `Guards changed: <why>`, `Screens looked at: <which, and what you saw>` or `No screenshots: <why>`, and `No failing test: <why>`. A feature has `Tried: <what you did, and what you saw>` or `Not tried: <why>`, and a test or `No test: <why>`.
 - **`origin` is this repo itself** (`git remote set-url origin .`). `istack prove` fetches `main` from `origin`, and so goes on working. `harness/publish` reads `main` directly. Nothing can be pushed to the public repo by a slip, because no remote points there.
 
 ## Not done, and why
 - **Pull requests on the public repo.** Every branch and working note would be public, and a public history can't be taken back (ADR 0018).
 - **A stand-in for GitHub's `gh` program,** so `istack merge` could stay. It would have to follow every change of both.
 - **Merging without a script,** as before there was a repo ([0007](0007-merge-locally-until-the-owner-says-push.md)). Nothing would hold the order: checks first, then the merge of just that commit.
+
+## Changes
+- 23 Dec 2026: the `Kind:`, `Tried:` and `No test:` lines, with istack's rules level 3.
 
 ## Consequences
 - Only the Mac holds the history and the workshop-only pages. The public repo holds the rest of the project, as of the last publish.

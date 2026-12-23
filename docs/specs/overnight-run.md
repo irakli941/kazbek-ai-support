@@ -1,5 +1,5 @@
 # The overnight measurement run
-Status: built, and tried with canned answers on 22 Dec 2026. The full run waits for the site ([how to run it](../runbooks/run-the-measurement.md))
+Status: built. The model comparison finished on 22 Dec 2026 with the hosted models; the other steps were tried with canned answers only ([how to run it](../runbooks/run-the-measurement.md))
 
 ## What people get
 One command that makes every number the three READMEs need, in English and Georgian, and can be stopped and started again without losing or repeating work.

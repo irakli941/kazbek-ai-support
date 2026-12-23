@@ -229,6 +229,17 @@ async def test_a_loop_ends_at_the_limit_with_a_person(
     assert "passed it to a person" in everything_said(database, talk.id)[-1]["text"]
 
 
+async def test_too_many_calls_in_one_reply_are_not_run_and_end_the_turn(
+    shop: ShopFiles, database: Database, talk: Conversation
+) -> None:
+    calls = [("search_shop", {"query": f"tent {place}"}) for place in range(20)]
+    fake = FakeModel([uses(*calls), says("Here are the tents.")])
+    spent = await agent_with(shop, fake).hear(database, talk, "tents")
+    assert spent.steps == 1
+    assert happened(database, talk).count("used search_shop") == 12
+    assert "passed it to a person" in everything_said(database, talk.id)[-1]["text"]
+
+
 async def test_no_ticket_is_promised_when_none_was_opened(
     shop: ShopFiles, database: Database, talk: Conversation
 ) -> None:

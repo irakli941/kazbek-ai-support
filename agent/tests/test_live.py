@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from hypothesis import given
+from hypothesis import strategies as st
 from pydantic import JsonValue
 
 from agent.live import (
@@ -170,6 +172,18 @@ def test_what_a_call_costs_errs_high() -> None:
     )
     assert unknown == pytest.approx((1_000 * 0.1 + 1_500 * 0.3) / 1_000_000, rel=0.02)
     assert cost("@cf/some/new-model", {}, {}) == DOLLARS_A_DAY
+
+
+@given(st.integers(0, 50_000), st.integers(0, 5_000), st.integers(0, 5_000))
+def test_thinking_that_only_the_total_shows_is_counted(read: int, told: int, hidden: int) -> None:
+    usage: dict[str, JsonValue] = {
+        "prompt_tokens": read,
+        "completion_tokens": told,
+        "total_tokens": read + told + hidden,
+    }
+    price = PRICES[MODELS[0]]
+    owed = (read * price[0] + (told + hidden) * price[1]) / 1_000_000
+    assert cost(MODELS[0], {}, {"usage": usage}) == pytest.approx(owed)
 
 
 def test_a_page_starts_in_a_moment() -> None:

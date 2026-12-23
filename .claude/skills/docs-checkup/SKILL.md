@@ -21,9 +21,10 @@ description: Check all of docs/ against the code on main and fix what is stale. 
    - two pages that contradict each other: different numbers, limits, names or flag states. Take each number and rule in `docs/platforms/`, `docs/architecture/` and `CLAUDE.md` and grep for it elsewhere;
    - a decision in `docs/decisions.md` since the window that reverses an ADR without a "Changes" line there;
    - an item in `docs/owner-todo.md` that is already done.
-4. **Fix the pages in one docs PR.** The code on `main` settles a disagreement. When the code looks wrong rather than the page, leave the page and report the bug.
-5. **Run the walk test** below on the fixed pages.
-6. **Move the "Checked against" line** to today and the last PR, log the checkup in `docs/decisions.md`, and list in the PR body what was stale. The same kind of staleness for the second time becomes a check: a test, or another line in `harness/checks` (ADR 0003).
+4. **Look for parts nobody uses.** `istack parts` says when each skill and command was last used on this machine. For each one that is off or `never` used, find out why: it had no occasion yet, nothing says when to use it, or nobody needs it. Fix the pointer, or propose to the owner to take the part out. An unused part is not a stale page, but the README and `CLAUDE.md` promise it.
+5. **Fix the pages in one docs PR.** The code on `main` settles a disagreement. When the code looks wrong rather than the page, leave the page and report the bug.
+6. **Run the walk test** below on the fixed pages.
+7. **Move the "Checked against" line** to today and the last PR, log the checkup in `docs/decisions.md`, and list in the PR body what was stale. The same kind of staleness for the second time becomes a check: a test, or another line in `harness/checks` (ADR 0003).
 
 ## The walk test
 

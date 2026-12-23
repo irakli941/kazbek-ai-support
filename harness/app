@@ -1,0 +1,265 @@
+#!/usr/bin/env -S uv run --no-project --script
+# /// script
+# requires-python = ">=3.13"
+# dependencies = []
+# ///
+"""Starts the whole app on this computer for a check, says whether it is worth driving, stops it.
+
+    harness/app start [part ...] [--set part.NAME=value ...]
+    harness/app doctor
+    harness/app stop
+
+Parts: gateway, chatbot, agent, site. No name means all four. The programs load the model keys
+themselves from the main checkout's chatbot/.env. What they write goes in .cache/verify/run, which
+`stop` removes. Proofs go in .cache/verify/evidence, which stays (.claude/skills/verify/SKILL.md).
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RUN = ROOT / ".cache" / "verify" / "run"
+STATE = RUN / "started.json"
+PATIENCE = 90  # seconds until a part answers; the first start builds its environment
+GATEWAY = "http://127.0.0.1:8330"
+KEY = "kazbek-verify-only"  # opens nothing but this gateway, on this computer, while it runs
+
+
+@dataclass(frozen=True, slots=True)
+class Part:
+    folder: str
+    port: int
+    ready: str  # an address that answers only when the part can be used
+    command: tuple[str, ...]
+    keys: bool
+    settings: dict[str, str]
+
+
+@dataclass(frozen=True, slots=True)
+class Started:
+    name: str
+    pid: int
+    port: int
+    code: str
+    born: str  # the system gives a number again, so the number alone may be somebody else's by now
+
+
+PARTS = {
+    # The live site's models, and none of Google's: its 500 free requests a day are for measuring.
+    "gateway": Part(
+        "quality",
+        8330,
+        "/api/measured",
+        ("quality",),
+        keys=True,
+        settings={
+            "PUBLIC_DEMO": "true",
+            "GATEWAY_KEY": KEY,
+            "GATEWAY_URL": "",
+            "DATA_DIR": str(RUN / "gateway"),
+        },
+    ),
+    "chatbot": Part(
+        "chatbot",
+        8310,
+        "/api/about",
+        ("chatbot",),
+        keys=True,
+        settings={"GATEWAY_URL": GATEWAY, "GATEWAY_KEY": KEY, "CACHE_DIR": str(RUN / "chatbot")},
+    ),
+    "agent": Part(
+        "agent",
+        8320,
+        "/api/people",
+        ("agent",),
+        keys=False,
+        settings={"GATEWAY_URL": GATEWAY, "GATEWAY_KEY": KEY, "VISITS_DIR": str(RUN / "visits")},
+    ),
+    "site": Part("site", 5183, "/", ("npm", "run", "dev"), keys=False, settings={}),
+}
+
+
+def git(*args: str) -> str:
+    return subprocess.run(
+        ["git", *args], cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.strip()
+
+
+def keys_file() -> Path:
+    """Only its path: uv reads it, for the program it starts."""
+    return Path(git("rev-parse", "--path-format=absolute", "--git-common-dir")).parent.joinpath(
+        "chatbot", ".env"
+    )
+
+
+def code_of(part: Part) -> str:
+    """Changes with every edit a running program can't know of, saved in git or not."""
+    if part.folder == "site":
+        return ""  # Vite reloads it by itself
+    about = [part.folder, "store"]
+    seen = hashlib.sha256(git("diff", "--binary", "HEAD", "--", *about).encode())
+    seen.update(git("rev-parse", *(f"HEAD:{one}" for one in about)).encode())
+    for path in git("ls-files", "--others", "--exclude-standard", "--", *about).splitlines():
+        seen.update(path.encode() + (ROOT / path).read_bytes())
+    return seen.hexdigest()
+
+
+def taken(port: int) -> bool:
+    """On either of the two addresses that "localhost" means."""
+    for family, address in ((socket.AF_INET, "127.0.0.1"), (socket.AF_INET6, "::1")):
+        with socket.socket(family) as one:
+            if one.connect_ex((address, port)) == 0:
+                return True
+    return False
+
+
+def answers(part: Part) -> str:
+    """Empty when the part can be used, or what is wrong."""
+    # Vite listens on whichever of the two addresses "localhost" means.
+    where = "localhost" if part.folder == "site" else "127.0.0.1"
+    try:
+        with urllib.request.urlopen(f"http://{where}:{part.port}{part.ready}", timeout=5) as reply:
+            return "" if reply.status == 200 else f"answers {reply.status}"  # noqa: PLR2004 - HTTP's yes
+    except urllib.error.HTTPError as error:
+        return f"answers {error.code}"
+    except OSError as error:
+        return f"doesn't answer ({error})"
+
+
+def born(pid: int) -> str:
+    """When this process began. Empty once it has ended."""
+    asked = ["ps", "-o", "lstart=", "-p", str(pid)]
+    return subprocess.run(asked, capture_output=True, text=True, check=False).stdout.strip()
+
+
+def alive(one: Started) -> bool:
+    return one.born != "" and born(one.pid) == one.born
+
+
+def started() -> list[Started]:
+    return [Started(**one) for one in json.loads(STATE.read_text())] if STATE.exists() else []
+
+
+def remember(running: list[Started]) -> None:
+    STATE.write_text(json.dumps([asdict(one) for one in running], indent=1))
+
+
+def start(names: list[str], changes: dict[str, dict[str, str]]) -> None:
+    running = started()
+    for name in names:
+        if taken(PARTS[name].port):
+            sys.exit(f"Port {PARTS[name].port} is in use, so {name} can't start. See `doctor`.")
+    RUN.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        part = PARTS[name]
+        command = part.command
+        if part.folder != "site":
+            loaded = ("--env-file", str(keys_file())) if part.keys else ()
+            command = ("uv", "run", *loaded, *part.command)
+        with (RUN / f"{name}.log").open("ab") as log:
+            process = subprocess.Popen(
+                command,
+                cwd=ROOT / part.folder,
+                env={**os.environ, **part.settings, **changes.get(name, {})},
+                stdin=subprocess.DEVNULL,
+                stdout=log,
+                stderr=log,
+                start_new_session=True,  # a group of its own, so `stop` ends its children too
+            )
+        code = code_of(part)
+        running.append(Started(name, process.pid, part.port, code, born(process.pid)))
+        remember(running)  # after each one: a start that fails half-way can still be stopped
+        wait_for(name, process)
+        print(f"ok   {name}: http://localhost:{part.port}")
+
+
+def wait_for(name: str, process: subprocess.Popen[bytes]) -> None:
+    end = time.monotonic() + PATIENCE
+    # Its own life is asked first: another folder's program may be the one that answers.
+    while (ended := process.poll() is not None) or (wrong := answers(PARTS[name])):
+        if ended:
+            wrong = "its process has ended"
+        if ended or time.monotonic() > end:
+            log = (RUN / f"{name}.log").read_text(errors="replace").splitlines()[-15:]
+            sys.exit("\n".join([f"{name} did not start: {wrong}", *log, "Now: harness/app stop"]))
+        time.sleep(0.3)
+
+
+def doctor() -> None:
+    """Changes nothing."""
+    running = started()
+    trouble = [] if running else ["nothing was started from this folder"]
+    for one in running:
+        wrong = "its process has ended" if not alive(one) else answers(PARTS[one.name])
+        if not wrong and one.code != code_of(PARTS[one.name]):
+            wrong = "the code has changed since the start: stop it and start it again"
+        print(f"{'FAIL' if wrong else 'ok  '} {one.name}{': ' if wrong else ''}{wrong}")
+        trouble += [wrong] if wrong else []
+    ours = {one.port for one in running}
+    for name, part in PARTS.items():
+        if part.port not in ours and taken(part.port):
+            trouble.append(name)
+            print(f"FAIL {name}: port {part.port} belongs to a program this folder didn't start")
+    if trouble:
+        sys.exit("Not worth driving." if running else "Nothing to drive: harness/app start")
+
+
+def stop() -> None:
+    running = started()
+    for one in running:
+        if alive(one):
+            os.killpg(one.pid, signal.SIGTERM)
+    end = time.monotonic() + 10
+    while any(alive(one) for one in running) and time.monotonic() < end:
+        time.sleep(0.1)
+    left = [one for one in running if alive(one)]
+    for one in left:
+        os.killpg(one.pid, signal.SIGKILL)
+    if RUN.exists():
+        shutil.rmtree(RUN)
+    print(f"Stopped {len(running)}. The proofs stay in {RUN.parent / 'evidence'}")
+
+
+def changed(asked: list[str]) -> dict[str, dict[str, str]]:
+    changes: dict[str, dict[str, str]] = {}
+    for one in asked:
+        name, dot, rest = one.partition(".")
+        setting, equals, value = rest.partition("=")
+        if not (dot and equals and name in PARTS):
+            sys.exit(f"--set takes part.NAME=value, not {one!r}")
+        changes.setdefault(name, {})[setting] = value
+    return changes
+
+
+def main() -> None:
+    arguments = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    arguments.add_argument("action", choices=("start", "doctor", "stop"))
+    arguments.add_argument("parts", nargs="*", metavar="part")
+    arguments.add_argument("--set", action="append", default=[], metavar="part.NAME=value")
+    asked = arguments.parse_args()
+    if unknown := set(asked.parts) - set(PARTS):
+        arguments.error(f"no such part: {', '.join(sorted(unknown))}")
+    if asked.action == "start":
+        start([name for name in PARTS if name in (asked.parts or PARTS)], changed(asked.set))
+    elif asked.action == "doctor":
+        doctor()
+    else:
+        stop()
+
+
+if __name__ == "__main__":
+    main()

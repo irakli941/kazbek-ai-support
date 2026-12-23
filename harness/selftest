@@ -20,7 +20,7 @@ is() {
 
 # The hard blocks this project adds (ADR 0009): no push that overwrites, deletes or goes elsewhere, no reading the key, nothing that reaches real customers or spends.
 is 'the project deny list' 0 '' perl -MJSON::PP -0777 -ne '$d = join "\n", @{decode_json($_)->{permissions}{deny}}; for ("Bash(git commit -n*)", "Bash(git commit * -n*)", "Bash(git commit -an*)", "Bash(git commit * -an)", "Bash(git commit * -an -*)", "Bash(git commit * -n)", "Bash(git commit * -nm*)", "Bash(git commit * -anm*)", "Bash(git commit * -n -*)", "Bash(gh * pr merge*)", "Bash(gh api *repos/*/merges*)", "Bash(gh api *enablePullRequestAutoMerge*)", "Bash(git push *+*)", "Bash(git push *--mirror*)", "Bash(git push *--delete*)", "Bash(git push * -d *)", "Bash(git push * :*)", "Bash(git push *://*)", "Bash(git remote add *)", "Bash(gh repo create *)", "Read(//**/.env)", qw(mcp__ddd4704f mcp__617e6d1b mcp__613f5627 mcp__99811c56)) { index($d, $_) >= 0 or die "no deny rule with $_\n" }' "$settings"
-is 'the formatter hook is switched on' 0 '' grep -q '"istack format-edited"' "$settings"
+is 'the skill counter is switched on' 0 '' grep -q '"istack skill-used"' "$settings"
 
 # One heavy job at a time, and only with memory to spare (ADR 0010).
 export HEAVY_PORT=24395 HEAVY_FREE_GB=8
@@ -276,11 +276,12 @@ is 'and nothing was pushed' 0 '2' count
 
 # Merging without GitHub (ADR 0020): only what passed, only with its page, and never half.
 mkdir -p "$tmp/bin"; printf '#!/bin/sh\necho; echo "## Local checks (x)"; echo "- pass test: 1s"; exit ${CHECK_ENDS:-0}\n' > "$tmp/bin/istack"; chmod +x "$tmp/bin/istack"
-page() { printf '# %s\n\n## Why\nw\n\n## What changed\nc\n\n## Proof\np\n\n## Review\n%s\n' "$1" "$2" > "$tmp/page.md"; }
+page() { printf '# %s\n\nKind: %s\n\n## Why\nw\n\n## What changed\nc\n\n## Proof\np\n\n## Review\n%s\n' "$1" "${3-other}" "$2" > "$tmp/page.md"; }
 branch() {
-  g -C "$tmp/r" worktree remove --force "$tmp/w" 2>/dev/null; repo; g -C "$tmp/r" config user.name t; g -C "$tmp/r" config user.email t@example.com
-  put a one; put harness/checks 'guards: rules'; put rules x; save first
-  g -C "$tmp/r" worktree add -q -b work "$tmp/w"; echo "$2" > "$tmp/w/$1"; g -C "$tmp/w" add -A; g -C "$tmp/w" commit -qm 'on the branch'
+  g -C "$tmp/r" worktree remove --force "$tmp/w" 2>/dev/null; repo; mkdir -p "$tmp/r/tests"; g -C "$tmp/r" config user.name t; g -C "$tmp/r" config user.email t@example.com
+  put a one; put harness/checks 'guards: rules
+tests: tests'; put rules x; save first
+  g -C "$tmp/r" worktree add -q -b work "$tmp/w"; mkdir -p "$tmp/w/tests"; echo "$2" > "$tmp/w/$1"; g -C "$tmp/w" add -A; g -C "$tmp/w" commit -qm 'on the branch'
 }
 merging() { (cd "$tmp/w" && PATH="$tmp/bin:$PATH" "$here/merge" "$tmp/page.md" 2>&1); }
 merges() { git -C "$tmp/r" rev-list --merges --count main; }
@@ -299,6 +300,27 @@ is 'a failed check stops it' 1 'A check failed' env CHECK_ENDS=1 sh -c 'cd "$1" 
 is 'and main stays as it was' 0 '0' merges
 page 'Fix two' 'No findings'
 is 'a fix without a proof is stopped' 1 'istack prove' merging
+page 'Two' 'No findings' 'fix'
+is 'nor a fix that only its kind names' 1 'istack prove' merging
+page 'Two' 'No findings' ''
+is 'a page that does not say what it is is stopped' 1 'Kind: feature' merging
+page 'Two' 'No findings' 'chore'
+is 'nor one with a kind nobody knows' 1 'Kind: feature' merging
+page 'Two' 'No findings' 'feature'
+is 'a feature without a test is stopped' 1 'needs a test' merging
+echo 'No test: nothing to see' >> "$tmp/page.md"
+is 'and one nobody tried' 1 'Use the feature' merging
+echo 'Tried: opened it' >> "$tmp/page.md"
+is 'a feature that says both is merged' 0 'Merged into main' merging
+branch tests/new x; page 'Two' 'No findings' 'feature'; echo 'Tried: opened it' >> "$tmp/page.md"
+is 'and so is one with a test' 0 'Merged into main' merging
+branch a two; seq 40 > "$tmp/r/tests/old"; g -C "$tmp/r" add -A; g -C "$tmp/r" commit -qm 'a test'; g -C "$tmp/w" merge -q main
+g -C "$tmp/w" mv tests/old tests/new; g -C "$tmp/w" commit -qm 'moved'; page 'Two' 'No findings' 'feature'; echo 'Tried: opened it' >> "$tmp/page.md"
+is 'a test that only moved is no test' 1 'needs a test' merging
+echo 41 >> "$tmp/w/tests/new"; g -C "$tmp/w" commit -qam 'grown'
+is 'one that moved and grew is' 0 'Merged into main' merging
+branch a two; page 'Two' 'No findings'; sed 's/^p$/Tried:/' "$tmp/page.md" > "$tmp/p" && mv "$tmp/p" "$tmp/page.md"
+is 'the label of the proof alone is no proof' 1 'no `## Proof`' merging
 page 'Two' 'No findings'; echo three > "$tmp/r/a"
 is 'main with loose changes is left alone' 1 'Not everything is committed' merging
 save 'main moved'

@@ -15,6 +15,7 @@ from hypothesis import strategies as st
 
 from chatbot.core.limits import DAY, HOUR
 from chatbot.core.passages import Passage
+from chatbot.services.chat_models import PRICES
 from chatbot.services.live import (
     DOLLARS_A_DAY,
     MODELS,
@@ -105,6 +106,20 @@ def test_a_reply_without_usage_is_counted_by_its_length() -> None:
     usage = {"choices": [], "usage": {"prompt_tokens": 812, "completion_tokens": None}}
     spending.counted(lambda _n, _b: usage, lambda: 0)(gemma, {"max_tokens": 600})
     assert spending.today(0) > 0
+
+
+@given(st.integers(0, 50_000), st.integers(0, 5_000), st.integers(0, 5_000))
+def test_thinking_that_only_the_total_shows_is_counted(read: int, told: int, hidden: int) -> None:
+    price = PRICES[MODELS[0]]
+    usage = {
+        "prompt_tokens": read,
+        "completion_tokens": told,
+        "total_tokens": read + told + hidden,
+    }
+    spending = Spending(Storage())
+    spending.counted(lambda _n, _b: {"choices": [], "usage": usage}, lambda: 0)(MODELS[0], {})
+    owed = (read * price.read + (told + hidden) * price.written) / 1_000_000
+    assert spending.today(0) == pytest.approx(owed)
 
 
 def test_a_call_that_fails_on_our_side_is_counted_too() -> None:

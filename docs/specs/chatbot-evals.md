@@ -1,5 +1,5 @@
 # Chatbot: the test set
-Status: building (the test set, the runner, the gate and the demo's provisional model are done; left: the overnight run)
+Status: tested live (22 Dec 2026, with the hosted models: seven on the practice questions, three on the held-back ones, and the gate in every merge. The demo's model was chosen with them on 22 Dec 2026; left: the other steps of the measurement run)
 
 ## What people get
 Numbers that say how good the chatbot is, and a check that stops a change that makes search worse.

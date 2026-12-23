@@ -8,8 +8,9 @@ One line per piece of work, with a link to the rest. Replace lines; history goes
 - Phase 2, the order agent ([agent/README.md](../agent/README.md)), on `main` since 21 Dec 2026, reviewed. Measured on 90 held-back plays ([agent-evals](specs/agent-evals.md)).
 - Phase 3, quality and cost ([quality/README.md](../quality/README.md)), on `main` since 21 Dec 2026: tested live and reviewed. Needs `GATEWAY_URL`. Dashboard: port 8330; [its public copy](specs/public-dashboard.md) is live, scroll motion included.
 - The demo site ([site/README.md](../site/README.md)): the moving Mount Kazbek is on `main`, black and white, and [online](https://kazbek.iraklishelia941.workers.dev) since 21 Dec 2026, with stars and tonight's moon ([how](runbooks/deploy-the-site.md)). [Three stops to the summit, three questions each, and one card](specs/demo-site-lights.md) are public since 22 Dec with typing, today's numbers and the refund, for at most $0.50 of AI a day. [Faster](specs/demo-site-speed.md) since 21 Dec.
-- The identity ([store/brand/README.md](../store/brand/README.md)): black and white, one orange, no green. Every page has it. The shop is Kazbek.
+- The identity ([store/brand/README.md](../store/brand/README.md)): black and white, one orange, no green. On every page. The shop is Kazbek.
 - [READMEs](specs/readmes.md): filmed and drawn, tested live on github.com, 23 Dec 2026. A page that changes gets its film again ([how](runbooks/record-the-readme-films.md)).
+- istack v0.4.1. The `verify` skill plays every feature in Chrome (`harness/try`), 23 Dec 2026.
 - The public repo ([ADR 0018](adr/0018-the-public-repo-is-a-copy-without-history.md), [spec](specs/public-copy.md)): a copy of `main` without history. [Merges happen on the Mac](adr/0020-one-repo-on-github.md). Claude refreshes it since 23 Dec 2026 ([how](runbooks/publish-the-public-copy.md)).
 
 ## Next

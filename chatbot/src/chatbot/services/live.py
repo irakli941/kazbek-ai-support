@@ -252,6 +252,8 @@ def _cost(model: str, body: Mapping[str, object], result: Mapping[str, object]) 
     if isinstance(usage, Mapping):
         read = _count(usage.get("prompt_tokens"), read)
         written = _count(usage.get("completion_tokens"), written)
+        # Thinking is charged as writing, and some models count it only in the total.
+        written = max(written, _count(usage.get("total_tokens"), 0) - read)
     return (read * price.read + written * price.written) / 1_000_000
 
 

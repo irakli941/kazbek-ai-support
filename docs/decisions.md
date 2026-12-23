@@ -1021,3 +1021,18 @@ No serious hole found: nobody can reach another visitor's data, pass for the own
 
 ## Claude publishes the public repo (23 Dec 2026)
 The owner asked for it. **Chosen:** Claude runs `harness/publish` after a merge that visitors should see, and the rules for keys and private details run on every publish. **Not chosen:** the owner running it in a terminal, which left the repo a day behind. Claude still can't make a repo, or push to `main` any other way. (ADR 0018)
+
+## istack v0.4.1, rules level 3 (23 Dec 2026)
+- **A page says what it is:** `Kind: feature`, `fix` or `other`. A feature needs a test and a line that says how it was tried in the running app. `harness/merge` holds both, because `istack merge` can't work here (ADR 0020).
+- **The formatter runs at the commit,** not after each edit, so it also sees files written through the shell.
+- **The security checklist has four more rules** for this app: safe parsers, no key anywhere in the history, the platform's own crypto, and an AI that can do only what code lets it. Each was looked up in the code the same day. For the second, all 361 commits were read with the commit hook's own rules: no key.
+- **`istack parts` counts which skills are used,** on this Mac only.
+
+## Trying the app the same way every time (23 Dec 2026)
+A `verify` skill, with two programs it runs. `harness/app` starts all four parts with settings and data of their own, and `harness/try` plays 24 journeys in Chrome and saves pictures and what was checked.
+
+- **Chosen:** scripts that press the real pages and ask the real models. **Not chosen:** steps in words for each session to follow by hand, which take longer and differ each time; the same journeys with canned replies, which the parts' own tests already have.
+- **They are no merge check.** Models word answers anew and the services have limits, so a red run needs a person's eye. The skill runs them before a review.
+- **Chrome, not Playwright's own browser:** the mountain needs the Mac's graphics.
+## The day's money limit counts hidden thinking (23 Dec 2026)
+The live chat and the live agent each stop at a day's spend that they count themselves. They counted the words a model reports as written. Some models put their thinking only in the total, which the gateway already knew and these two didn't. **Now** both count whichever is larger. What the two chosen models report didn't matter here: the limit must hold for the next model too. The stop of $0.50 a day at Cloudflare stood behind them all the time.

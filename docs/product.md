@@ -39,9 +39,9 @@ A feature past "planned" links to its spec: `[Name](specs/name.md)`. "Tested liv
 | [Part 1: answers with citations, in the shopper's language, or "I don't know"](specs/chatbot-answers.md) | on | 21 Dec 2026, chat page in a real browser |
 | [Part 1: hosted models behind one switch, each measured. The local fallback is out of the code (the owner, 22 Dec 2026)](specs/chatbot-answers.md) | on | 21 Dec 2026, with Gemma 4 26B on Cloudflare. The other host as the fallback is built, not tried live |
 | [Part 1: chat page](specs/chatbot-page.md) | on | 21 Dec 2026, chat page in a real browser |
-| [Part 1: test set of 50+ questions with hit rate, MRR and groundedness](specs/chatbot-evals.md) | planned | no |
-| [Part 1: quality gate: a small fixed set of questions, search numbers only, stops a merge that makes them worse](specs/chatbot-evals.md) | planned | no |
-| [Part 1: the demo's model chosen now: two or more free models that allow visitors from the EEA, the UK and Switzerland, measured beside Gemini](specs/chatbot-evals.md) | planned | no |
+| [Part 1: test set of 50+ questions with hit rate, MRR and groundedness](specs/chatbot-evals.md) | built | 22 Dec 2026, with the hosted models: seven on the practice questions, three on the held-back ones |
+| [Part 1: quality gate: a small fixed set of questions, search numbers only, stops a merge that makes them worse](specs/chatbot-evals.md) | on | 23 Dec 2026, in every merge |
+| [Part 1: the demo's model chosen now: two or more free models that allow visitors from the EEA, the UK and Switzerland, measured beside Gemini](specs/chatbot-evals.md) | on | 22 Dec 2026, Inkling 2 Small answers on the published site |
 | [Part 1: "Why this answer": the search, the passages and their scores, model, time, tokens and cost](specs/chatbot-why.md) | on | 21 Dec 2026, chat page in a real browser |
 | [Part 1: take a cited passage out, ask again, and see both answers side by side](specs/chatbot-why.md) | on | 21 Dec 2026, chat page in a real browser |
 | [Part 1: Georgian typed in Latin letters is understood](specs/chatbot-search.md) | on | 21 Dec 2026, chat page in a real browser |
@@ -49,15 +49,15 @@ A feature past "planned" links to its spec: `[Name](specs/name.md)`. "Tested liv
 | [The shop: customers and orders](specs/shop-orders.md) | built | 21 Dec 2026, through the order agent |
 | [Part 2: order, return and discount tools over MCP](specs/agent-tools.md) | built | 21 Dec 2026, in a browser with the hosted models |
 | [Part 2: a person approves every refund](specs/agent-tools.md) | built | 21 Dec 2026, in a browser with the hosted models |
-| [Part 2: safety: step limits, failing tools, prompt injection, hidden personal data, audit log](specs/agent-safety.md) | built | no |
-| [Part 2: research sub-agent](specs/agent-safety.md) | built | no |
-| [Part 2: agent test set in the checks](specs/agent-evals.md) | planned | no |
+| [Part 2: safety: step limits, failing tools, prompt injection, hidden personal data, audit log](specs/agent-safety.md) | built | 23 Dec 2026, in a browser with the live site's models. The step limit is shown by tests only |
+| [Part 2: research sub-agent](specs/agent-safety.md) | built | 23 Dec 2026, in a browser with the live site's models |
+| [Part 2: agent test set in the checks](specs/agent-evals.md) | built | 22 Dec 2026, 90 held-back plays with the hosted models |
 | [Part 3: judges, checked on 150 answers with one fact changed and 859 real ones](specs/quality-judges.md) | built | 21 Dec 2026, dashboard and both chat pages in a real browser |
 | [Part 3: red-team suite](specs/quality-redteam.md) | built | 22 Dec 2026, all 70 attacks on the programs with the live site's models |
 | [Part 3: model gateway with tracing, prompt and semantic caching, and routing](specs/quality-gateway.md) | built | 21 Dec 2026, dashboard and both chat pages in a real browser |
 | [Part 3: the gateway caps requests and tokens, and falls back to a second model, measured on the same questions, when the main one fails or is over its free limit](specs/quality-gateway.md) | built | 21 Dec 2026, dashboard and both chat pages in a real browser |
 | [Part 3: dashboard of quality and cost per conversation; per route: time (p50 and p95), tokens and cost per 1,000 requests at list price; and every fallback](specs/quality-dashboard.md) | built | 21 Dec 2026, dashboard and both chat pages in a real browser |
-| [Publishing: one hosted demo site for all three parts, living on a real 3D Mount Kazbek](specs/demo-site.md) ([its speed](specs/demo-site-speed.md), see below) | planned | no |
+| [Publishing: one hosted demo site for all three parts, living on a real 3D Mount Kazbek](specs/demo-site.md) ([its speed](specs/demo-site-speed.md), see below) | on | 23 Dec 2026, the published site in Chrome |
 | [The demo site: a question lands on the mountain as a light, and the light opens "Why this answer"](specs/demo-site-asking.md) | on | 22 Dec 2026, a typed question in each language on the public page in Chrome |
 | [The demo site: a switch in the corner between the mountain and the test results, back to the page as it was left](specs/public-dashboard.md) | on | 23 Dec 2026, public page in Chrome, computer and phone size, both languages |
 | [The demo site: today's numbers under the page's words, and other visitors' questions as small lights with no words, on the public page](specs/demo-site-live.md) | on | 22 Dec 2026, public page in Chrome, desktop and phone |
@@ -66,7 +66,7 @@ A feature past "planned" links to its spec: `[Name](specs/name.md)`. "Tested liv
 | [Publishing: the live chat, the chatbot on a free host with a limit per visitor and a daily cap](specs/live-chat.md) | on | 22 Dec 2026, the published site, in English, Georgian and Latin letters |
 | [Publishing: the live order agent, its own copy of the shop for each visitor for a day, with the same safety rules and limits](specs/live-agent.md) | on | 22 Dec 2026, the published agent: a refund from the question to paid, in English and Georgian |
 | [The live numbers and other visitors' lights: today's answers, refunds, checks that stopped something and cost, and a light for each question with no words](specs/live-numbers.md) | on | 22 Dec 2026, the published site: answers, a refund and the real cost counted |
-| [The model comparison: seven models on the practice questions, the best three on the held-back ones, for the dashboard and the README; one model stays on for the chat and one for the order agent](specs/overnight-run.md) | built | no |
+| [The model comparison: seven models on the practice questions, the best three on the held-back ones, for the dashboard and the README; one model stays on for the chat and one for the order agent](specs/chatbot-evals.md) | on | 22 Dec 2026, finished with the hosted models |
 | [The rest of the measurement run: the search, prompt, judge and red-team steps, one command, which carries on after a limit or a stop](specs/overnight-run.md) | built | no |
 | [Part 1: every answer of that comparison graded blind, beside the exact checks](runbooks/grade-the-answers.md) | on | 22 Dec 2026, all 1,299 answers |
 | [A daily stop on what Cloudflare's AI costs: $0.50 for the demo, $3 for our own runs](specs/ai-spend-stop.md) (owner's ask, 22 Dec 2026) | on | 22 Dec 2026, the gateway refused the 23rd call at a test cap of $0.01 |
